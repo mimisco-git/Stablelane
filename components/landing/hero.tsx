@@ -61,8 +61,8 @@ export function Hero() {
             className="hero-rise mx-auto mt-7 max-w-[34rem] text-[1.06rem] leading-[1.75] text-[#97a39c] lg:mx-0"
             {...rise(0.5)}
           >
-            Invoice in USDC, lock client funds in milestone escrow, split payouts across your team, and turn every
-            settled invoice into a verifiable earnings history. Final on Arc in under a second.
+            Invoice in USDC or EURC, have clients fund escrow before work starts, and get paid milestone by milestone.
+            Every settled invoice builds a verifiable earnings history. Final on Arc in under a second.
           </p>
 
           <div

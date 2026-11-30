@@ -184,7 +184,7 @@ function TreasuryMini() {
 
 export function ProductBento() {
   return (
-    <section id="products" className="mx-auto w-[min(calc(100%-40px),1200px)] py-28 lg:py-36">
+    <section id="products" className="mx-auto w-[min(calc(100%-40px),1200px)] py-20 lg:py-28">
       <Reveal className="mx-auto max-w-[44rem] text-center">
         <div className={eyebrow}>Platform</div>
         <h2 className={cn(sectionTitle, "mt-4")}>Four products. One revenue OS.</h2>

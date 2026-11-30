@@ -16,10 +16,10 @@ const milestones = [
   { title: "Handoff & QA", amount: 3000 },
 ];
 
-const split = [
-  { role: "Designer", pct: 60 },
-  { role: "Developer", pct: 30 },
-  { role: "Project lead", pct: 10 },
+const review = [
+  { label: "Delivered by you", doneAlways: true },
+  { label: "Approved by Northwind", doneAlways: false },
+  { label: "Paid to your wallet", doneAlways: false },
 ];
 
 export function SettlementCard() {
@@ -142,36 +142,39 @@ export function SettlementCard() {
         </div>
       </div>
 
-      {/* Payout split (floats over the invoice on wide screens) */}
+      {/* Client review (floats over the invoice on wide screens) */}
       <div
         className={cn(
           panel,
-          "relative mt-3 p-4 sm:absolute sm:-bottom-[118px] sm:-left-12 sm:mt-0 sm:w-[250px] sm:bg-[rgba(14,22,17,0.94)]",
+          "relative mt-3 p-4 sm:absolute sm:-bottom-[110px] sm:-left-12 sm:mt-0 sm:w-[250px] sm:bg-[rgba(14,22,17,0.94)]",
         )}
       >
         <div className="mb-3 flex items-center justify-between">
-          <span className="text-[0.74rem] font-semibold text-[#e4ebe2]">Payout split</span>
-          <span className={cn(mono, "text-[0.68rem] text-[#7d8a82]")}>6,400.00</span>
+          <span className="text-[0.74rem] font-semibold text-[#e4ebe2]">Client review</span>
+          <span className={cn(mono, "text-[0.68rem]", released ? "text-[#d0fb67]" : "text-[#7d8a82]")}>
+            {released ? "+6,400.00" : "Auto-release in 7d"}
+          </span>
         </div>
-        <ul className="grid gap-2.5">
-          {split.map((s) => (
-            <li key={s.role}>
-              <div className="mb-1 flex justify-between text-[0.7rem]">
-                <span className="text-[#8b978f]">{s.role}</span>
-                <span className={cn(mono, released ? "text-[#d0fb67]" : "text-[#6f7b74]")}>
-                  {released ? `+${usd((6400 * s.pct) / 100)}` : `${s.pct}%`}
-                </span>
-              </div>
-              <div className="h-1 overflow-hidden rounded-full bg-white/[0.06]">
-                <motion.div
-                  className="h-full rounded-full bg-[#d0fb67]/80"
+        <ul className="grid gap-2">
+          {review.map((r) => {
+            const done = r.doneAlways || released;
+            return (
+              <li key={r.label} className="flex items-center gap-2.5 text-[0.72rem]">
+                <motion.span
+                  className="flex size-4 shrink-0 items-center justify-center rounded-full border"
                   initial={false}
-                  animate={{ width: released ? `${s.pct}%` : "0%" }}
-                  transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                />
-              </div>
-            </li>
-          ))}
+                  animate={{
+                    backgroundColor: done ? "rgba(208,251,103,1)" : "rgba(0,0,0,0)",
+                    borderColor: done ? "rgba(208,251,103,1)" : "rgba(255,255,255,0.14)",
+                  }}
+                  transition={{ duration: 0.4 }}
+                >
+                  {done ? <Check className="size-2.5 text-[#08100b]" strokeWidth={3.5} /> : null}
+                </motion.span>
+                <span className={done ? "text-[#dfe7dc]" : "text-[#7d8a82]"}>{r.label}</span>
+              </li>
+            );
+          })}
         </ul>
       </div>
 

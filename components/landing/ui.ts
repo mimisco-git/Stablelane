@@ -3,7 +3,8 @@
 export const panel =
   "rounded-[22px] border border-white/[0.08] bg-[linear-gradient(180deg,rgba(255,255,255,0.055),rgba(255,255,255,0.018))] shadow-[0_40px_100px_-30px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.07)] backdrop-blur-xl";
 
-export const mono = "font-[family-name:var(--font-mono)] tabular-nums";
+// Figures use Inter tabular numerals (aligned columns, no slashed zero), matching the app.
+export const mono = "num";
 
 export const eyebrow = "text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[#7d8a82]";
 

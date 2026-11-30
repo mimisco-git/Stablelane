@@ -24,7 +24,7 @@ const comparison = [
   { label: "Time to get paid", old: "24–48 hours, batch processed", next: "Under 1 second, final" },
   { label: "Cost per payment", old: "Up to 8.78% lost in fees and FX", next: "About $0.01, paid in USDC" },
   { label: "Client payment risk", old: "Clients can ghost after delivery", next: "Funds locked in escrow before work" },
-  { label: "Paying collaborators", old: "Manual transfers, one by one", next: "Automatic split on every release" },
+  { label: "Client sign-off", old: "Approval by email, paid weeks later", next: "One-click approval, or auto-release in 7 days" },
   { label: "Proof of income", old: "Scattered across inboxes and chats", next: "Verifiable on-chain history" },
 ];
 
@@ -48,7 +48,7 @@ const roadmap = [
     phase: "Milestone 2",
     title: "Cross-chain expansion",
     status: "Next",
-    items: ["CCTP on Arc mainnet for cross-chain escrow funding", "200 workspaces, $50k USDC settled", "Revenue Passport API for third parties", "Mobile pay page with wallet connect"],
+    items: ["Payout splits to collaborators on every release", "CCTP on Arc mainnet for cross-chain escrow funding", "200 workspaces, $50k USDC settled", "Revenue Passport API for third parties"],
   },
   {
     phase: "Milestone 3",
@@ -101,7 +101,7 @@ export default function HomePage() {
           <HowItWorks />
 
           {/* ── The problem ─────────────────────────────────────────── */}
-          <section aria-labelledby="problem-title" className="border-y border-white/[0.06] bg-[rgba(4,9,6,0.5)] py-28 lg:py-36">
+          <section aria-labelledby="problem-title" className="border-y border-white/[0.06] bg-[rgba(4,9,6,0.5)] py-20 lg:py-28">
             <div className={wrap}>
               <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.35fr] lg:gap-20">
                 <Reveal>
@@ -158,7 +158,7 @@ export default function HomePage() {
           <ProductBento />
 
           {/* ── Circle stack ────────────────────────────────────────── */}
-          <section id="circle" className="border-t border-white/[0.06] py-28 lg:py-36">
+          <section id="circle" className="border-t border-white/[0.06] py-20 lg:py-28">
             <div className={cn(wrap, "grid grid-cols-1 gap-14 lg:grid-cols-[0.85fr_1.4fr] lg:gap-20")}>
               <Reveal>
                 <div className={eyebrow}>Circle developer platform</div>
@@ -188,7 +188,7 @@ export default function HomePage() {
           </section>
 
           {/* ── Roadmap ─────────────────────────────────────────────── */}
-          <section id="milestones" className="border-t border-white/[0.06] py-28 lg:py-36">
+          <section id="milestones" className="border-t border-white/[0.06] py-20 lg:py-28">
             <div className={wrap}>
               <Reveal className="max-w-[40rem]">
                 <div className={eyebrow}>Circle Grants Program 2026</div>
