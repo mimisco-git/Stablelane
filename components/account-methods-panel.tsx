@@ -167,20 +167,8 @@ export function AccountMethodsPanel() {
 
   return (
     <div className="grid gap-4">
-      <section className="rounded-[24px] border border-white/8 bg-[linear-gradient(180deg,rgba(16,27,20,.92),rgba(10,18,13,.86))] p-6 shadow-[0_24px_80px_rgba(0,0,0,.24)]">
-        <div className="mb-2 text-[0.74rem] font-extrabold uppercase tracking-[0.12em] text-[var(--accent)]">
-          Account methods
-        </div>
-        <h1 className="mb-3 font-[family-name:var(--font-cormorant)] text-5xl leading-none tracking-[-0.05em] text-[var(--text)]">
-          Make access feel real.
-        </h1>
-        <p className="max-w-3xl text-[0.92rem] leading-7 text-[var(--muted)]">
-          This page shows the current email session, wallet hint, verified wallet state, and enabled access methods.
-        </p>
-      </section>
-
       <div className="grid gap-4 xl:grid-cols-[1.02fr_.98fr]">
-        <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+        <section className="surface p-5">
           <div className="mb-4">
             <h2 className="mb-1 text-base font-bold tracking-normal">Current methods</h2>
             <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
@@ -189,7 +177,7 @@ export function AccountMethodsPanel() {
           </div>
 
           <div className="grid gap-3">
-            <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+            <div className="surface-inset p-4">
               <div className="mb-1 text-[0.78rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Email account</div>
               <div className="font-semibold text-[var(--text)]">{email || "No active email session"}</div>
               {email ? (
@@ -204,12 +192,12 @@ export function AccountMethodsPanel() {
               ) : null}
             </div>
 
-            <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+            <div className="surface-inset p-4">
               <div className="mb-1 text-[0.78rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Browser wallet hint</div>
               <div className="font-semibold text-[var(--text)]">{walletHint ? shortWallet(walletHint) : "No wallet hint in this browser"}</div>
             </div>
 
-            <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+            <div className="surface-inset p-4">
               <div className="mb-1 text-[0.78rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Verified wallet session</div>
               <div className="font-semibold text-[var(--text)]">{verifiedWallet ? shortWallet(verifiedWallet) : "No verified wallet session"}</div>
               <div className="mt-3 flex flex-wrap gap-2">
@@ -234,7 +222,7 @@ export function AccountMethodsPanel() {
           </div>
         </section>
 
-        <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+        <section className="surface p-5">
           <div className="mb-4">
             <h2 className="mb-1 text-base font-bold tracking-normal">Enabled providers</h2>
             <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
@@ -250,7 +238,7 @@ export function AccountMethodsPanel() {
                   type="button"
                   onClick={() => continueWithProvider(item.key)}
                   disabled={busy === item.key}
-                  className="flex items-center justify-between rounded-2xl border border-white/8 bg-white/3 px-4 py-3 text-left disabled:opacity-70"
+                  className="flex items-center justify-between surface-inset px-4 py-3 text-left disabled:opacity-70"
                 >
                   <div>
                     <div className="font-semibold text-[var(--text)]">{item.label}</div>
@@ -262,20 +250,20 @@ export function AccountMethodsPanel() {
                 </button>
               ))
             ) : (
-              <div className="rounded-2xl border border-white/8 bg-white/3 p-4 text-[0.84rem] leading-6 text-[var(--muted)]">
+              <div className="surface-inset p-4 text-[0.84rem] leading-6 text-[var(--muted)]">
                 No social providers are enabled yet. Add the corresponding Vercel and Supabase settings first.
               </div>
             )}
 
             {walletProviders.length ? (
               walletProviders.map((item) => (
-                <div key={item.key} className="rounded-2xl border border-white/8 bg-white/3 px-4 py-3">
+                <div key={item.key} className="surface-inset px-4 py-3">
                   <div className="font-semibold text-[var(--text)]">{item.label}</div>
                   <div className="text-[0.78rem] text-[var(--muted)]">Detected in this browser</div>
                 </div>
               ))
             ) : (
-              <div className="rounded-2xl border border-white/8 bg-white/3 p-4 text-[0.84rem] leading-6 text-[var(--muted)]">
+              <div className="surface-inset p-4 text-[0.84rem] leading-6 text-[var(--muted)]">
                 No injected wallet was detected in this browser right now.
               </div>
             )}

@@ -57,7 +57,7 @@ export default function EscrowsPage() {
       {loading ? (
         <div className="py-12 text-center text-[0.9rem] text-[var(--muted)]">Loading escrows...</div>
       ) : rows.length === 0 ? (
-        <div className="rounded-[22px] border border-white/8 bg-white/3 p-10 text-center">
+        <div className="surface p-10 text-center">
           <div className="mb-3 text-4xl opacity-20">◈</div>
           <div className="mb-2 font-semibold">No escrows yet</div>
           <p className="mb-5 text-[0.88rem] text-[var(--muted)]">Create an invoice and send the payment link to a client to start an escrow.</p>
@@ -71,7 +71,7 @@ export default function EscrowsPage() {
             <Link
               key={row.id}
               href={`/app/invoices/${row.id}`}
-              className="grid gap-3 rounded-[22px] border border-white/8 bg-white/3 p-5 transition hover:border-white/12 md:grid-cols-[1fr_auto_auto_auto] md:items-center"
+              className="grid gap-3 surface p-5 transition hover:border-white/12 md:grid-cols-[1fr_auto_auto_auto] md:items-center"
             >
               <div>
                 <div className="mb-1 font-semibold">{row.title}</div>

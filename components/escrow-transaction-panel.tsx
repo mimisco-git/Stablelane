@@ -352,7 +352,7 @@ export function EscrowTransactionPanel({
   }
 
   return (
-    <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+    <section className="surface p-5">
       <div className="mb-4">
         <h2 className="mb-1 text-base font-bold tracking-normal">Escrow actions</h2>
         <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
@@ -361,7 +361,7 @@ export function EscrowTransactionPanel({
       </div>
 
       {escrowAddress && (
-        <div className="mb-4 rounded-2xl border border-white/8 bg-white/3 p-4">
+        <div className="mb-4 surface-inset p-4">
           <div className="mb-1 text-[0.72rem] font-bold uppercase tracking-[0.08em] text-[var(--muted-2)]">Escrow contract</div>
           <div className="flex items-center justify-between gap-3">
             <span className="break-all font-mono text-[0.82rem] text-[var(--accent)]">{escrowAddress}</span>
@@ -399,7 +399,7 @@ export function EscrowTransactionPanel({
         )}
 
         {escrowAddress && milestones.length > 0 && (
-          <div className="rounded-[16px] border border-white/8 bg-white/3 p-4">
+          <div className="surface-inset p-4">
             <div className="mb-3 text-[0.78rem] font-bold uppercase tracking-[0.08em] text-[var(--muted-2)]">
               Approve milestone release
             </div>

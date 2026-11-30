@@ -131,7 +131,7 @@ export function ReleaseOrchestrationCenter() {
     emptyDetail: string
   ) {
     return (
-      <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+      <section className="surface p-5">
         <div className="mb-4">
           <h2 className="mb-1 text-base font-bold tracking-normal">{title}</h2>
           <p className="text-[0.84rem] leading-6 text-[var(--muted)]">{detail}</p>
@@ -140,7 +140,7 @@ export function ReleaseOrchestrationCenter() {
         {items.length ? (
           <div className="grid gap-3">
             {items.map((row) => (
-              <div key={row.invoice.id} className="rounded-2xl border border-white/8 bg-white/3 p-4">
+              <div key={row.invoice.id} className="surface-inset p-4">
                 <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <div className="font-semibold">{row.invoice.title}</div>
@@ -214,9 +214,9 @@ export function ReleaseOrchestrationCenter() {
     <div className="grid gap-4">
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
         {summaryCards.map((card) => (
-          <div key={card.label} className="rounded-[18px] border border-white/8 bg-white/3 p-4">
+          <div key={card.label} className="surface p-4">
             <div className="mb-2 text-[0.72rem] font-bold uppercase tracking-[0.1em] text-[var(--muted-2)]">{card.label}</div>
-            <strong className="block font-[family-name:var(--font-cormorant)] text-[1.8rem] tracking-[-0.04em]">{card.value}</strong>
+            <strong className="block num font-medium leading-none text-[1.6rem]">{card.value}</strong>
           </div>
         ))}
       </div>

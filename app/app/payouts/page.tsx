@@ -57,7 +57,7 @@ export default function PayoutsPage() {
         <div className="py-12 text-center text-[0.9rem] text-[var(--muted)]">Loading payouts...</div>
       ) : (
         <div className="grid gap-4 xl:grid-cols-[.95fr_1.05fr]">
-          <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+          <section className="surface p-5">
             <h2 className="mb-1 text-base font-bold tracking-normal">Payout splits</h2>
             <p className="mb-4 text-[0.82rem] text-[var(--muted)]">Calculated from splits defined across your saved invoices.</p>
             {Object.keys(splitTotals).length === 0 ? (
@@ -69,12 +69,12 @@ export default function PayoutsPage() {
                 {/* Total summary */}
                 <div className="flex items-center justify-between rounded-2xl border border-[var(--line)] bg-[rgba(201,255,96,.04)] px-4 py-3">
                   <span className="text-[0.8rem] font-bold uppercase tracking-[0.08em] text-[var(--muted-2)]">Total payable</span>
-                  <span className="font-[family-name:var(--font-cormorant)] text-[1.6rem] tracking-[-0.04em] text-[var(--accent)]">
+                  <span className="num font-medium leading-none text-[1.3rem] text-[var(--accent)]">
                     {Object.values(splitTotals).reduce((sum, d) => sum + d.total, 0).toFixed(2)} {Object.values(splitTotals)[0]?.currency || "USDC"}
                   </span>
                 </div>
                 {Object.entries(splitTotals).map(([member, data]) => (
-                  <div key={member} className="grid gap-2 rounded-2xl border border-white/8 bg-white/3 p-4">
+                  <div key={member} className="grid gap-2 surface-inset p-4">
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3">
                         <div className="flex h-8 w-8 items-center justify-center rounded-full border border-white/8 bg-white/5 text-[0.8rem] font-bold text-[var(--accent)]">
@@ -82,7 +82,7 @@ export default function PayoutsPage() {
                         </div>
                         <strong>{member}</strong>
                       </div>
-                      <span className="font-[family-name:var(--font-cormorant)] text-[1.3rem] tracking-[-0.03em] text-[var(--accent)]">
+                      <span className="num font-medium leading-none text-[1.3rem] text-[var(--accent)]">
                         {data.total.toFixed(2)} {data.currency}
                       </span>
                     </div>
@@ -99,7 +99,7 @@ export default function PayoutsPage() {
             )}
           </section>
 
-          <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+          <section className="surface p-5">
             <h2 className="mb-1 text-base font-bold tracking-normal">Settlement records</h2>
             <p className="mb-4 text-[0.82rem] text-[var(--muted)]">Completed and active escrow invoices from your workspace.</p>
             {completed.length === 0 && inEscrow.length === 0 ? (
@@ -112,7 +112,7 @@ export default function PayoutsPage() {
             ) : (
               <div className="grid gap-3">
                 {[...completed, ...inEscrow].map((row) => (
-                  <Link key={row.id} href={`/app/invoices/${row.id}`} className="rounded-2xl border border-white/8 bg-white/3 p-4 transition hover:border-white/12">
+                  <Link key={row.id} href={`/app/invoices/${row.id}`} className="surface-inset p-4 transition hover:border-white/12">
                     <div className="mb-1 flex items-center justify-between gap-3">
                       <strong>{row.title}</strong>
                       <span className="font-semibold">{row.amount} {row.currency}</span>

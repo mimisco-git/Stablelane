@@ -259,7 +259,7 @@ export function TreasuryConsole() {
             {connectedAddress ? (
               <div className="flex items-center gap-3">
                 <span className="font-mono text-[0.92rem] text-[var(--text)]">{shortAddr(connectedAddress)}</span>
-                <span className="font-[family-name:var(--font-cormorant)] text-[1.6rem] tracking-[-0.04em] text-[var(--accent)]">{connectedBalance} USDC</span>
+                <span className="num font-medium leading-none text-[1.3rem] text-[var(--accent)]">{connectedBalance} USDC</span>
               </div>
             ) : (
               <p className="text-[0.88rem] text-[var(--muted)]">No wallet connected. Connect to view balance and send USDC.</p>
@@ -268,9 +268,9 @@ export function TreasuryConsole() {
           <div className="flex flex-wrap gap-2">
             {connectedAddress ? (
               <>
-                <button onClick={() => copyToClipboard(connectedAddress, "Address")} className="rounded-xl border border-white/8 bg-white/3 px-3 py-2 text-[0.8rem] font-semibold text-[var(--text)] transition hover:bg-white/5">Copy address</button>
-                <a href={`${ARC_EXPLORER}/address/${connectedAddress}`} target="_blank" rel="noopener noreferrer" className="rounded-xl border border-white/8 bg-white/3 px-3 py-2 text-[0.8rem] font-semibold text-[var(--accent)] transition hover:bg-white/5">Explorer ↗</a>
-                <button onClick={refreshBalances} disabled={loading} className="rounded-xl border border-white/8 bg-white/3 px-3 py-2 text-[0.8rem] font-semibold text-[var(--text)] transition hover:bg-white/5">Refresh</button>
+                <button onClick={() => copyToClipboard(connectedAddress, "Address")} className="surface-inset px-3 py-2 text-[0.8rem] font-semibold text-[var(--text)] transition hover:bg-white/5">Copy address</button>
+                <a href={`${ARC_EXPLORER}/address/${connectedAddress}`} target="_blank" rel="noopener noreferrer" className="surface-inset px-3 py-2 text-[0.8rem] font-semibold text-[var(--accent)] transition hover:bg-white/5">Explorer ↗</a>
+                <button onClick={refreshBalances} disabled={loading} className="surface-inset px-3 py-2 text-[0.8rem] font-semibold text-[var(--text)] transition hover:bg-white/5">Refresh</button>
               </>
             ) : (
               <button onClick={connectWallet} disabled={loading} className="rounded-xl bg-[var(--accent)] px-4 py-2 text-[0.88rem] font-bold text-[#08100b] transition hover:-translate-y-px disabled:opacity-70">
@@ -282,7 +282,7 @@ export function TreasuryConsole() {
       </div>
 
       {/* Tab bar */}
-      <div className="flex flex-wrap gap-2 rounded-[16px] border border-white/8 bg-white/3 p-2">
+      <div className="flex flex-wrap gap-2 surface-inset p-2">
         <button className={tabClass("wallets")} onClick={() => setTab("wallets")}>Wallets</button>
         <button className={tabClass("transfer")} onClick={() => setTab("transfer")}>Transfer USDC</button>
         <button className={tabClass("history")} onClick={() => setTab("history")}>History</button>
@@ -293,7 +293,7 @@ export function TreasuryConsole() {
       {tab === "wallets" && (
         <div className="grid gap-4">
           {/* Add wallet */}
-          <div className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+          <div className="surface p-5">
             <h2 className="mb-3 text-base font-bold">Track a wallet</h2>
             <div className="grid gap-3 sm:grid-cols-[1fr_auto_auto]">
               <input
@@ -301,14 +301,14 @@ export function TreasuryConsole() {
                 value={newAddress}
                 onChange={(e) => setNewAddress(e.target.value)}
                 placeholder="0x wallet address"
-                className="rounded-xl border border-white/8 bg-white/3 px-4 py-3 font-mono text-[0.88rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]"
+                className="surface-inset px-4 py-3 font-mono text-[0.88rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]"
               />
               <input
                 type="text"
                 value={newLabel}
                 onChange={(e) => setNewLabel(e.target.value)}
                 placeholder="Label (optional)"
-                className="rounded-xl border border-white/8 bg-white/3 px-4 py-3 text-[0.88rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]"
+                className="surface-inset px-4 py-3 text-[0.88rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]"
               />
               <button onClick={addWallet} className="rounded-xl bg-[var(--accent)] px-4 py-3 text-[0.88rem] font-bold text-[#08100b] transition hover:-translate-y-px">
                 Add
@@ -318,25 +318,25 @@ export function TreasuryConsole() {
 
           {/* Wallet list */}
           {wallets.length > 0 && (
-            <div className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+            <div className="surface p-5">
               <div className="mb-3 flex items-center justify-between gap-3">
                 <h2 className="text-base font-bold">Tracked wallets ({wallets.length})</h2>
-                <button onClick={exportCSV} className="rounded-xl border border-white/8 bg-white/3 px-3 py-2 text-[0.8rem] font-semibold text-[var(--text)] transition hover:bg-white/5">
+                <button onClick={exportCSV} className="surface-inset px-3 py-2 text-[0.8rem] font-semibold text-[var(--text)] transition hover:bg-white/5">
                   Export CSV
                 </button>
               </div>
               <div className="grid gap-2">
                 {wallets.map((w) => (
-                  <div key={w.address} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/8 bg-white/3 px-4 py-3">
+                  <div key={w.address} className="flex flex-wrap items-center justify-between gap-3 surface-inset px-4 py-3">
                     <div>
                       <div className="text-[0.88rem] font-semibold">{w.label}</div>
                       <div className="font-mono text-[0.78rem] text-[var(--muted)]">{shortAddr(w.address)}</div>
                     </div>
                     <div className="font-semibold text-[var(--accent)]">{w.balance} USDC</div>
                     <div className="flex gap-2">
-                      <button onClick={() => copyToClipboard(w.address, "Address")} className="rounded-lg border border-white/8 bg-white/3 px-2 py-1.5 text-[0.75rem] text-[var(--muted)] transition hover:text-[var(--text)]">Copy</button>
-                      <a href={`${ARC_EXPLORER}/address/${w.address}`} target="_blank" rel="noopener noreferrer" className="rounded-lg border border-white/8 bg-white/3 px-2 py-1.5 text-[0.75rem] text-[var(--accent)] transition hover:bg-white/5">↗</a>
-                      <button onClick={() => removeWallet(w.address)} className="rounded-lg border border-white/8 bg-white/3 px-2 py-1.5 text-[0.75rem] text-[var(--muted-2)] transition hover:text-red-400">✕</button>
+                      <button onClick={() => copyToClipboard(w.address, "Address")} className="surface-inset px-2 py-1.5 text-[0.75rem] text-[var(--muted)] transition hover:text-[var(--text)]">Copy</button>
+                      <a href={`${ARC_EXPLORER}/address/${w.address}`} target="_blank" rel="noopener noreferrer" className="surface-inset px-2 py-1.5 text-[0.75rem] text-[var(--accent)] transition hover:bg-white/5">↗</a>
+                      <button onClick={() => removeWallet(w.address)} className="surface-inset px-2 py-1.5 text-[0.75rem] text-[var(--muted-2)] transition hover:text-red-400">✕</button>
                     </div>
                   </div>
                 ))}
@@ -345,7 +345,7 @@ export function TreasuryConsole() {
           )}
 
           {wallets.length === 0 && (
-            <div className="rounded-[20px] border border-white/8 bg-white/3 p-8 text-center">
+            <div className="surface p-8 text-center">
               <div className="mb-2 text-3xl opacity-20">◈</div>
               <p className="text-[0.88rem] text-[var(--muted)]">No wallets tracked yet. Add an address to watch its USDC balance.</p>
             </div>
@@ -355,7 +355,7 @@ export function TreasuryConsole() {
 
       {/* Transfer tab */}
       {tab === "transfer" && (
-        <div className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+        <div className="surface p-5">
           <h2 className="mb-1 text-base font-bold">Send USDC on Arc</h2>
           <p className="mb-4 text-[0.84rem] text-[var(--muted)]">Transfer USDC directly from your connected wallet to any address on Arc testnet.</p>
           {!connectedAddress ? (
@@ -371,7 +371,7 @@ export function TreasuryConsole() {
                   value={transferTo}
                   onChange={(e) => setTransferTo(e.target.value)}
                   placeholder="0x..."
-                  className="w-full rounded-xl border border-white/8 bg-white/3 px-4 py-3 font-mono text-[0.88rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]"
+                  className="w-full surface-inset px-4 py-3 font-mono text-[0.88rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]"
                 />
               </div>
               <div>
@@ -383,10 +383,10 @@ export function TreasuryConsole() {
                   placeholder="0.00"
                   min="0"
                   step="0.01"
-                  className="w-full rounded-xl border border-white/8 bg-white/3 px-4 py-3 text-[0.88rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]"
+                  className="w-full surface-inset px-4 py-3 text-[0.88rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]"
                 />
               </div>
-              <div className="flex items-center justify-between rounded-xl border border-white/8 bg-white/3 px-4 py-3">
+              <div className="flex items-center justify-between surface-inset px-4 py-3">
                 <span className="text-[0.82rem] text-[var(--muted)]">Your balance</span>
                 <span className="font-semibold text-[var(--accent)]">{connectedBalance} USDC</span>
               </div>
@@ -404,7 +404,7 @@ export function TreasuryConsole() {
 
       {/* History tab */}
       {tab === "history" && (
-        <div className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+        <div className="surface p-5">
           <h2 className="mb-1 text-base font-bold">Transaction history</h2>
           <p className="mb-4 text-[0.84rem] text-[var(--muted)]">USDC transfers sent from this workspace session.</p>
           {txs.length === 0 ? (
@@ -415,7 +415,7 @@ export function TreasuryConsole() {
           ) : (
             <div className="grid gap-2">
               {txs.map((tx) => (
-                <div key={tx.hash} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/8 bg-white/3 px-4 py-3">
+                <div key={tx.hash} className="flex flex-wrap items-center justify-between gap-3 surface-inset px-4 py-3">
                   <div>
                     <div className="text-[0.86rem] font-semibold">{tx.amount} USDC → {shortAddr(tx.to)}</div>
                     <div className="text-[0.75rem] text-[var(--muted)]">{new Date(tx.timestamp).toLocaleString()}</div>
@@ -424,7 +424,7 @@ export function TreasuryConsole() {
                     href={`${ARC_EXPLORER}/tx/${tx.hash}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-lg border border-white/8 bg-white/3 px-3 py-1.5 text-[0.78rem] font-semibold text-[var(--accent)]"
+                    className="surface-inset px-3 py-1.5 text-[0.78rem] font-semibold text-[var(--accent)]"
                   >
                     View ↗
                   </a>

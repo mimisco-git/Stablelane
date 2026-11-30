@@ -395,7 +395,7 @@ export function DocumentExportPanel({
   }
 
   return (
-    <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+    <section className="surface p-5">
       <div className="mb-4">
         <h2 className="mb-1 text-base font-bold tracking-normal">Document exports</h2>
         <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
@@ -404,7 +404,7 @@ export function DocumentExportPanel({
       </div>
 
       <div className="grid gap-4 xl:grid-cols-[1fr_1fr]">
-        <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+        <div className="surface-inset p-4">
           <div className="mb-2 font-semibold">Invoice export</div>
           <p className="mb-3 text-[0.82rem] leading-6 text-[var(--muted)]">
             Branded invoice document with scope, milestones, and payout split.
@@ -427,7 +427,7 @@ export function DocumentExportPanel({
           </div>
         </div>
 
-        <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+        <div className="surface-inset p-4">
           <div className="mb-2 font-semibold">Settlement receipt export</div>
           <p className="mb-3 text-[0.82rem] leading-6 text-[var(--muted)]">
             Explorer-linked receipt bundle for funding and release lifecycle records.

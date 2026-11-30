@@ -1,7 +1,7 @@
 "use client";
 
+import { DashboardShell } from "@/components/dashboard-shell";
 import { useState, useRef, useEffect } from "react";
-import { AppHeader } from "@/components/app-header";
 import { createSupabaseBrowserClient } from "@/lib/supabase-browser";
 
 type ToolResult = { tool: string; input: Record<string, unknown>; result: string };
@@ -90,10 +90,12 @@ export default function AgentPage() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+    const list = listRef.current;
+    if (list) list.scrollTo({ top: list.scrollHeight, behavior: "smooth" });
   }, [messages]);
 
   async function sendMessage(text?: string) {
@@ -165,29 +167,16 @@ export default function AgentPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--bg)]">
-      <AppHeader />
-      <div className="mx-auto w-[min(calc(100%-36px),1280px)] py-8">
-        <div className="mb-6">
-          <div className="mb-1 flex items-center gap-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[rgba(201,255,96,.15)] text-[var(--accent)]">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path d="M8 2L10 6L14 6.5L11 9.5L11.5 14L8 12L4.5 14L5 9.5L2 6.5L6 6L8 2Z" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round"/>
-              </svg>
-            </div>
-            <h1 className="font-[family-name:var(--font-cormorant)] text-[1.8rem] tracking-[-0.04em]">Stablelane Agent</h1>
-            <div className="rounded-full border border-[var(--line)] bg-[rgba(201,255,96,.08)] px-2.5 py-1 text-[0.68rem] font-bold uppercase tracking-[0.08em] text-[var(--accent)]">
-              Arc testnet · Live
-            </div>
-          </div>
-          <p className="text-[0.84rem] text-[var(--muted)]">
-            Autonomous AI that creates invoices, loads workspace data, and generates payment links, in real time.
-          </p>
-        </div>
+    <DashboardShell
+      badge="Arc testnet · Live"
+      title="Stablelane Agent"
+      description="Autonomous AI that creates invoices, loads workspace data, and generates payment links, in real time."
+    >
+      <div className="min-w-0">
 
         <div className="grid gap-6 lg:grid-cols-[1fr_280px]">
           <div className="flex flex-col overflow-hidden rounded-[24px] border border-[var(--line)] bg-[var(--surface)]" style={{ height: "72vh" }}>
-            <div className="flex-1 overflow-y-auto p-6 space-y-5">
+            <div ref={listRef} className="flex-1 overflow-y-auto p-6 space-y-5">
               {messages.map((msg, i) => (
                 <div key={i} className={`flex gap-3 ${msg.role === "user" ? "flex-row-reverse" : ""}`}>
                   <div className={`h-8 w-8 shrink-0 rounded-full flex items-center justify-center text-[0.7rem] font-bold ${msg.role === "agent" ? "bg-[rgba(201,255,96,.15)] text-[var(--accent)]" : "bg-white/8 text-[var(--muted)]"}`}>
@@ -251,7 +240,7 @@ export default function AgentPage() {
               <div className="grid gap-2">
                 {SUGGESTED_PROMPTS.map((prompt, i) => (
                   <button key={i} onClick={() => sendMessage(prompt)} disabled={loading}
-                    className="rounded-[14px] border border-white/8 bg-white/3 px-3 py-2.5 text-left text-[0.8rem] text-[var(--muted)] transition hover:bg-white/6 hover:text-[var(--text)] disabled:opacity-40">
+                    className="surface-inset px-3 py-2.5 text-left text-[0.8rem] text-[var(--muted)] transition hover:bg-white/6 hover:text-[var(--text)] disabled:opacity-40">
                     {prompt}
                   </button>
                 ))}
@@ -291,6 +280,6 @@ export default function AgentPage() {
           </div>
         </div>
       </div>
-    </div>
+    </DashboardShell>
   );
 }

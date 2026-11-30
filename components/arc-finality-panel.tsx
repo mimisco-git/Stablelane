@@ -18,7 +18,7 @@ const confirmations = [
 
 export function ArcFinalityPanel() {
   return (
-    <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+    <section className="surface p-5">
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="mb-1 text-base font-bold tracking-normal">Finality-aware confirmations</h2>
@@ -31,7 +31,7 @@ export function ArcFinalityPanel() {
 
       <div className="grid gap-3 md:grid-cols-3">
         {confirmations.map((item, index) => (
-          <div key={item.title} className="rounded-2xl border border-white/8 bg-white/3 p-4">
+          <div key={item.title} className="surface-inset p-4">
             <div className="mb-2 flex items-center gap-2">
               <div className="flex h-7 w-7 items-center justify-center rounded-full border border-[var(--line)] bg-[rgba(201,255,96,.08)] text-[0.78rem] font-bold text-[var(--accent)]">
                 {index + 1}
@@ -43,7 +43,7 @@ export function ArcFinalityPanel() {
         ))}
       </div>
 
-      <div className="mt-4 rounded-2xl border border-white/8 bg-white/3 p-4">
+      <div className="mt-4 surface-inset p-4">
         <div className="mb-1 text-[0.76rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Fee discipline</div>
         <div className="font-semibold">{arcTestnetFinance.feePolicy.baseFeeFloor} testnet floor</div>
         <p className="mt-2 text-[0.82rem] leading-6 text-[var(--muted)]">

@@ -83,7 +83,7 @@ export function SavingsPot() {
         <div className="relative flex flex-wrap items-start justify-between gap-4">
           <div>
             <div className="mb-1 text-[0.72rem] font-bold uppercase tracking-[0.1em] text-[var(--accent)]">Arc Savings Pot</div>
-            <div className="font-[family-name:var(--font-cormorant)] text-[3.5rem] leading-none tracking-[-0.06em] text-[var(--accent)]">
+            <div className="num font-medium leading-none text-[3.5rem] text-[var(--accent)]">
               {config.totalSaved.toLocaleString("en-US", { maximumFractionDigits: 2 })}
             </div>
             <div className="text-[0.88rem] text-[var(--muted)]">USDC saved from payouts</div>
@@ -100,7 +100,7 @@ export function SavingsPot() {
       </div>
 
       {/* Configuration */}
-      <div className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+      <div className="surface p-5">
         <h2 className="mb-1 text-base font-bold">Configure savings</h2>
         <p className="mb-4 text-[0.84rem] text-[var(--muted)]">Set a percentage of every payout to automatically route to a dedicated savings wallet.</p>
 
@@ -135,7 +135,7 @@ export function SavingsPot() {
                 value={config.percent}
                 onChange={(e) => setConfig((p) => ({ ...p, percent: Math.min(50, Math.max(1, parseInt(e.target.value) || 10)) }))}
                 min={1} max={50}
-                className="w-20 rounded-xl border border-white/8 bg-white/3 px-3 py-2.5 text-center text-[0.88rem] text-[var(--text)] outline-none focus:border-[var(--line)]"
+                className="w-20 surface-inset px-3 py-2.5 text-center text-[0.88rem] text-[var(--text)] outline-none focus:border-[var(--line)]"
               />
             </div>
           </div>
@@ -146,7 +146,7 @@ export function SavingsPot() {
               value={config.savingsWallet}
               onChange={(e) => setConfig((p) => ({ ...p, savingsWallet: e.target.value }))}
               placeholder="0x... dedicated savings wallet"
-              className="w-full rounded-xl border border-white/8 bg-white/3 px-4 py-3 font-mono text-[0.88rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]"
+              className="w-full surface-inset px-4 py-3 font-mono text-[0.88rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]"
             />
             <p className="mt-1 text-[0.75rem] text-[var(--muted)]">Create a separate wallet in MetaMask for savings. Never the same wallet as your main operating wallet.</p>
           </div>
@@ -155,7 +155,7 @@ export function SavingsPot() {
             <button onClick={handleSave} disabled={saving} className="rounded-xl bg-[var(--accent)] px-4 py-3 text-[0.88rem] font-bold text-[#08100b] transition hover:-translate-y-px disabled:opacity-70">
               {saving ? "Saving..." : "Save configuration"}
             </button>
-            <button onClick={simulateDeposit} className="rounded-xl border border-white/8 bg-white/3 px-4 py-3 text-[0.88rem] font-semibold text-[var(--muted)] transition hover:text-[var(--text)]">
+            <button onClick={simulateDeposit} className="surface-inset px-4 py-3 text-[0.88rem] font-semibold text-[var(--muted)] transition hover:text-[var(--text)]">
               Simulate deposit
             </button>
           </div>
@@ -163,7 +163,7 @@ export function SavingsPot() {
       </div>
 
       {/* How it works */}
-      <div className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+      <div className="surface p-5">
         <h2 className="mb-4 text-base font-bold">How it works</h2>
         <div className="grid gap-3">
           {[
@@ -172,7 +172,7 @@ export function SavingsPot() {
             { step: "3", title: "Savings route on every release", detail: "When a client approves a milestone, the savings % routes to your savings wallet automatically via the SplitPayoutRouter." },
             { step: "4", title: "Watch your pot grow", detail: "Every settled invoice builds your on-chain savings. Check the live balance anytime." },
           ].map((s) => (
-            <div key={s.step} className="flex gap-4 rounded-xl border border-white/8 bg-white/3 p-4">
+            <div key={s.step} className="flex gap-4 surface-inset p-4">
               <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[rgba(201,255,96,.12)] text-[0.78rem] font-bold text-[var(--accent)]">{s.step}</div>
               <div>
                 <div className="text-[0.88rem] font-semibold">{s.title}</div>
@@ -185,11 +185,11 @@ export function SavingsPot() {
 
       {/* Deposit history */}
       {config.deposits.length > 0 && (
-        <div className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+        <div className="surface p-5">
           <h2 className="mb-4 text-base font-bold">Savings history</h2>
           <div className="grid gap-2">
             {config.deposits.map((d, i) => (
-              <div key={i} className="flex items-center justify-between rounded-xl border border-white/8 bg-white/3 px-4 py-3">
+              <div key={i} className="flex items-center justify-between surface-inset px-4 py-3">
                 <div>
                   <div className="text-[0.85rem] font-semibold text-[var(--accent)]">+{d.amount.toFixed(2)} USDC</div>
                   <div className="text-[0.75rem] text-[var(--muted)]">{d.txNote}</div>

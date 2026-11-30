@@ -155,8 +155,8 @@ export function InvoiceTemplates() {
           { label: "Total uses", value: templates.reduce((sum, t) => sum + t.usageCount, 0) },
           { label: "Most used", value: templates.sort((a, b) => b.usageCount - a.usageCount)[0]?.name.split(" ").slice(0, 2).join(" ") || "—" },
         ].map((s) => (
-          <div key={s.label} className="rounded-[18px] border border-white/8 bg-white/3 p-4">
-            <div className="mb-1 font-[family-name:var(--font-cormorant)] text-[2rem] tracking-[-0.04em] text-[var(--accent)]">{s.value}</div>
+          <div key={s.label} className="surface p-4">
+            <div className="mb-1 num font-medium leading-none text-[1.6rem] text-[var(--accent)]">{s.value}</div>
             <div className="text-[0.78rem] font-bold uppercase tracking-[0.08em] text-[var(--muted-2)]">{s.label}</div>
           </div>
         ))}
@@ -165,7 +165,7 @@ export function InvoiceTemplates() {
       {/* Template list */}
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
         {templates.map((template) => (
-          <div key={template.id} className="rounded-[20px] border border-white/8 bg-white/3 p-5 flex flex-col gap-3">
+          <div key={template.id} className="surface p-5 flex flex-col gap-3">
             <div className="flex items-start justify-between gap-2">
               <div>
                 <div className="mb-1 font-semibold">{template.name}</div>
@@ -178,7 +178,7 @@ export function InvoiceTemplates() {
 
             <div className="grid gap-1.5">
               {template.milestones.map((m, i) => (
-                <div key={m.id} className="flex items-center justify-between rounded-lg border border-white/8 bg-white/3 px-3 py-2 text-[0.8rem]">
+                <div key={m.id} className="flex items-center justify-between surface-inset px-3 py-2 text-[0.8rem]">
                   <span className="text-[var(--muted)]">{m.title || `Milestone ${i + 1}`}</span>
                   <span className="font-semibold">{parseFloat(m.amount || "0").toLocaleString()} {template.currency}</span>
                 </div>
@@ -198,13 +198,13 @@ export function InvoiceTemplates() {
               </button>
               <button
                 onClick={() => duplicateTemplate(template)}
-                className="rounded-xl border border-white/8 bg-white/3 px-3 py-2.5 text-[0.82rem] font-semibold text-[var(--muted)] transition hover:text-[var(--text)]"
+                className="surface-inset px-3 py-2.5 text-[0.82rem] font-semibold text-[var(--muted)] transition hover:text-[var(--text)]"
               >
                 Copy
               </button>
               <button
                 onClick={() => deleteTemplate(template.id)}
-                className="rounded-xl border border-white/8 bg-white/3 px-3 py-2.5 text-[0.82rem] font-semibold text-[var(--muted-2)] transition hover:text-red-400"
+                className="surface-inset px-3 py-2.5 text-[0.82rem] font-semibold text-[var(--muted-2)] transition hover:text-red-400"
               >
                 ✕
               </button>
@@ -231,17 +231,17 @@ export function InvoiceTemplates() {
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
                 placeholder="Template name"
-                className="rounded-xl border border-white/8 bg-white/3 px-4 py-3 text-[0.88rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]"
+                className="surface-inset px-4 py-3 text-[0.88rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]"
               />
               <input
                 value={newDesc}
                 onChange={(e) => setNewDesc(e.target.value)}
                 placeholder="Short description"
-                className="rounded-xl border border-white/8 bg-white/3 px-4 py-3 text-[0.88rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]"
+                className="surface-inset px-4 py-3 text-[0.88rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]"
               />
               <p className="text-[0.78rem] text-[var(--muted)]">Create an invoice first, then save it as a template from the invoice actions panel.</p>
               <div className="flex gap-2">
-                <button onClick={() => setCreating(false)} className="flex-1 rounded-xl border border-white/8 bg-white/3 px-3 py-2.5 text-[0.85rem] font-semibold text-[var(--muted)]">Cancel</button>
+                <button onClick={() => setCreating(false)} className="flex-1 surface-inset px-3 py-2.5 text-[0.85rem] font-semibold text-[var(--muted)]">Cancel</button>
                 <button onClick={() => { router.push("/app/invoices/new"); }} className="flex-1 rounded-xl bg-[var(--accent)] px-3 py-2.5 text-[0.85rem] font-bold text-[#08100b]">Create invoice</button>
               </div>
             </div>

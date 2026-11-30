@@ -70,7 +70,7 @@ export function OverdueBanner() {
           <Link
             key={inv.id}
             href={`/app/invoices/${inv.id}`}
-            className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/8 bg-white/3 px-4 py-3 transition hover:border-white/12"
+            className="flex flex-wrap items-center justify-between gap-3 surface-inset px-4 py-3 transition hover:border-white/12"
           >
             <div>
               <div className="text-[0.88rem] font-semibold">{inv.title}</div>

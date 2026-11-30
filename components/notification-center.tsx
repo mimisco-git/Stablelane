@@ -135,7 +135,7 @@ export function NotificationCenter() {
       </div>
 
       {/* Filter tabs */}
-      <div className="flex flex-wrap gap-2 rounded-[16px] border border-white/8 bg-white/3 p-2">
+      <div className="flex flex-wrap gap-2 surface-inset p-2">
         {(["all", "payment", "escrow", "release", "system"] as const).map((t) => (
           <button key={t} className={tabClass(t)} onClick={() => setFilter(t)}>
             {t === "all" ? `All (${notifs.length})` : t.charAt(0).toUpperCase() + t.slice(1)}
@@ -147,7 +147,7 @@ export function NotificationCenter() {
       {loading ? (
         <div className="py-10 text-center text-[0.9rem] text-[var(--muted)]">Loading notifications...</div>
       ) : filtered.length === 0 ? (
-        <div className="rounded-[20px] border border-white/8 bg-white/3 p-10 text-center">
+        <div className="surface p-10 text-center">
           <div className="mb-2 text-3xl opacity-20">◌</div>
           <p className="text-[0.88rem] text-[var(--muted)]">
             {filter === "all"

@@ -32,7 +32,7 @@ export function InvoiceStatusTransitionPanel({
   }
 
   return (
-    <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+    <section className="surface p-5">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="mb-1 text-base font-bold tracking-normal">Invoice status</h2>
@@ -50,7 +50,7 @@ export function InvoiceStatusTransitionPanel({
         <select
           value={selected}
           onChange={(e) => setSelected(e.target.value)}
-          className="rounded-2xl border border-white/8 bg-white/3 px-4 py-3 text-[var(--text)]"
+          className="surface-inset px-4 py-3 text-[var(--text)]"
         >
           {statusOptions.map((option) => (
             <option key={option}>{option}</option>

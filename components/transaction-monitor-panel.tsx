@@ -145,14 +145,14 @@ export function TransactionMonitorPanel() {
           { label: "Pending", value: String(summary.pending) },
           { label: "Failed", value: String(summary.failed) },
         ].map((card) => (
-          <div key={card.label} className="rounded-[18px] border border-white/8 bg-white/3 p-4">
+          <div key={card.label} className="surface p-4">
             <div className="mb-2 text-[0.72rem] font-bold uppercase tracking-[0.1em] text-[var(--muted-2)]">{card.label}</div>
-            <strong className="block font-[family-name:var(--font-cormorant)] text-[1.8rem] tracking-[-0.04em]">{card.value}</strong>
+            <strong className="block num font-medium leading-none text-[1.6rem]">{card.value}</strong>
           </div>
         ))}
       </div>
 
-      <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+      <section className="surface p-5">
         <div className="mb-4">
           <h2 className="mb-1 text-base font-bold tracking-normal">Onchain transaction monitor</h2>
           <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
@@ -164,7 +164,7 @@ export function TransactionMonitorPanel() {
           {rows.map((row) => {
             const receipt = statusMap[row.txHash] || { status: "unknown" as const };
             return (
-              <div key={`${row.kind}_${row.txHash}`} className="rounded-2xl border border-white/8 bg-white/3 p-4">
+              <div key={`${row.kind}_${row.txHash}`} className="surface-inset p-4">
                 <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <div className="font-semibold text-[var(--text)]">{row.title}</div>

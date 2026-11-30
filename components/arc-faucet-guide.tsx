@@ -71,7 +71,7 @@ export function ArcFaucetGuide({ walletAddress, compact = false }: Props) {
           {walletAddress && (
             <button
               onClick={copyAddress}
-              className="rounded-xl border border-white/8 bg-white/3 px-3 py-2 text-[0.8rem] font-semibold text-[var(--text)] transition hover:bg-white/5"
+              className="surface-inset px-3 py-2 text-[0.8rem] font-semibold text-[var(--text)] transition hover:bg-white/5"
             >
               {copied ? "Copied!" : "Copy my address"}
             </button>
@@ -88,7 +88,7 @@ export function ArcFaucetGuide({ walletAddress, compact = false }: Props) {
             <button
               onClick={() => checkBalance(walletAddress)}
               disabled={checking}
-              className="rounded-xl border border-white/8 bg-white/3 px-3 py-2 text-[0.8rem] text-[var(--muted)] transition hover:text-[var(--text)] disabled:opacity-50"
+              className="surface-inset px-3 py-2 text-[0.8rem] text-[var(--muted)] transition hover:text-[var(--text)] disabled:opacity-50"
             >
               {checking ? "Checking..." : "Refresh balance"}
             </button>
@@ -105,7 +105,7 @@ export function ArcFaucetGuide({ walletAddress, compact = false }: Props) {
 
   // Full version for onboarding / treasury
   return (
-    <div className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+    <div className="surface p-5">
       <div className="mb-4 flex items-center justify-between gap-3">
         <div>
           <h3 className="mb-1 text-base font-bold">Get testnet USDC</h3>
@@ -115,7 +115,7 @@ export function ArcFaucetGuide({ walletAddress, compact = false }: Props) {
         </div>
         {hasBalance && (
           <div className="shrink-0 text-right">
-            <div className="font-[family-name:var(--font-cormorant)] text-[1.6rem] tracking-[-0.04em] text-[var(--accent)]">
+            <div className="num font-medium leading-none text-[1.3rem] text-[var(--accent)]">
               {balance} USDC
             </div>
             <div className="text-[0.72rem] text-[var(--muted)]">Current balance</div>
@@ -171,14 +171,14 @@ export function ArcFaucetGuide({ walletAddress, compact = false }: Props) {
               <button
                 onClick={() => checkBalance(walletAddress)}
                 disabled={checking}
-                className="shrink-0 rounded-xl border border-white/8 bg-white/3 px-3 py-2 text-[0.78rem] font-semibold text-[var(--muted)]"
+                className="shrink-0 surface-inset px-3 py-2 text-[0.78rem] font-semibold text-[var(--muted)]"
               >
                 {checking ? "Checking..." : "Refresh"}
               </button>
             ) : null,
           },
         ].map((item) => (
-          <div key={item.step} className="flex items-center gap-3 rounded-xl border border-white/8 bg-white/3 px-4 py-3">
+          <div key={item.step} className="flex items-center gap-3 surface-inset px-4 py-3">
             <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[rgba(201,255,96,.12)] text-[0.78rem] font-bold text-[var(--accent)]">
               {item.step}
             </div>

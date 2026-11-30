@@ -104,7 +104,7 @@ export function InvitationAcceptanceCenter() {
         />
       ) : null}
 
-      <section className="rounded-[24px] border border-white/8 bg-[linear-gradient(180deg,rgba(16,27,20,.92),rgba(10,18,13,.86))] p-6 shadow-[0_24px_80px_rgba(0,0,0,.24)]">
+      <section className="surface p-6 shadow-[0_24px_80px_rgba(0,0,0,.24)]">
         <div className="mb-2 text-[0.74rem] font-extrabold uppercase tracking-[0.12em] text-[var(--accent)]">
           Invitation acceptance
         </div>

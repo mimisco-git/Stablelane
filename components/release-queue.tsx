@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { ShieldCheck } from "lucide-react";
+import { Section } from "@/components/app/section";
 import { getSupabaseBrowserClient } from "@/lib/supabase-client";
 import type { RemoteInvoiceDraftRow } from "@/lib/types";
 
@@ -32,61 +34,48 @@ export function ReleaseQueue() {
   }
 
   return (
-    <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
-      <div className="mb-4 flex items-center justify-between gap-3">
-        <div>
-          <h2 className="mb-1 text-base font-bold tracking-normal">Release queue</h2>
-          <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
-            Funded escrows awaiting milestone approval.
+    <Section title="Release queue" note="Funded escrows waiting on your approval." href="/app/escrows" linkLabel="Escrows">
+      {loading ? (
+        <div className="grid gap-2">
+          {[0, 1].map((k) => (
+            <div key={k} className="h-14 animate-pulse rounded-[12px] bg-white/[0.035]" />
+          ))}
+        </div>
+      ) : items.length === 0 ? (
+        <div className="flex items-center gap-3 rounded-[14px] border border-dashed border-white/[0.09] px-4 py-4">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.03]">
+            <ShieldCheck className="size-4 text-[#6f7d74]" strokeWidth={1.75} />
+          </span>
+          <p className="text-[0.82rem] leading-5 text-[#8d9a92]">
+            Nothing to release. Funded milestones appear here the moment a client locks USDC.
           </p>
         </div>
-        <Link
-          href="/app/escrows"
-          className="rounded-full border border-[var(--line)] bg-[rgba(201,255,96,.08)] px-3 py-2 text-[0.72rem] font-extrabold uppercase tracking-[0.08em] text-[var(--accent)]"
-        >
-          All escrows
-        </Link>
-      </div>
-
-      {loading ? (
-        <div className="py-6 text-center text-[0.85rem] text-[var(--muted)]">Loading...</div>
-      ) : items.length === 0 ? (
-        <div className="rounded-2xl border border-white/8 bg-white/3 p-6 text-center">
-          <div className="mb-2 text-2xl opacity-20">◈</div>
-          <p className="mb-3 text-[0.88rem] text-[var(--muted)]">No funded escrows waiting. Send an invoice and ask your client to fund escrow.</p>
-          <Link href="/app/invoices/new" className="rounded-full bg-[var(--accent)] px-4 py-2 text-[0.82rem] font-bold text-[#08100b]">
-            Create invoice
-          </Link>
-        </div>
       ) : (
-        <div className="grid gap-2">
+        <ul className="grid gap-2">
           {items.map((item) => {
             const milestoneCount = Array.isArray(item.milestones) ? item.milestones.length : 0;
             return (
-              <Link
-                key={item.id}
-                href={`/app/invoices/${item.id}`}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--line)] bg-[rgba(201,255,96,.04)] px-4 py-3 transition hover:bg-[rgba(201,255,96,.07)]"
-              >
-                <div>
-                  <div className="font-semibold">{item.title}</div>
-                  <div className="text-[0.78rem] text-[var(--muted)]">
-                    {item.client_name} · {milestoneCount} milestone{milestoneCount !== 1 ? "s" : ""}
-                  </div>
-                </div>
-                <div className="flex items-center gap-3">
-                  <span className="font-semibold text-[var(--accent)]">
-                    {Number(item.amount || 0).toLocaleString()} {item.currency}
+              <li key={item.id}>
+                <Link
+                  href={`/app/invoices/${item.id}`}
+                  className="flex items-center justify-between gap-3 rounded-[12px] border border-[rgba(201,255,96,.14)] bg-[rgba(201,255,96,.035)] px-3.5 py-3 transition hover:bg-[rgba(201,255,96,.06)]"
+                >
+                  <span className="min-w-0">
+                    <span className="block truncate text-[0.86rem] font-medium text-[#eef3ee]">{item.title}</span>
+                    <span className="block truncate text-[0.76rem] text-[#7d8a82]">
+                      {item.client_name} · {milestoneCount} milestone{milestoneCount !== 1 ? "s" : ""}
+                    </span>
                   </span>
-                  <span className="rounded-full bg-[rgba(201,255,96,.15)] px-3 py-1 text-[0.7rem] font-bold uppercase tracking-[0.08em] text-[var(--accent)]">
-                    Ready to release
+                  <span className="num shrink-0 text-[0.86rem] text-[var(--accent)]">
+                    {Number(item.amount || 0).toLocaleString("en-US", { minimumFractionDigits: 2 })}
+                    <span className="ml-1 text-[0.68rem] text-[#8fae6a]">{item.currency}</span>
                   </span>
-                </div>
-              </Link>
+                </Link>
+              </li>
             );
           })}
-        </div>
+        </ul>
       )}
-    </section>
+    </Section>
   );
 }

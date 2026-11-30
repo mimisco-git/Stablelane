@@ -224,7 +224,7 @@ export function LaunchHardeningCenter() {
 
   return (
     <div className="grid gap-4">
-      <section className="rounded-[24px] border border-white/8 bg-[linear-gradient(180deg,rgba(16,27,20,.92),rgba(10,18,13,.86))] p-6 shadow-[0_24px_80px_rgba(0,0,0,.24)]">
+      <section className="surface p-6 shadow-[0_24px_80px_rgba(0,0,0,.24)]">
         <div className="mb-2 text-[0.74rem] font-extrabold uppercase tracking-[0.12em] text-[var(--accent)]">
           Launch hardening
         </div>
@@ -242,7 +242,7 @@ export function LaunchHardeningCenter() {
       </section>
 
       <div className="grid gap-4 xl:grid-cols-[1.04fr_.96fr]">
-        <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+        <section className="surface p-5">
           <div className="mb-4">
             <h2 className="mb-1 text-base font-bold tracking-normal">Launch checklist</h2>
             <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
@@ -252,7 +252,7 @@ export function LaunchHardeningCenter() {
 
           <div className="grid gap-3">
             {hardeningItems.map((item) => (
-              <Link key={item.label} href={item.href} className="rounded-2xl border border-white/8 bg-white/3 p-4 transition hover:bg-white/5">
+              <Link key={item.label} href={item.href} className="surface-inset p-4 transition hover:bg-white/5">
                 <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
                   <div className="font-semibold text-[var(--text)]">{item.label}</div>
                   <StatusPill label={item.ready ? "ready" : "needs work"} tone={item.ready ? "done" : "lock"} />
@@ -263,7 +263,7 @@ export function LaunchHardeningCenter() {
           </div>
         </section>
 
-        <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+        <section className="surface p-5">
           <div className="mb-4">
             <h2 className="mb-1 text-base font-bold tracking-normal">Immediate blockers</h2>
             <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
@@ -274,7 +274,7 @@ export function LaunchHardeningCenter() {
           {blockers.length ? (
             <div className="grid gap-3">
               {blockers.map((item) => (
-                <div key={item.label} className="rounded-2xl border border-white/8 bg-white/3 p-4">
+                <div key={item.label} className="surface-inset p-4">
                   <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
                     <div className="font-semibold text-[var(--text)]">{item.label}</div>
                     <StatusPill label="blocker" tone="lock" />
@@ -297,7 +297,7 @@ export function LaunchHardeningCenter() {
       </div>
 
       <div className="grid gap-4 xl:grid-cols-[1.04fr_.96fr]">
-        <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+        <section className="surface p-5">
           <div className="mb-4">
             <h2 className="mb-1 text-base font-bold tracking-normal">Hardening actions</h2>
             <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
@@ -323,26 +323,26 @@ export function LaunchHardeningCenter() {
           </div>
 
           <div className="mt-4 grid gap-3 md:grid-cols-2">
-            <Link href="/app/readiness" className="rounded-2xl border border-white/8 bg-white/3 p-4 transition hover:bg-white/5">
+            <Link href="/app/readiness" className="surface-inset p-4 transition hover:bg-white/5">
               <div className="mb-1 font-semibold text-[var(--text)]">Open readiness</div>
               <div className="text-[0.84rem] leading-6 text-[var(--muted)]">Review provider, identity, preview, and notification readiness.</div>
             </Link>
-            <Link href="/app/account" className="rounded-2xl border border-white/8 bg-white/3 p-4 transition hover:bg-white/5">
+            <Link href="/app/account" className="surface-inset p-4 transition hover:bg-white/5">
               <div className="mb-1 font-semibold text-[var(--text)]">Open account methods</div>
               <div className="text-[0.84rem] leading-6 text-[var(--muted)]">Inspect current email session, wallet state, and enabled providers.</div>
             </Link>
-            <Link href="/app/identity" className="rounded-2xl border border-white/8 bg-white/3 p-4 transition hover:bg-white/5">
+            <Link href="/app/identity" className="surface-inset p-4 transition hover:bg-white/5">
               <div className="mb-1 font-semibold text-[var(--text)]">Open identity center</div>
               <div className="text-[0.84rem] leading-6 text-[var(--muted)]">Link verified wallet access into the workspace profile.</div>
             </Link>
-            <Link href="/app/preferences" className="rounded-2xl border border-white/8 bg-white/3 p-4 transition hover:bg-white/5">
+            <Link href="/app/preferences" className="surface-inset p-4 transition hover:bg-white/5">
               <div className="mb-1 font-semibold text-[var(--text)]">Open notification preferences</div>
               <div className="text-[0.84rem] leading-6 text-[var(--muted)]">Make sure alert defaults are intentional before launch.</div>
             </Link>
           </div>
         </section>
 
-        <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+        <section className="surface p-5">
           <div className="mb-4">
             <h2 className="mb-1 text-base font-bold tracking-normal">Go-live notes</h2>
             <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
@@ -358,7 +358,7 @@ export function LaunchHardeningCenter() {
               "Make sure at least one verified wallet session and one email identity flow have both been tested successfully.",
               "Confirm audit trail, ledger, and transaction monitor all show real data before launch.",
             ].map((item) => (
-              <div key={item} className="rounded-2xl border border-white/8 bg-white/3 px-4 py-4 text-[0.84rem] leading-6 text-[var(--muted)]">
+              <div key={item} className="surface-inset px-4 py-4 text-[0.84rem] leading-6 text-[var(--muted)]">
                 {item}
               </div>
             ))}

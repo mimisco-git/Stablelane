@@ -19,7 +19,7 @@ export function ActingRoleSwitcher() {
   }
 
   return (
-    <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+    <section className="surface p-5">
       <div className="mb-4">
         <h2 className="mb-1 text-base font-bold tracking-normal">Acting role preview</h2>
         <p className="text-[0.84rem] leading-6 text-[var(--muted)]">

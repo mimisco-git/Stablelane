@@ -101,7 +101,7 @@ export function AppEntryPanel() {
           <button
             type="button"
             onClick={continueWithEmail}
-            className="rounded-[22px] border border-white/8 bg-white/3 p-5 text-left transition hover:bg-white/5"
+            className="surface p-5 text-left transition hover:bg-white/5"
           >
             <div className="mb-1 text-[0.8rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Option 1</div>
             <div className="mb-2 text-lg font-semibold text-[var(--text)]">Continue with email</div>
@@ -114,7 +114,7 @@ export function AppEntryPanel() {
             type="button"
             onClick={continueWithWallet}
             disabled={busy}
-            className="rounded-[22px] border border-white/8 bg-white/3 p-5 text-left transition hover:bg-white/5 disabled:opacity-70"
+            className="surface p-5 text-left transition hover:bg-white/5 disabled:opacity-70"
           >
             <div className="mb-1 text-[0.8rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Option 2</div>
             <div className="mb-2 text-lg font-semibold text-[var(--text)]">{busy ? "Connecting wallet..." : "Continue with wallet"}</div>
@@ -126,7 +126,7 @@ export function AppEntryPanel() {
           <button
             type="button"
             onClick={continueInPreview}
-            className="rounded-[22px] border border-white/8 bg-white/3 p-5 text-left transition hover:bg-white/5"
+            className="surface p-5 text-left transition hover:bg-white/5"
           >
             <div className="mb-1 text-[0.8rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Option 3</div>
             <div className="mb-2 text-lg font-semibold text-[var(--text)]">Continue in preview mode</div>
@@ -143,26 +143,26 @@ export function AppEntryPanel() {
         ) : null}
       </section>
 
-      <aside className="rounded-[24px] border border-white/8 bg-white/3 p-6">
+      <aside className="surface p-6">
         <div className="mb-4 text-[0.74rem] font-extrabold uppercase tracking-[0.12em] text-[var(--accent)]">
           Current entry behavior
         </div>
 
         <div className="grid gap-3">
-          <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+          <div className="surface-inset p-4">
             <div className="mb-1 text-[0.78rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Wallet hint</div>
             <div className="font-semibold text-[var(--text)]">{walletHint ? shortWallet(walletHint) : "No wallet stored yet"}</div>
           </div>
 
-          <div className="rounded-2xl border border-white/8 bg-white/3 p-4 text-[0.84rem] leading-6 text-[var(--muted)]">
+          <div className="surface-inset p-4 text-[0.84rem] leading-6 text-[var(--muted)]">
             A wallet should only prompt when you explicitly choose the wallet path || click a wallet action inside the app.
           </div>
 
-          <div className="rounded-2xl border border-white/8 bg-white/3 p-4 text-[0.84rem] leading-6 text-[var(--muted)]">
+          <div className="surface-inset p-4 text-[0.84rem] leading-6 text-[var(--muted)]">
             Email sign-in remains the route for synced account access and database-backed records.
           </div>
 
-          <div className="rounded-2xl border border-white/8 bg-white/3 p-4 text-[0.84rem] leading-6 text-[var(--muted)]">
+          <div className="surface-inset p-4 text-[0.84rem] leading-6 text-[var(--muted)]">
             Preview mode is still useful for browsing the product before committing to either auth path.
           </div>
         </div>

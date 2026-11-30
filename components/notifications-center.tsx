@@ -144,7 +144,7 @@ export function NotificationsCenter() {
 
   return (
     <div className="grid gap-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-white/8 bg-white/3 p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 surface p-5">
         <div>
           <h2 className="mb-1 text-base font-bold tracking-normal">Workspace notifications</h2>
           <p className="text-[0.84rem] leading-6 text-[var(--muted)]">

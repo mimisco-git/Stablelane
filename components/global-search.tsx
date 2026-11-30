@@ -115,14 +115,14 @@ export function GlobalSearch() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex items-center gap-2 rounded-xl border border-white/8 bg-white/3 px-3 py-2 text-[0.8rem] text-[var(--muted)] transition hover:bg-white/5"
+        className="flex h-9 items-center gap-2 rounded-[10px] border border-white/[0.07] bg-white/[0.03] px-2.5 text-[0.82rem] text-[#8d9a92] transition hover:bg-white/[0.06] hover:text-[#eaf1ea] sm:w-56 lg:w-64"
       >
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
           <circle cx="6" cy="6" r="4.5" stroke="currentColor" strokeWidth="1.3"/>
           <path d="M9.5 9.5L12 12" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/>
         </svg>
-        <span className="hidden sm:block">Search</span>
-        <span className="hidden rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 text-[0.68rem] sm:block">⌘K</span>
+        <span className="hidden sm:block">Search invoices, clients…</span>
+        <span className="ml-auto hidden rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 font-mono text-[0.66rem] sm:block">⌘K</span>
       </button>
 
       {open && (
@@ -159,7 +159,7 @@ export function GlobalSearch() {
                   onClick={() => go(r.href)}
                   className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition hover:bg-white/5"
                 >
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/8 bg-white/3 text-[var(--muted)]">{icon(r.type)}</span>
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center surface-inset text-[var(--muted)]">{icon(r.type)}</span>
                   <div>
                     <div className="text-[0.88rem] font-semibold text-[var(--text)]">{r.title}</div>
                     <div className="text-[0.75rem] text-[var(--muted)]">{r.subtitle}</div>

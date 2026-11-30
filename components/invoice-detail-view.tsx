@@ -125,7 +125,7 @@ export function InvoiceDetailView({ invoiceId }: InvoiceDetailViewProps) {
   if (!invoice) {
     return (
       <div className="grid gap-4">
-        <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+        <section className="surface p-5">
           <h2 className="mb-3 text-base font-bold tracking-normal">Invoice not found</h2>
           <p className="mb-4 text-[0.9rem] leading-7 text-[var(--muted)]">
             This invoice could not be found in your workspace records or local browser drafts.
@@ -152,7 +152,7 @@ export function InvoiceDetailView({ invoiceId }: InvoiceDetailViewProps) {
       </div>
 
       <div className="grid gap-4 xl:grid-cols-[1.08fr_.92fr]">
-        <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+        <section className="surface p-5">
           <h2 className="mb-4 text-base font-bold tracking-normal">Invoice summary</h2>
           <div className="grid gap-3 md:grid-cols-2">
             {[
@@ -163,7 +163,7 @@ export function InvoiceDetailView({ invoiceId }: InvoiceDetailViewProps) {
               ["Status", invoice.status],
               ["Due date", invoice.dueDate || "Not set"],
             ].map(([label, value]) => (
-              <div key={label} className="rounded-2xl border border-white/8 bg-white/3 p-4">
+              <div key={label} className="surface-inset p-4">
                 <div className="mb-1 text-[0.78rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">{label}</div>
                 <div className="font-semibold">{value}</div>
               </div>
@@ -171,21 +171,21 @@ export function InvoiceDetailView({ invoiceId }: InvoiceDetailViewProps) {
           </div>
 
           <div className="mt-4 grid gap-3 md:grid-cols-3">
-            <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+            <div className="surface-inset p-4">
               <div className="mb-1 text-[0.78rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Escrow state</div>
               <div className="font-semibold">{invoice.escrowStatus || "draft"}</div>
             </div>
-            <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+            <div className="surface-inset p-4">
               <div className="mb-1 text-[0.78rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Funding tx</div>
               <div className="font-semibold">{invoice.fundingTxHash ? `${invoice.fundingTxHash.slice(0, 8)}...${invoice.fundingTxHash.slice(-6)}` : "Not set"}</div>
             </div>
-            <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+            <div className="surface-inset p-4">
               <div className="mb-1 text-[0.78rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Release tx</div>
               <div className="font-semibold">{invoice.releaseTxHash ? `${invoice.releaseTxHash.slice(0, 8)}...${invoice.releaseTxHash.slice(-6)}` : "Not set"}</div>
             </div>
           </div>
 
-          <div className="mt-4 rounded-2xl border border-white/8 bg-white/3 p-4">
+          <div className="mt-4 surface-inset p-4">
             <div className="mb-2 font-semibold">Scope and notes</div>
             <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
               {invoice.description || "No invoice description was saved yet."}
@@ -193,7 +193,7 @@ export function InvoiceDetailView({ invoiceId }: InvoiceDetailViewProps) {
           </div>
         </section>
 
-        <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+        <section className="surface p-5">
           <h2 className="mb-4 text-base font-bold tracking-normal">Actions</h2>
           <div className="grid gap-3">
             <button
@@ -340,12 +340,12 @@ const btn = document.activeElement as HTMLButtonElement; if (btn) { const orig =
             </Link>
           </div>
           {actionMessage ? (
-            <div className="mt-4 rounded-2xl border border-white/8 bg-white/3 px-4 py-3 text-[0.84rem] text-[var(--muted)]">
+            <div className="mt-4 surface-inset px-4 py-3 text-[0.84rem] text-[var(--muted)]">
               {actionMessage}
             </div>
           ) : null}
 
-          <div className="mt-4 rounded-2xl border border-white/8 bg-white/3 p-4">
+          <div className="mt-4 surface-inset p-4">
             <div className="mb-2 font-semibold">Payout split total</div>
             <div className="mb-2 text-[1.2rem] font-bold text-[var(--text)]">{totalSplit}%</div>
             <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
@@ -406,7 +406,7 @@ const btn = document.activeElement as HTMLButtonElement; if (btn) { const orig =
       ) : null}
 
       <div className="grid gap-4 xl:grid-cols-[1.02fr_.98fr]">
-        <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+        <section className="surface p-5">
           <div className="mb-4 flex items-center justify-between gap-3">
             <h2 className="text-base font-bold tracking-normal">Milestones</h2>
             <StatusPill label={`${invoice.milestones.length} milestones`} tone="live" />
@@ -415,7 +415,7 @@ const btn = document.activeElement as HTMLButtonElement; if (btn) { const orig =
           <div className="grid gap-3">
             {invoice.milestones.length ? (
               invoice.milestones.map((milestone, index) => (
-                <div key={milestone.id || `${milestone.title}-${index}`} className="rounded-2xl border border-white/8 bg-white/3 p-4">
+                <div key={milestone.id || `${milestone.title}-${index}`} className="surface-inset p-4">
                   <div className="mb-2 flex items-center justify-between gap-3">
                     <strong>{milestone.title || `Milestone ${index + 1}`}</strong>
                     <span className="font-semibold">{symbol}{milestone.amount || "0"} {invoice.currency}</span>
@@ -424,14 +424,14 @@ const btn = document.activeElement as HTMLButtonElement; if (btn) { const orig =
                 </div>
               ))
             ) : (
-              <div className="rounded-2xl border border-white/8 bg-white/3 p-4 text-[0.84rem] text-[var(--muted)]">
+              <div className="surface-inset p-4 text-[0.84rem] text-[var(--muted)]">
                 No milestones were saved for this invoice yet.
               </div>
             )}
           </div>
         </section>
 
-        <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+        <section className="surface p-5">
           <div className="mb-4 flex items-center justify-between gap-3">
             <h2 className="text-base font-bold tracking-normal">Payout split</h2>
             <StatusPill label={`${totalSplit}% total`} tone={totalSplit === 100 ? "done" : "lock"} />
@@ -440,7 +440,7 @@ const btn = document.activeElement as HTMLButtonElement; if (btn) { const orig =
           <div className="grid gap-3">
             {invoice.splits.length ? (
               invoice.splits.map((split, index) => (
-                <div key={split.id || `${split.member}-${index}`} className="grid gap-2 rounded-2xl border border-white/8 bg-white/3 p-4">
+                <div key={split.id || `${split.member}-${index}`} className="grid gap-2 surface-inset p-4">
                   <div className="flex items-center justify-between gap-3">
                     <strong>{split.member || "Unnamed collaborator"}</strong>
                     <span className="font-semibold">{split.percent}%</span>
@@ -454,7 +454,7 @@ const btn = document.activeElement as HTMLButtonElement; if (btn) { const orig =
                 </div>
               ))
             ) : (
-              <div className="rounded-2xl border border-white/8 bg-white/3 p-4 text-[0.84rem] text-[var(--muted)]">
+              <div className="surface-inset p-4 text-[0.84rem] text-[var(--muted)]">
                 No payout split was saved for this invoice yet.
               </div>
             )}

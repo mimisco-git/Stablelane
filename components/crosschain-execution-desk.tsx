@@ -139,7 +139,7 @@ export function CrosschainExecutionDesk() {
   }
 
   return (
-    <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+    <section className="surface p-5">
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="mb-1 text-base font-bold tracking-normal">Crosschain settlement execution runner</h2>
@@ -157,7 +157,7 @@ export function CrosschainExecutionDesk() {
             <select
               value={route}
               onChange={(e) => setRoute(e.target.value as RouteKey)}
-              className="rounded-2xl border border-white/8 bg-white/3 px-4 py-3 text-[var(--text)]"
+              className="surface-inset px-4 py-3 text-[var(--text)]"
             >
               <option value="cctp">CCTP route</option>
               <option value="gateway">Gateway reserve route</option>
@@ -169,7 +169,7 @@ export function CrosschainExecutionDesk() {
             <select
               value={asset}
               onChange={(e) => setAsset(e.target.value)}
-              className="rounded-2xl border border-white/8 bg-white/3 px-4 py-3 text-[var(--text)]"
+              className="surface-inset px-4 py-3 text-[var(--text)]"
             >
               <option value="USDC">USDC</option>
               <option value="EURC">EURC</option>
@@ -181,7 +181,7 @@ export function CrosschainExecutionDesk() {
             <input
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
-              className="rounded-2xl border border-white/8 bg-white/3 px-4 py-3 text-[var(--text)] outline-none"
+              className="surface-inset px-4 py-3 text-[var(--text)] outline-none"
             />
           </label>
 
@@ -190,7 +190,7 @@ export function CrosschainExecutionDesk() {
             <input
               value={sourceChain}
               onChange={(e) => setSourceChain(e.target.value)}
-              className="rounded-2xl border border-white/8 bg-white/3 px-4 py-3 text-[var(--text)] outline-none"
+              className="surface-inset px-4 py-3 text-[var(--text)] outline-none"
             />
           </label>
 
@@ -199,7 +199,7 @@ export function CrosschainExecutionDesk() {
             <input
               value={destinationBucket}
               onChange={(e) => setDestinationBucket(e.target.value)}
-              className="rounded-2xl border border-white/8 bg-white/3 px-4 py-3 text-[var(--text)] outline-none"
+              className="surface-inset px-4 py-3 text-[var(--text)] outline-none"
             />
           </label>
 
@@ -213,15 +213,15 @@ export function CrosschainExecutionDesk() {
         </div>
 
         <div className="grid gap-3">
-          <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+          <div className="surface-inset p-4">
             <div className="mb-1 text-[0.76rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Execution route</div>
             <div className="font-semibold">{preview}</div>
           </div>
-          <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+          <div className="surface-inset p-4">
             <div className="mb-1 text-[0.76rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Token messenger</div>
             <div className="break-all text-[0.84rem] font-semibold text-[var(--text)]">{arcFundingEnv.cctpTokenMessenger || "Not configured yet"}</div>
           </div>
-          <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+          <div className="surface-inset p-4">
             <div className="mb-1 text-[0.76rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Message transmitter</div>
             <div className="break-all text-[0.84rem] font-semibold text-[var(--text)]">{arcFundingEnv.cctpMessageTransmitter || "Not configured yet"}</div>
           </div>
@@ -230,7 +230,7 @@ export function CrosschainExecutionDesk() {
 
       <div className="mt-5 grid gap-3">
         {intents.length ? intents.map((intent) => (
-          <div key={intent.id} className="rounded-2xl border border-white/8 bg-white/3 p-4">
+          <div key={intent.id} className="surface-inset p-4">
             <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <div className="font-semibold">{intent.amount} {intent.asset} · {intent.route.toUpperCase()}</div>
@@ -262,7 +262,7 @@ export function CrosschainExecutionDesk() {
             </div>
           </div>
         )) : (
-          <div className="rounded-2xl border border-white/8 bg-white/3 p-4 text-[0.84rem] text-[var(--muted)]">
+          <div className="surface-inset p-4 text-[0.84rem] text-[var(--muted)]">
             No execution intents yet.
           </div>
         )}

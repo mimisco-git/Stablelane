@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { StatusPill } from "@/components/status-pill";
 import { siteConfig } from "@/lib/site";
 import { useAppEnvironment } from "@/lib/use-app-environment";
 import { LoadingState, InlineNotice } from "@/components/ui-state";
@@ -155,54 +156,52 @@ export function WalletConnectPanel() {
   }
 
   return (
-    <section className="rounded-[20px] border border-white/8 bg-[linear-gradient(180deg,rgba(16,27,20,.88),rgba(10,18,13,.84))] p-5 shadow-[0_18px_60px_rgba(0,0,0,.2)]">
+    <section className="surface p-5">
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <div className="mb-1 text-[0.74rem] font-extrabold uppercase tracking-[0.12em] text-[var(--accent)]">
-            Optional wallet and environment
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h2 className="text-[0.98rem] font-semibold text-[#eef3ee]">{statusTitle}</h2>
+            <StatusPill
+              label={onExpectedNetwork && walletAddress ? "Ready" : network.mode === "preview" ? "Preview mode" : "Optional"}
+              tone={onExpectedNetwork && walletAddress ? "done" : "neutral"}
+            />
           </div>
-          <h2 className="text-base font-bold tracking-normal">{statusTitle}</h2>
-          <p className="mt-1 max-w-xl text-[0.84rem] leading-6 text-[var(--muted)]">
-            Wallet connection is optional. Use it only when you need Arc funding, Gateway, escrow, or release actions. You can stay signed in with email first and connect wallet later.
+          <p className="mt-1 max-w-2xl text-[0.82rem] leading-6 text-[#7d8a82]">
+            Only needed for funding, escrow and release actions. You can work signed in with email and connect a wallet later.
           </p>
         </div>
-        <div className={`rounded-full px-3 py-2 text-[0.72rem] font-extrabold uppercase tracking-[0.08em] ${
-          onExpectedNetwork && walletAddress
-            ? "bg-[rgba(201,255,96,.11)] text-[var(--accent)]"
-            : "bg-white/8 text-[var(--muted)]"
-        }`}>
-          {onExpectedNetwork && walletAddress ? "Ready" : network.mode === "preview" ? "Preview mode" : "Check required"}
-        </div>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-3">
-        <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
-          <div className="mb-1 text-[0.78rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Wallet</div>
-          <div className="font-semibold text-[var(--text)]">
-            {walletAddress ? shortAddress(walletAddress) : installed ? "Optional for now" : "No wallet found"}
-          </div>
+      <dl className="grid overflow-hidden rounded-[14px] border border-white/[0.06] bg-white/[0.015] sm:grid-cols-3">
+        <div className="px-4 py-3">
+          <dt className="text-[0.72rem] text-[#6f7d74]">Wallet</dt>
+          <dd className="num mt-1 text-[0.86rem] text-[#eef3ee]">
+            {walletAddress ? shortAddress(walletAddress) : installed ? "Not connected" : "No wallet found"}
+          </dd>
         </div>
-        <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
-          <div className="mb-1 text-[0.78rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Chain</div>
-          <div className="font-semibold text-[var(--text)]">
+        <div className="border-t border-white/[0.06] px-4 py-3 sm:border-l sm:border-t-0">
+          <dt className="text-[0.72rem] text-[#6f7d74]">Chain</dt>
+          <dd className="num mt-1 text-[0.86rem] text-[#eef3ee]">
             {chainId ? chainId : network.mode === "preview" ? "Preview only" : "Unknown"}
-          </div>
+          </dd>
         </div>
-        <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
-          <div className="mb-1 text-[0.78rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Explorer</div>
-          <Link href={network.explorerUrl || siteConfig.arc.explorerUrl} target="_blank" className="font-semibold text-[var(--accent)]">
-            Open explorer
-          </Link>
+        <div className="border-t border-white/[0.06] px-4 py-3 sm:border-l sm:border-t-0">
+          <dt className="text-[0.72rem] text-[#6f7d74]">Explorer</dt>
+          <dd className="mt-1 text-[0.86rem]">
+            <Link href={network.explorerUrl || siteConfig.arc.explorerUrl} target="_blank" className="font-medium text-[var(--accent)] hover:underline">
+              Open explorer ↗
+            </Link>
+          </dd>
         </div>
-      </div>
+      </dl>
 
-      <div className="mt-4 flex flex-wrap gap-3">
+      <div className="mt-4 flex flex-wrap gap-2">
         {installed && !walletAddress ? (
           <button
             type="button"
             disabled={busy}
             onClick={connectWallet}
-            className="rounded-full bg-[var(--accent)] px-4 py-3 text-[0.92rem] font-bold text-[#08100b] disabled:opacity-70"
+            className="inline-flex h-9 items-center rounded-[10px] bg-[var(--accent)] px-4 text-[0.84rem] font-bold text-[#08100b] disabled:opacity-70"
           >
             {busy ? "Connecting..." : "Connect wallet"}
           </button>
@@ -213,7 +212,7 @@ export function WalletConnectPanel() {
             type="button"
             disabled={busy}
             onClick={switchNetwork}
-            className="rounded-full bg-[var(--accent)] px-4 py-3 text-[0.92rem] font-bold text-[#08100b] disabled:opacity-70"
+            className="inline-flex h-9 items-center rounded-[10px] bg-[var(--accent)] px-4 text-[0.84rem] font-bold text-[#08100b] disabled:opacity-70"
           >
             {busy ? "Switching..." : "Switch to selected network"}
           </button>
@@ -223,7 +222,7 @@ export function WalletConnectPanel() {
           <Link
             href="https://metamask.io/download/"
             target="_blank"
-            className="rounded-full border border-white/8 bg-white/3 px-4 py-3 text-[0.92rem] font-bold text-[var(--text)]"
+            className="inline-flex h-9 items-center rounded-[10px] border border-white/[0.08] bg-white/[0.03] px-4 text-[0.84rem] font-semibold text-[#e4ebe4] transition hover:bg-white/[0.06]"
           >
             Install a wallet
           </Link>
@@ -231,7 +230,7 @@ export function WalletConnectPanel() {
 
         <Link
           href="/app/settings"
-          className="rounded-full border border-white/8 bg-white/3 px-4 py-3 text-[0.92rem] font-bold text-[var(--text)]"
+          className="inline-flex h-9 items-center rounded-[10px] border border-white/[0.08] bg-white/[0.03] px-4 text-[0.84rem] font-semibold text-[#e4ebe4] transition hover:bg-white/[0.06]"
         >
           Open settings
         </Link>

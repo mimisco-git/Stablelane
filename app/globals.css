@@ -98,10 +98,11 @@ body > * { position: relative; z-index: 1; }
 }
 
 /* Premium scrollbar */
-::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(201,255,96,0.2); border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(201,255,96,0.35); }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.16); background-clip: padding-box; }
+html { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.1) transparent; }
 
 /* App shell transitions */
 .page-enter { animation: pageEnter 0.4s cubic-bezier(0.16,1,0.3,1) forwards; }
@@ -135,3 +136,40 @@ button, a { transition-property: color, background-color, border-color, transfor
 @media (prefers-reduced-motion: reduce) {
   .hero-rise, .hero-word { animation: none; }
 }
+
+/* ── App workspace surfaces ─────────────────────────────────────────────────
+   One card style and one inset style for every page inside /app, in place of
+   the many hand-written border/background combinations used before. */
+@utility surface {
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.042), rgba(255, 255, 255, 0.016));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 24px 60px -32px rgba(0, 0, 0, 0.7);
+}
+@utility surface-inset {
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.022);
+}
+@utility num {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* Inside the app, quiet the landing page's grid and noise overlays so data reads first. */
+body:has(.app-scope)::before { opacity: 0.45; }
+
+/* Section headings inside cards: calmer weight and size, consistent everywhere. */
+.app-scope h2 { letter-spacing: -0.01em; }
+
+/* Form fields share one look across the workspace. */
+.app-scope :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea) {
+  transition: border-color 160ms, background-color 160ms, box-shadow 160ms;
+}
+.app-scope :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea):focus {
+  border-color: rgba(201, 255, 96, 0.35);
+  box-shadow: 0 0 0 3px rgba(201, 255, 96, 0.08);
+  outline: none;
+}
+.app-nav-scroll { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.08) transparent; }

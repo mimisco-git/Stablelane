@@ -5,7 +5,7 @@ import { StatusPill } from "@/components/status-pill";
 export function ArcNativeFinancePanel() {
   return (
     <div className="grid gap-4">
-      <section className="rounded-[24px] border border-white/8 bg-[linear-gradient(180deg,rgba(16,27,20,.88),rgba(10,18,13,.82))] p-6 shadow-[0_24px_80px_rgba(0,0,0,.26)]">
+      <section className="surface p-6 shadow-[0_24px_80px_rgba(0,0,0,.26)]">
         <div className="mb-5 flex flex-wrap items-start justify-between gap-4">
           <div>
             <div className="mb-2 text-[0.74rem] font-extrabold uppercase tracking-[0.12em] text-[var(--accent)]">
@@ -24,19 +24,19 @@ export function ArcNativeFinancePanel() {
         </div>
 
         <div className="grid gap-3 md:grid-cols-4">
-          <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+          <div className="surface-inset p-4">
             <div className="mb-1 text-[0.76rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Network</div>
             <div className="font-semibold">{arcTestnetFinance.networkName}</div>
           </div>
-          <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+          <div className="surface-inset p-4">
             <div className="mb-1 text-[0.76rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Chain ID</div>
             <div className="font-semibold">{arcTestnetFinance.chainId}</div>
           </div>
-          <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+          <div className="surface-inset p-4">
             <div className="mb-1 text-[0.76rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Gas token</div>
             <div className="font-semibold">{arcTestnetFinance.gasToken.symbol}</div>
           </div>
-          <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+          <div className="surface-inset p-4">
             <div className="mb-1 text-[0.76rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Finality</div>
             <div className="font-semibold">{arcTestnetFinance.finality.headline}</div>
           </div>
@@ -56,7 +56,7 @@ export function ArcNativeFinancePanel() {
       </section>
 
       <div className="grid gap-4 xl:grid-cols-[1.05fr_.95fr]">
-        <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+        <section className="surface p-5">
           <div className="mb-4">
             <h2 className="mb-1 text-base font-bold tracking-normal">Stablecoin asset registry</h2>
             <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
@@ -66,7 +66,7 @@ export function ArcNativeFinancePanel() {
 
           <div className="grid gap-3">
             {arcTestnetFinance.stablecoins.map((asset) => (
-              <div key={asset.label} className="rounded-2xl border border-white/8 bg-white/3 p-4">
+              <div key={asset.label} className="surface-inset p-4">
                 <div className="mb-2 flex items-center justify-between gap-3">
                   <strong>{asset.label}</strong>
                   <StatusPill label={`${asset.decimals} decimals`} tone="live" />
@@ -79,7 +79,7 @@ export function ArcNativeFinancePanel() {
           </div>
         </section>
 
-        <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+        <section className="surface p-5">
           <div className="mb-4">
             <h2 className="mb-1 text-base font-bold tracking-normal">Operational rails</h2>
             <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
@@ -89,7 +89,7 @@ export function ArcNativeFinancePanel() {
 
           <div className="grid gap-3">
             {arcSettlementLanes.map((lane) => (
-              <div key={lane.title} className="rounded-2xl border border-white/8 bg-white/3 p-4">
+              <div key={lane.title} className="surface-inset p-4">
                 <div className="mb-2 flex items-center justify-between gap-3">
                   <strong>{lane.title}</strong>
                   <StatusPill label={lane.status} tone={lane.status === "Active now" ? "done" : lane.status === "Next build" ? "lock" : "neutral"} />

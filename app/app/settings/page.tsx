@@ -11,7 +11,7 @@ export default function SettingsPage() {
       badge="Settings"
     >
       <div className="grid gap-4">
-        <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+        <section className="surface p-5">
           <h2 className="mb-4 text-base font-bold tracking-normal">Workspace</h2>
           <WorkspaceSettingsForm />
         </section>

@@ -56,7 +56,7 @@ export function AuthBanner() {
 
   if (loading) {
     return (
-      <div className="rounded-[20px] border border-white/8 bg-white/3 p-4 text-[0.84rem] text-[var(--muted)]">
+      <div className="surface p-4 text-[0.84rem] text-[var(--muted)]">
         Checking workspace session...
       </div>
     );
@@ -84,7 +84,7 @@ export function AuthBanner() {
   }
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-white/8 bg-white/3 px-4 py-3 text-[0.84rem]">
+    <div className="flex flex-wrap items-center justify-between gap-3 surface px-4 py-3 text-[0.84rem]">
       <p className="text-[var(--muted)]">
         Signed in as <strong className="text-[var(--text)]">{email}</strong>. Wallet connection stays optional until you need a wallet action.
       </p>

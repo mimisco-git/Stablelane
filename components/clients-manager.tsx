@@ -67,7 +67,7 @@ export function ClientsManager() {
 
   return (
     <div className="grid gap-4 xl:grid-cols-[.95fr_1.05fr]">
-      <form onSubmit={onSubmit} className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+      <form onSubmit={onSubmit} className="surface p-5">
         <h2 className="mb-4 text-base font-bold tracking-normal">Add client</h2>
         <div className="grid gap-3">
           <label className="grid gap-2 text-[0.84rem] text-[var(--muted)]">
@@ -75,7 +75,7 @@ export function ClientsManager() {
             <input
               value={form.client_name}
               onChange={(e) => setForm((prev) => ({ ...prev, client_name: e.target.value }))}
-              className="rounded-2xl border border-white/8 bg-white/3 px-4 py-3 text-[var(--text)] outline-none"
+              className="surface-inset px-4 py-3 text-[var(--text)] outline-none"
             />
           </label>
           <label className="grid gap-2 text-[0.84rem] text-[var(--muted)]">
@@ -84,7 +84,7 @@ export function ClientsManager() {
               type="email"
               value={form.client_email}
               onChange={(e) => setForm((prev) => ({ ...prev, client_email: e.target.value }))}
-              className="rounded-2xl border border-white/8 bg-white/3 px-4 py-3 text-[var(--text)] outline-none"
+              className="surface-inset px-4 py-3 text-[var(--text)] outline-none"
             />
           </label>
           <label className="grid gap-2 text-[0.84rem] text-[var(--muted)]">
@@ -93,7 +93,7 @@ export function ClientsManager() {
               value={form.client_wallet}
               onChange={(e) => setForm((prev) => ({ ...prev, client_wallet: e.target.value }))}
               placeholder="Optional"
-              className="rounded-2xl border border-white/8 bg-white/3 px-4 py-3 text-[var(--text)] outline-none"
+              className="surface-inset px-4 py-3 text-[var(--text)] outline-none"
             />
           </label>
           <label className="grid gap-2 text-[0.84rem] text-[var(--muted)]">
@@ -102,7 +102,7 @@ export function ClientsManager() {
               rows={4}
               value={form.notes}
               onChange={(e) => setForm((prev) => ({ ...prev, notes: e.target.value }))}
-              className="rounded-[18px] border border-white/8 bg-white/3 px-4 py-3 text-[var(--text)] outline-none"
+              className="surface px-4 py-3 text-[var(--text)] outline-none"
             />
           </label>
           <button
@@ -120,14 +120,14 @@ export function ClientsManager() {
         ) : null}
       </form>
 
-      <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+      <section className="surface p-5">
         <h2 className="mb-4 text-base font-bold tracking-normal">Clients</h2>
         {loading ? (
           <LoadingState title="Loading clients" detail="Stablelane is checking your saved client records." />
         ) : clients.length ? (
           <div className="grid gap-3">
             {clients.map((client) => (
-              <div key={client.id} className="rounded-2xl border border-white/8 bg-white/3 p-4">
+              <div key={client.id} className="surface-inset p-4">
                 <div className="mb-2 flex items-start justify-between gap-3">
                   <div>
                     <div className="mb-1 font-semibold">{client.client_name}</div>

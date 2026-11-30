@@ -124,7 +124,7 @@ export function OpsCommandCenter() {
 
   return (
     <div className="grid gap-4">
-      <section className="rounded-[24px] border border-white/8 bg-[linear-gradient(180deg,rgba(16,27,20,.92),rgba(10,18,13,.88))] p-6 shadow-[0_24px_80px_rgba(0,0,0,.24)]">
+      <section className="surface p-6 shadow-[0_24px_80px_rgba(0,0,0,.24)]">
         <div className="mb-5 flex flex-wrap items-start justify-between gap-4">
           <div>
             <div className="mb-2 text-[0.74rem] font-extrabold uppercase tracking-[0.12em] text-[var(--accent)]">
@@ -150,16 +150,16 @@ export function OpsCommandCenter() {
             { label: "Pending approvals", value: String(approvals?.pending || 0) },
             { label: "Activity items", value: String(activity.length) },
           ].map((card) => (
-            <div key={card.label} className="rounded-2xl border border-white/8 bg-white/3 p-4">
+            <div key={card.label} className="surface-inset p-4">
               <div className="mb-2 text-[0.72rem] font-bold uppercase tracking-[0.1em] text-[var(--muted-2)]">{card.label}</div>
-              <strong className="block font-[family-name:var(--font-cormorant)] text-[1.8rem] tracking-[-0.04em]">{card.value}</strong>
+              <strong className="block num font-medium leading-none text-[1.6rem]">{card.value}</strong>
             </div>
           ))}
         </div>
       </section>
 
       <div className="grid gap-4 xl:grid-cols-[1.02fr_.98fr]">
-        <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+        <section className="surface p-5">
           <div className="mb-4 flex items-center justify-between gap-3">
             <div>
               <h2 className="mb-1 text-base font-bold tracking-normal">Operational readiness</h2>
@@ -172,7 +172,7 @@ export function OpsCommandCenter() {
 
           <div className="grid gap-3">
             {readinessChecks.map((item) => (
-              <div key={item.label} className="rounded-2xl border border-white/8 bg-white/3 p-4">
+              <div key={item.label} className="surface-inset p-4">
                 <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
                   <strong>{item.label}</strong>
                   <StatusPill label={item.ready ? "ready" : "needs work"} tone={item.ready ? "done" : "lock"} />
@@ -183,7 +183,7 @@ export function OpsCommandCenter() {
           </div>
         </section>
 
-        <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+        <section className="surface p-5">
           <div className="mb-4">
             <h2 className="mb-1 text-base font-bold tracking-normal">Current blockers</h2>
             <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
@@ -194,7 +194,7 @@ export function OpsCommandCenter() {
           {blockers.length ? (
             <div className="grid gap-3">
               {blockers.map((item) => (
-                <div key={item.label} className="rounded-2xl border border-white/8 bg-white/3 p-4">
+                <div key={item.label} className="surface-inset p-4">
                   <div className="mb-1 font-semibold">{item.label}</div>
                   <p className="text-[0.82rem] leading-6 text-[var(--muted)]">{item.detail}</p>
                 </div>
@@ -211,7 +211,7 @@ export function OpsCommandCenter() {
       </div>
 
       <div className="grid gap-4 xl:grid-cols-[1.05fr_.95fr]">
-        <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+        <section className="surface p-5">
           <div className="mb-4">
             <h2 className="mb-1 text-base font-bold tracking-normal">Recent operational signals</h2>
             <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
@@ -222,7 +222,7 @@ export function OpsCommandCenter() {
           {recentSignals.length ? (
             <div className="grid gap-3">
               {recentSignals.map((item) => (
-                <div key={item.id} className="rounded-2xl border border-white/8 bg-white/3 p-4">
+                <div key={item.id} className="surface-inset p-4">
                   <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
                     <div>
                       <div className="font-semibold">{item.title}</div>
@@ -242,7 +242,7 @@ export function OpsCommandCenter() {
           )}
         </section>
 
-        <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+        <section className="surface p-5">
           <div className="mb-4">
             <h2 className="mb-1 text-base font-bold tracking-normal">Ops shortcuts</h2>
             <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
@@ -257,7 +257,7 @@ export function OpsCommandCenter() {
               { href: "/app/arc", title: "Open Arc workspace", detail: "Use balance reading, Gateway flow, escrow funding, and settlement tools." },
               { href: "/app/team", title: "Manage workspace team", detail: "Add approvers and shape the team structure." },
             ].map((item) => (
-              <Link key={item.href} href={item.href} className="rounded-2xl border border-white/8 bg-white/3 p-4 transition hover:bg-white/5">
+              <Link key={item.href} href={item.href} className="surface-inset p-4 transition hover:bg-white/5">
                 <div className="mb-1 font-semibold text-[var(--text)]">{item.title}</div>
                 <div className="text-[0.82rem] leading-6 text-[var(--muted)]">{item.detail}</div>
               </Link>

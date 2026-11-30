@@ -111,7 +111,7 @@ export function OnboardingChecklist() {
   const nextStep = steps.find((s) => !s.done);
 
   return (
-    <div className="rounded-[22px] border border-white/8 bg-white/3 p-5">
+    <div className="surface p-5">
       <div className="mb-4 flex items-start justify-between gap-4">
         <div>
           <div className="mb-1 flex items-center gap-2">
@@ -196,7 +196,7 @@ export function OnboardingChecklist() {
           </Link>
           <Link
             href="/app/start"
-            className="inline-flex w-full items-center justify-center rounded-xl border border-white/8 bg-white/3 px-4 py-2.5 text-[0.85rem] font-semibold text-[var(--muted)] transition hover:text-[var(--text)]"
+            className="inline-flex w-full items-center justify-center surface-inset px-4 py-2.5 text-[0.85rem] font-semibold text-[var(--muted)] transition hover:text-[var(--text)]"
           >
             Open guided setup
           </Link>

@@ -157,9 +157,9 @@ export function InvoicesBoard() {
           ].length) },
           { label: "Client records", value: String(clients.length) },
         ].map((card) => (
-          <div key={card.label} className="rounded-[18px] border border-white/8 bg-white/3 p-4">
+          <div key={card.label} className="surface p-4">
             <div className="mb-2 text-[0.72rem] font-bold uppercase tracking-[0.1em] text-[var(--muted-2)]">{card.label}</div>
-            <strong className="block font-[family-name:var(--font-cormorant)] text-[1.8rem] tracking-[-0.04em]">{card.value}</strong>
+            <strong className="block num font-medium leading-none text-[1.6rem]">{card.value}</strong>
           </div>
         ))}
       </div>
@@ -192,7 +192,7 @@ export function InvoicesBoard() {
           <select
             value={clientFilter}
             onChange={(e) => setClientFilter(e.target.value)}
-            className="rounded-2xl border border-white/8 bg-white/3 px-4 py-3 text-[var(--text)]"
+            className="surface-inset px-4 py-3 text-[var(--text)]"
           >
             <option value="all">All clients</option>
             <option value="unlinked">Only unlinked invoices</option>
@@ -215,7 +215,7 @@ export function InvoicesBoard() {
         </div>
       ) : null}
 
-      <div className="overflow-hidden rounded-[22px] border border-white/8 bg-white/3">
+      <div className="overflow-hidden surface">
         <div className="grid gap-3 border-b border-white/8 px-4 py-3 text-[0.72rem] font-bold uppercase tracking-[0.1em] text-[var(--muted-2)] md:grid-cols-[1.25fr_.9fr_.55fr_.65fr_.6fr_.65fr_.45fr]">
           <div>Invoice</div>
           <div>Client</div>

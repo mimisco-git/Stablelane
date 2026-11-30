@@ -1,6 +1,5 @@
 import { WorkspaceAuthGate } from "@/components/workspace-auth-gate";
-import { AppHeader } from "@/components/app-header";
-import { MobileFAB } from "@/components/mobile-fab";
+import { AppFrame } from "@/components/app/app-frame";
 import { ToastProvider } from "@/components/toast";
 
 export default function AppLayout({
@@ -10,9 +9,7 @@ export default function AppLayout({
 }>) {
   return (
     <WorkspaceAuthGate>
-      <AppHeader />
-      {children}
-      <MobileFAB />
+      <AppFrame>{children}</AppFrame>
       <ToastProvider />
     </WorkspaceAuthGate>
   );

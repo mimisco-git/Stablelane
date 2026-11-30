@@ -126,14 +126,14 @@ export function MyApprovalsPanel() {
           { label: "Pending", value: String(summary.pending) },
           { label: "Approved", value: String(summary.approved) },
         ].map((card) => (
-          <div key={card.label} className="rounded-[18px] border border-white/8 bg-white/3 p-4">
+          <div key={card.label} className="surface p-4">
             <div className="mb-2 text-[0.72rem] font-bold uppercase tracking-[0.1em] text-[var(--muted-2)]">{card.label}</div>
-            <strong className="block font-[family-name:var(--font-cormorant)] text-[1.8rem] tracking-[-0.04em]">{card.value}</strong>
+            <strong className="block num font-medium leading-none text-[1.6rem]">{card.value}</strong>
           </div>
         ))}
       </div>
 
-      <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+      <section className="surface p-5">
         <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="mb-1 text-base font-bold tracking-normal">Approver inbox</h2>
@@ -152,14 +152,14 @@ export function MyApprovalsPanel() {
           <textarea
             value={note}
             onChange={(e) => setNote(e.target.value)}
-            className="min-h-[110px] rounded-2xl border border-white/8 bg-white/3 px-4 py-3 text-[var(--text)] outline-none"
+            className="min-h-[110px] surface-inset px-4 py-3 text-[var(--text)] outline-none"
             placeholder="Explain the reason for your decision."
           />
         </label>
 
         <div className="grid gap-3">
           {rows.map((item) => (
-            <div key={item.id} className="rounded-2xl border border-white/8 bg-white/3 p-4">
+            <div key={item.id} className="surface-inset p-4">
               <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <div className="font-semibold">{item.invoice?.title || "Invoice approval request"}</div>

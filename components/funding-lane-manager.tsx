@@ -24,7 +24,7 @@ export function FundingLaneManager() {
   }
 
   return (
-    <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+    <section className="surface p-5">
       <div className="mb-4">
         <h2 className="mb-1 text-base font-bold tracking-normal">Funding lane manager</h2>
         <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
@@ -60,15 +60,15 @@ export function FundingLaneManager() {
       </div>
 
       <div className="mt-4 grid gap-3 md:grid-cols-3">
-        <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+        <div className="surface-inset p-4">
           <div className="mb-1 text-[0.76rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Preferred lane</div>
           <div className="font-semibold">{selected}</div>
         </div>
-        <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+        <div className="surface-inset p-4">
           <div className="mb-1 text-[0.76rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Gateway address</div>
           <div className="break-all text-[0.82rem] font-semibold">{arcFundingEnv.gatewayAddress || "Not configured yet"}</div>
         </div>
-        <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+        <div className="surface-inset p-4">
           <div className="mb-1 text-[0.76rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Crosschain readiness</div>
           <div className="font-semibold">
             {arcFundingEnv.cctpTokenMessenger && arcFundingEnv.cctpMessageTransmitter ? "Configured" : "Planning mode"}

@@ -75,7 +75,7 @@ function NavGroup({
 
 export function DashboardSidebar({ currentPath }: DashboardSidebarProps) {
   return (
-    <aside className="rounded-[22px] border border-white/8 bg-white/3 p-4">
+    <aside className="surface p-4">
 
       <Link
         href="/app/invoices/new"

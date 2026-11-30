@@ -72,7 +72,7 @@ export function NotificationPreferencesForm() {
   }
 
   return (
-    <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+    <section className="surface p-5">
       <div className="mb-4">
         <h2 className="mb-1 text-base font-bold tracking-normal">Notification preferences</h2>
         <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
@@ -90,7 +90,7 @@ export function NotificationPreferencesForm() {
         ].map(([key, label]) => (
           <label
             key={key}
-            className="flex items-center justify-between gap-3 rounded-2xl border border-white/8 bg-white/3 px-4 py-4"
+            className="flex items-center justify-between gap-3 surface-inset px-4 py-4"
           >
             <span className="text-[0.9rem] text-[var(--text)]">{label}</span>
             <input

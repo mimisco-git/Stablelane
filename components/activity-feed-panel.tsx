@@ -37,7 +37,7 @@ export function ActivityFeedPanel() {
   }
 
   return (
-    <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+    <section className="surface p-5">
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="mb-1 text-base font-bold tracking-normal">Arc activity feed</h2>
@@ -50,7 +50,7 @@ export function ActivityFeedPanel() {
 
       <div className="grid gap-3">
         {items.map((item) => (
-          <div key={item.id} className="rounded-2xl border border-white/8 bg-white/3 p-4">
+          <div key={item.id} className="surface-inset p-4">
             <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <div className="font-semibold text-[var(--text)]">{item.title}</div>

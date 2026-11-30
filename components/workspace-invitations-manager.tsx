@@ -105,14 +105,14 @@ export function WorkspaceInvitationsManager() {
           { label: "Pending", value: String(summary.pending) },
           { label: "Accepted", value: String(summary.accepted) },
         ].map((card) => (
-          <div key={card.label} className="rounded-[18px] border border-white/8 bg-white/3 p-4">
+          <div key={card.label} className="surface p-4">
             <div className="mb-2 text-[0.72rem] font-bold uppercase tracking-[0.1em] text-[var(--muted-2)]">{card.label}</div>
-            <strong className="block font-[family-name:var(--font-cormorant)] text-[1.8rem] tracking-[-0.04em]">{card.value}</strong>
+            <strong className="block num font-medium leading-none text-[1.6rem]">{card.value}</strong>
           </div>
         ))}
       </div>
 
-      <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+      <section className="surface p-5">
         <div className="mb-4">
           <h2 className="mb-1 text-base font-bold tracking-normal">Invite workspace members</h2>
           <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
@@ -127,7 +127,7 @@ export function WorkspaceInvitationsManager() {
               <input
                 value={inviteEmail}
                 onChange={(e) => setInviteEmail(e.target.value)}
-                className="rounded-2xl border border-white/8 bg-white/3 px-4 py-3 text-[var(--text)] outline-none"
+                className="surface-inset px-4 py-3 text-[var(--text)] outline-none"
                 placeholder="teammate@example.com"
               />
             </label>
@@ -137,7 +137,7 @@ export function WorkspaceInvitationsManager() {
               <select
                 value={inviteRole}
                 onChange={(e) => setInviteRole(e.target.value as WorkspaceMemberRole)}
-                className="rounded-2xl border border-white/8 bg-white/3 px-4 py-3 text-[var(--text)]"
+                className="surface-inset px-4 py-3 text-[var(--text)]"
               >
                 <option>Owner</option>
                 <option>Admin</option>
@@ -151,7 +151,7 @@ export function WorkspaceInvitationsManager() {
               <textarea
                 value={inviteNote}
                 onChange={(e) => setInviteNote(e.target.value)}
-                className="min-h-[110px] rounded-2xl border border-white/8 bg-white/3 px-4 py-3 text-[var(--text)] outline-none"
+                className="min-h-[110px] surface-inset px-4 py-3 text-[var(--text)] outline-none"
                 placeholder="Explain what the invitee should help with."
               />
             </label>
@@ -164,7 +164,7 @@ export function WorkspaceInvitationsManager() {
             </button>
           </div>
 
-          <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+          <div className="surface-inset p-4">
             <div className="mb-2 font-semibold">Why invitations matter</div>
             <div className="grid gap-2">
               {[
@@ -187,7 +187,7 @@ export function WorkspaceInvitationsManager() {
         ) : null}
       </section>
 
-      <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+      <section className="surface p-5">
         <div className="mb-4">
           <h2 className="mb-1 text-base font-bold tracking-normal">Invitation queue</h2>
           <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
@@ -200,7 +200,7 @@ export function WorkspaceInvitationsManager() {
         ) : rows.length ? (
           <div className="grid gap-3">
             {rows.map((item) => (
-              <div key={item.id} className="rounded-2xl border border-white/8 bg-white/3 p-4">
+              <div key={item.id} className="surface-inset p-4">
                 <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <div className="font-semibold">{item.invite_email}</div>

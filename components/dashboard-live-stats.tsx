@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { fetchDashboardStatsDetailed } from "@/lib/supabase-data";
 import Link from "next/link";
 
@@ -31,59 +31,79 @@ export function DashboardLiveStats() {
 
   if (!stats) return null;
 
+  const cta = (href: string, label: string, primary = false) => (
+    <Link
+      href={href}
+      className={
+        primary
+          ? "inline-flex h-8 shrink-0 items-center rounded-[10px] bg-[var(--accent)] px-3.5 text-[0.8rem] font-bold text-[#08100b] transition hover:-translate-y-px"
+          : "inline-flex h-8 shrink-0 items-center rounded-[10px] border border-[rgba(201,255,96,.22)] px-3.5 text-[0.8rem] font-semibold text-[var(--accent)] transition hover:bg-[rgba(201,255,96,.08)]"
+      }
+    >
+      {label}
+    </Link>
+  );
+
+  const box = (highlight: boolean, body: React.ReactNode, action?: React.ReactNode) => (
+    <div
+      className={
+        "flex flex-wrap items-center justify-between gap-3 rounded-[14px] border px-4 py-3 " +
+        (highlight
+          ? "border-[rgba(201,255,96,.16)] bg-[rgba(201,255,96,.045)]"
+          : "border-white/[0.07] bg-white/[0.02]")
+      }
+    >
+      <p className="flex items-center gap-2.5 text-[0.84rem] leading-6 text-[#a9b8ad]">
+        <span className={"size-1.5 shrink-0 rounded-full " + (highlight ? "bg-[var(--accent)]" : "bg-[#6f7d74]")} />
+        <span>{body}</span>
+      </p>
+      {action}
+    </div>
+  );
+
   if (stats.pendingReleases > 0) {
-    return (
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-[var(--line)] bg-[rgba(201,255,96,.08)] p-4">
-        <p className="text-[0.84rem] leading-6 text-[var(--accent)]">
-          <strong>{stats.pendingReleases}</strong> escrow{stats.pendingReleases > 1 ? "s" : ""} funded and waiting for milestone approval.
-        </p>
-        <Link
-          href="/app/escrows"
-          className="rounded-full border border-[var(--line)] bg-[rgba(201,255,96,.1)] px-4 py-2 text-[0.82rem] font-bold text-[var(--accent)] transition hover:-translate-y-px"
-        >
-          Review escrows
-        </Link>
-      </div>
+    return box(
+      true,
+      <>
+        <strong className="font-semibold text-[var(--accent)]">
+          {stats.pendingReleases} escrow{stats.pendingReleases > 1 ? "s" : ""}
+        </strong>{" "}
+        funded and waiting for your milestone approval.
+      </>,
+      cta("/app/escrows", "Review escrows"),
     );
   }
 
   if (stats.inEscrow > 0) {
-    return (
-      <div className="rounded-[20px] border border-[var(--line)] bg-[rgba(201,255,96,.06)] p-4 text-[0.84rem] leading-6 text-[var(--accent)]">
-        <strong>{stats.workspaceName}</strong> has{" "}
-        <strong>{stats.inEscrow.toLocaleString()} {stats.defaultCurrency}</strong> locked in active escrows.
-      </div>
+    return box(
+      true,
+      <>
+        <strong className="font-semibold text-[#eef3ee]">{stats.workspaceName}</strong> has{" "}
+        <strong className="num font-medium text-[var(--accent)]">
+          {stats.inEscrow.toLocaleString()} {stats.defaultCurrency}
+        </strong>{" "}
+        locked in active escrows.
+      </>,
     );
   }
 
   if (stats.draftCount > 0) {
-    return (
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-white/8 bg-white/3 p-4">
-        <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
-          <strong className="text-[var(--text)]">{stats.workspaceName}</strong> has {stats.draftCount} invoice {stats.draftCount === 1 ? "draft" : "drafts"} saved.
-          Send payment links to clients to lock funds in escrow.
-        </p>
-        <Link
-          href="/app/invoices/new"
-          className="rounded-full bg-[var(--accent)] px-4 py-2 text-[0.82rem] font-bold text-[#08100b] transition hover:-translate-y-px"
-        >
-          Create invoice
-        </Link>
-      </div>
+    return box(
+      false,
+      <>
+        <strong className="font-semibold text-[#eef3ee]">{stats.draftCount}</strong> invoice{" "}
+        {stats.draftCount === 1 ? "draft" : "drafts"} saved. Send the payment link so clients can fund escrow.
+      </>,
+      cta("/app/invoices", "Open invoices"),
     );
   }
 
-  return (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-white/8 bg-white/3 p-4">
-      <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
-        Welcome to <strong className="text-[var(--text)]">{stats.workspaceName}</strong>. Create your first invoice to get started.
-      </p>
-      <Link
-        href="/app/invoices/new"
-        className="rounded-full bg-[var(--accent)] px-4 py-2 text-[0.82rem] font-bold text-[#08100b] transition hover:-translate-y-px"
-      >
-        Create invoice
-      </Link>
-    </div>
+  return box(
+    false,
+    <>
+      Welcome to <strong className="font-semibold text-[#eef3ee]">{stats.workspaceName}</strong>. Create your first
+      invoice to get paid in USDC.
+    </>,
+    cta("/app/invoices/new", "Create invoice", true),
   );
 }

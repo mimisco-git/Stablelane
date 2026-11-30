@@ -83,7 +83,7 @@ export default function ClientsPage() {
     >
       <div className="grid gap-4">
         {/* Tab toggle */}
-        <div className="flex gap-2 rounded-[16px] border border-white/8 bg-white/3 p-2">
+        <div className="flex gap-2 surface-inset p-2">
           <button className={tabClass("list")} onClick={() => setView("list")}>Client list</button>
           <button className={tabClass("stats")} onClick={() => setView("stats")}>Revenue breakdown</button>
         </div>
@@ -95,7 +95,7 @@ export default function ClientsPage() {
             {loading ? (
               <div className="py-10 text-center text-[0.9rem] text-[var(--muted)]">Loading...</div>
             ) : stats.length === 0 ? (
-              <div className="rounded-[20px] border border-white/8 bg-white/3 p-10 text-center">
+              <div className="surface p-10 text-center">
                 <div className="mb-2 text-3xl opacity-20">◎</div>
                 <p className="text-[0.88rem] text-[var(--muted)]">No clients yet. Add your first client to see revenue data.</p>
               </div>
@@ -108,16 +108,16 @@ export default function ClientsPage() {
                     { label: "Total invoiced", value: `${stats.reduce((s, c) => s + c.totalInvoiced, 0).toLocaleString()} USDC` },
                     { label: "Total settled", value: `${stats.reduce((s, c) => s + c.settled, 0).toLocaleString()} USDC` },
                   ].map((s) => (
-                    <div key={s.label} className="rounded-[18px] border border-white/8 bg-white/3 p-4">
+                    <div key={s.label} className="surface p-4">
                       <div className="mb-1 text-[0.72rem] font-bold uppercase tracking-[0.1em] text-[var(--muted-2)]">{s.label}</div>
-                      <div className="font-[family-name:var(--font-cormorant)] text-[1.8rem] tracking-[-0.04em] text-[var(--accent)]">{s.value}</div>
+                      <div className="num font-medium leading-none text-[1.6rem] text-[var(--accent)]">{s.value}</div>
                     </div>
                   ))}
                 </div>
 
                 {/* Client cards */}
                 {stats.map((client) => (
-                  <div key={client.id} className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+                  <div key={client.id} className="surface p-5">
                     <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
                       <div className="flex items-center gap-3">
                         <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/8 bg-white/5 text-base font-bold text-[var(--accent)]">
@@ -129,7 +129,7 @@ export default function ClientsPage() {
                         </div>
                       </div>
                       <div className="flex gap-2">
-                        <Link href={`/app/invoices?client=${encodeURIComponent(client.client_name)}`} className="rounded-xl border border-white/8 bg-white/3 px-3 py-1.5 text-[0.78rem] font-semibold text-[var(--muted)] transition hover:text-[var(--text)]">
+                        <Link href={`/app/invoices?client=${encodeURIComponent(client.client_name)}`} className="surface-inset px-3 py-1.5 text-[0.78rem] font-semibold text-[var(--muted)] transition hover:text-[var(--text)]">
                           {client.invoiceCount} invoice{client.invoiceCount !== 1 ? "s" : ""}
                         </Link>
                         <button
@@ -146,9 +146,9 @@ export default function ClientsPage() {
                         { label: "In escrow", value: client.inEscrow, tone: "text-[var(--accent)]" },
                         { label: "Settled", value: client.settled, tone: "text-[var(--accent-2)]" },
                       ].map((s) => (
-                        <div key={s.label} className="rounded-xl border border-white/8 bg-white/3 px-3 py-2.5">
+                        <div key={s.label} className="surface-inset px-3 py-2.5">
                           <div className="text-[0.68rem] font-bold uppercase tracking-[0.08em] text-[var(--muted-2)]">{s.label}</div>
-                          <div className={`font-[family-name:var(--font-cormorant)] text-[1.4rem] tracking-[-0.04em] ${s.tone}`}>
+                          <div className={`num font-medium leading-none text-[1.3rem] ${s.tone}`}>
                             {s.value.toLocaleString()} {client.currency}
                           </div>
                         </div>
