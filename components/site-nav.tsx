@@ -52,12 +52,12 @@ export function SiteNav() {
   }, [open]);
 
   return (
-    <div ref={navRef} className="sticky top-4 z-50 mx-auto w-[min(calc(100%-32px),1280px)]">
+    <div ref={navRef} className="sticky top-3 z-50 mx-auto w-[min(calc(100%-24px),1240px)]">
       {/* ── Main nav bar ── */}
-      <nav className={`flex items-center justify-between gap-4 rounded-[20px] border px-5 py-3 transition-all duration-300 ${
-        scrolled
-          ? "border-white/12 bg-[rgba(5,10,7,0.96)] shadow-[0_12px_60px_rgba(0,0,0,.7),inset_0_1px_0_rgba(255,255,255,0.07)] backdrop-blur-[32px]"
-          : "border-white/8 bg-[rgba(6,12,9,0.82)] shadow-[0_8px_40px_rgba(0,0,0,.4),inset_0_1px_0_rgba(255,255,255,0.05)] backdrop-blur-2xl"
+      <nav className={`flex items-center justify-between gap-4 rounded-[18px] border px-4 py-2.5 transition-all duration-500 sm:px-5 ${
+        scrolled || open || !isHome
+          ? "border-white/[0.08] bg-[rgba(6,11,8,0.78)] shadow-[0_16px_50px_-12px_rgba(0,0,0,.7),inset_0_1px_0_rgba(255,255,255,0.05)] backdrop-blur-2xl"
+          : "border-transparent bg-transparent"
       }`}>
 
         {/* Logo */}

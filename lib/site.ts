@@ -25,9 +25,10 @@ export const siteConfig = {
 };
 
 export const navLinks = [
+  { href: "#how", label: "How it works" },
   { href: "#products", label: "Platform" },
+  { href: "#circle", label: "Circle" },
   { href: "#milestones", label: "Roadmap" },
-  { href: "#circle", label: "Circle stack" },
 ];
 
 export const dashboardNav = [
