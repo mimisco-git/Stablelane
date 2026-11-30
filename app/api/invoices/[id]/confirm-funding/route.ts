@@ -10,7 +10,7 @@ import { clientFundedEmail, ownerFundedEmail, sendEmail } from "@/lib/server/ema
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 const chainId = Number(process.env.NEXT_PUBLIC_ARC_CHAIN_ID || 5042002);
-const rpcUrl = process.env.ARC_RPC_URL || process.env.NEXT_PUBLIC_ARC_RPC_URL || "https://rpc.testnet.arc.network";
+const rpcUrl = process.env.ARC_RPC_URL || process.env.NEXT_PUBLIC_ARC_RPC_URL || "https://rpc.testnet.arc.io";
 const arc = defineChain({
   id: chainId,
   name: "Arc",
@@ -18,6 +18,13 @@ const arc = defineChain({
   rpcUrls: { default: { http: [rpcUrl] } },
 });
 const FACTORY = process.env.NEXT_PUBLIC_TESTNET_ESCROW_FACTORY_ADDRESS || "";
+const TOKENS: Record<string, string> = {
+  USDC: process.env.NEXT_PUBLIC_ARC_TESTNET_USDC || "0x3600000000000000000000000000000000000000",
+  EURC: process.env.NEXT_PUBLIC_ARC_TESTNET_EURC || "0x89B50855Aa3bE2F677cD6303Cec089B5F319D72a",
+};
+// Escrows normally pay the freelancer directly (router = 0x0). A router is accepted only when split payouts are enabled.
+const ALLOWED_ROUTER = process.env.NEXT_PUBLIC_ENABLE_SPLIT_ROUTER === "true" ? process.env.NEXT_PUBLIC_TESTNET_ESCROW_ROUTER_ADDRESS || "" : "";
+const ZERO = "0x0000000000000000000000000000000000000000";
 
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -38,7 +45,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
 
   const { data: invoice, error } = await supabase
     .from("invoice_drafts")
-    .select("id, owner_id, title, client_name, client_email, amount, currency, escrow_status")
+    .select("id, owner_id, title, client_name, client_email, amount, currency, escrow_status, freelancer_wallet")
     .eq("id", id)
     .maybeSingle();
   if (error || !invoice) return NextResponse.json({ ok: false, error: "Invoice not found." }, { status: 404 });
@@ -66,14 +73,31 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
       return NextResponse.json({ ok: false, error: "Transaction does not fund this invoice's escrow." }, { status: 409 });
     }
 
-    // 3. The escrow must report itself funded, for the invoice amount.
-    const [funded, total] = await Promise.all([
+    // 3. The escrow must report itself funded, for the invoice amount, in the invoice's currency,
+    //    paying the invoice's freelancer wallet. Anyone can register an escrow for a public invoice id,
+    //    so every term is checked against the database, not trusted from the chain alone.
+    const [funded, total, token, payee, router, cancelled] = await Promise.all([
       chain.readContract({ address: escrow, abi: ESCROW_ABI, functionName: "funded" }) as Promise<boolean>,
       chain.readContract({ address: escrow, abi: ESCROW_ABI, functionName: "totalAmount" }) as Promise<bigint>,
+      chain.readContract({ address: escrow, abi: ESCROW_ABI, functionName: "token" }) as Promise<string>,
+      chain.readContract({ address: escrow, abi: ESCROW_ABI, functionName: "freelancer" }) as Promise<string>,
+      chain.readContract({ address: escrow, abi: ESCROW_ABI, functionName: "router" }) as Promise<string>,
+      chain.readContract({ address: escrow, abi: ESCROW_ABI, functionName: "cancelled" }) as Promise<boolean>,
     ]);
     const expected = parseUnits(String(invoice.amount ?? 0), 6);
-    if (!funded || total !== expected) {
+    const expectedToken = TOKENS[invoice.currency === "EURC" ? "EURC" : "USDC"];
+    const routerOk = getAddress(router) === getAddress(ZERO) || (isAddress(ALLOWED_ROUTER) && getAddress(router) === getAddress(ALLOWED_ROUTER));
+    if (!funded || cancelled || total !== expected) {
       return NextResponse.json({ ok: false, error: "Escrow is not funded for the invoice amount." }, { status: 409 });
+    }
+    if (!isAddress(expectedToken) || getAddress(token) !== getAddress(expectedToken)) {
+      return NextResponse.json({ ok: false, error: "Escrow holds a different token than the invoice currency." }, { status: 409 });
+    }
+    if (!invoice.freelancer_wallet || !isAddress(invoice.freelancer_wallet) || getAddress(payee) !== getAddress(invoice.freelancer_wallet)) {
+      return NextResponse.json({ ok: false, error: "Escrow does not pay this invoice's payout wallet." }, { status: 409 });
+    }
+    if (!routerOk) {
+      return NextResponse.json({ ok: false, error: "Escrow uses an unexpected payout router." }, { status: 409 });
     }
 
     // 4. Record it. The status filter keeps two racing requests from both sending emails.

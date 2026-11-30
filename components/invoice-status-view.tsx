@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import { getSupabaseBrowserClient } from "@/lib/supabase-client";
 import type { RemoteInvoiceDraftRow } from "@/lib/types";
 import {
@@ -13,16 +13,17 @@ import {
   StatePanel,
   formatMoney,
   invoiceStatusPill,
-  shortAddress,
 } from "@/components/client/client-ui";
+import { EscrowReview, type EscrowProgress } from "@/components/client/escrow-review";
 
 type Stage = { label: string; detail: string; done: boolean; current: boolean };
 
-function stagesFor(invoice: RemoteInvoiceDraftRow): Stage[] {
+function stagesFor(invoice: RemoteInvoiceDraftRow, chain: EscrowProgress | null): Stage[] {
   const status = invoice.status;
   const escrow = invoice.escrow_status;
-  const funded = escrow === "funded" || escrow === "released" || status === "In escrow" || status === "Completed";
-  const settled = status === "Completed" || escrow === "released";
+  // The chain is the source of truth once an escrow exists; the database can lag behind releases.
+  const funded = Boolean(chain) || escrow === "funded" || escrow === "released" || status === "In escrow" || status === "Completed";
+  const settled = chain ? chain.total > 0 && chain.released === chain.total : status === "Completed" || escrow === "released";
 
   return [
     { label: "Invoice sent", detail: "The payment link was shared with the client.", done: true, current: false },
@@ -36,6 +37,8 @@ function stagesFor(invoice: RemoteInvoiceDraftRow): Stage[] {
 export function InvoiceStatusView({ invoiceId }: { invoiceId: string }) {
   const [invoice, setInvoice] = useState<RemoteInvoiceDraftRow | null>(null);
   const [loading, setLoading] = useState(true);
+  const [chain, setChain] = useState<EscrowProgress | null>(null);
+  const onProgress = useCallback((p: EscrowProgress) => setChain(p), []);
 
   useEffect(() => {
     async function load() {
@@ -72,14 +75,27 @@ export function InvoiceStatusView({ invoiceId }: { invoiceId: string }) {
     );
   }
 
-  const stages = stagesFor(invoice);
+  const stages = stagesFor(invoice, chain);
   const doneCount = stages.filter((s) => s.done).length;
   const paid = invoice.status === "In escrow" || invoice.status === "Completed";
 
   return (
     <ClientPageShell>
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_360px]">
-        <InvoiceSummary invoice={invoice} status={invoiceStatusPill(invoice.status)} />
+        <div className="grid min-w-0 gap-5">
+          {invoice.escrow_address ? (
+            <EscrowReview
+              escrowAddress={invoice.escrow_address}
+              currency={invoice.currency || "USDC"}
+              senderName={invoice.workspace_name}
+              onProgress={onProgress}
+            />
+          ) : null}
+          <InvoiceSummary
+            invoice={invoice}
+            status={invoiceStatusPill(chain && chain.total > 0 && chain.released === chain.total ? "Completed" : invoice.status)}
+          />
+        </div>
 
         <div className="grid gap-5 lg:sticky lg:top-6">
           <Card className="p-6">
@@ -137,20 +153,6 @@ export function InvoiceStatusView({ invoiceId }: { invoiceId: string }) {
             ) : null}
           </Card>
 
-          {invoice.escrow_address ? (
-            <a
-              href={`https://testnet.arcscan.app/address/${invoice.escrow_address}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center justify-between gap-3 rounded-[16px] border border-white/[0.07] bg-white/[0.02] px-5 py-4 text-[0.86rem] transition hover:border-white/[0.14]"
-            >
-              <span>
-                <span className="block text-[#8d9a92]">Escrow contract</span>
-                <span className="num mt-0.5 block text-[#e4ebe4]">{shortAddress(invoice.escrow_address)}</span>
-              </span>
-              <ArrowUpRight className="size-4 text-[#6f7d74] transition group-hover:text-[var(--accent)]" aria-label="Open in Arc explorer" />
-            </a>
-          ) : null}
         </div>
       </div>
     </ClientPageShell>

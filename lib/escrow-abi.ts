@@ -34,6 +34,13 @@ export const FACTORY_ABI = [
 
 // ABI for MilestoneEscrow
 export const ESCROW_ABI = [
+  // Read-only getters present in the deployed escrow bytecode (verified 2026-11-30).
+  { name: "client", type: "function", stateMutability: "view", inputs: [], outputs: [{ name: "", type: "address" }] },
+  { name: "freelancer", type: "function", stateMutability: "view", inputs: [], outputs: [{ name: "", type: "address" }] },
+  { name: "router", type: "function", stateMutability: "view", inputs: [], outputs: [{ name: "", type: "address" }] },
+  { name: "token", type: "function", stateMutability: "view", inputs: [], outputs: [{ name: "", type: "address" }] },
+  { name: "disputeWindow", type: "function", stateMutability: "view", inputs: [], outputs: [{ name: "", type: "uint256" }] },
+  { name: "cancelled", type: "function", stateMutability: "view", inputs: [], outputs: [{ name: "", type: "bool" }] },
   {
     name: "fund",
     type: "function",

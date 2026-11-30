@@ -158,11 +158,11 @@ export function ClientPortalView({ clientId }: { clientId: string }) {
                       href={`/invoice/${inv.id}`}
                       className="inline-flex h-9 items-center gap-1.5 rounded-[10px] border border-white/[0.08] bg-white/[0.03] px-3.5 text-[0.84rem] text-[#e4ebe4] transition hover:border-white/[0.14]"
                     >
-                      Details
+                      {inv.status === "In escrow" ? "Review milestones" : "Details"}
                     </Link>
                     {inv.escrow_address ? (
                       <a
-                        href={`https://testnet.arcscan.app/address/${inv.escrow_address}`}
+                        href={`https://explorer.testnet.arc.io/address/${inv.escrow_address}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex size-9 items-center justify-center rounded-[10px] border border-white/[0.08] bg-white/[0.03] text-[#8d9a92] transition hover:text-[var(--accent)]"

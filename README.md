@@ -73,9 +73,9 @@ If your database was set up before 2026-11-30, also run `supabase/migrations/202
 
 Pre-configured defaults:
 
-- RPC: `https://rpc.testnet.arc.network`
+- RPC: `https://rpc.testnet.arc.io`
 - Chain ID: `5042002`
-- Explorer: `https://testnet.arcscan.app`
+- Explorer: `https://explorer.testnet.arc.io`
 - Gas token: `USDC`
 
 ## App structure

@@ -1,10 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { ArrowUpRight, Check, Loader2, ShieldCheck, TriangleAlert, Wallet } from "lucide-react";
 import { getSupabaseBrowserClient } from "@/lib/supabase-client";
 import type { RemoteInvoiceDraftRow } from "@/lib/types";
-import { createOnChainEscrow, fundEscrow, arcTestnet } from "@/lib/escrow-client";
+import {
+  arcTestnet,
+  connectArcWallet,
+  createOnChainEscrow,
+  findEscrowForInvoice,
+  friendlyWalletError,
+  fundEscrow,
+  getPublicClient,
+  tokenAddressFor,
+} from "@/lib/escrow-client";
 import {
   ClientPageShell,
   Card,
@@ -18,14 +28,14 @@ import {
 
 type Step = "loading" | "not_found" | "review" | "connecting" | "creating_escrow" | "funding" | "confirming" | "paid" | "error";
 
-const EXPLORER = "https://testnet.arcscan.app";
+const EXPLORER = arcTestnet.blockExplorers.default.url;
 const FAUCET = "https://faucet.circle.com";
 
 export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
   const [step, setStep] = useState<Step>("loading");
   const [invoice, setInvoice] = useState<RemoteInvoiceDraftRow | null>(null);
   const [walletAddress, setWalletAddress] = useState<string | null>(null);
-  const [usdcBalance, setUsdcBalance] = useState<number | null>(null);
+  const [tokenBalance, setTokenBalance] = useState<number | null>(null);
   const [message, setMessage] = useState("");
   const [txHash, setTxHash] = useState("");
   const [escrowAddress, setEscrowAddress] = useState("");
@@ -53,21 +63,18 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
     setStep("review");
   }
 
-  async function readUsdcBalance(address: string) {
+  async function readTokenBalance(address: string, currency: string) {
     try {
-      const { createPublicClient, http } = await import("viem");
-      const { USDC_ADDRESS } = await import("@/lib/escrow-client");
       const { USDC_ABI } = await import("@/lib/escrow-abi");
-      const client = createPublicClient({ chain: arcTestnet, transport: http("https://rpc.testnet.arc.network") });
-      const raw = (await client.readContract({
-        address: USDC_ADDRESS,
+      const raw = (await getPublicClient().readContract({
+        address: tokenAddressFor(currency),
         abi: USDC_ABI,
         functionName: "balanceOf",
         args: [address as `0x${string}`],
       })) as bigint;
-      setUsdcBalance(Number(raw) / 1_000_000);
+      setTokenBalance(Number(raw) / 1_000_000);
     } catch {
-      setUsdcBalance(null);
+      setTokenBalance(null);
     }
   }
 
@@ -75,38 +82,12 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
     setStep("connecting");
     setMessage("");
     try {
-      const win = window as Window & { ethereum?: { request: (a: { method: string; params?: unknown[] }) => Promise<unknown> } };
-      if (!win.ethereum) throw new Error("No wallet found in this browser. Install MetaMask, Rabby or OKX Wallet, then try again.");
-
-      const accounts = (await win.ethereum.request({ method: "eth_requestAccounts" })) as string[];
-      if (!accounts[0]) throw new Error("Your wallet didn't share an account. Unlock it and try again.");
-
-      // Switch to Arc testnet, adding it first if the wallet doesn't know it
-      try {
-        await win.ethereum.request({
-          method: "wallet_switchEthereumChain",
-          params: [{ chainId: `0x${arcTestnet.id.toString(16)}` }],
-        });
-      } catch {
-        await win.ethereum.request({
-          method: "wallet_addEthereumChain",
-          params: [
-            {
-              chainId: `0x${arcTestnet.id.toString(16)}`,
-              chainName: "Arc Testnet",
-              nativeCurrency: { name: "USDC", symbol: "USDC", decimals: 6 },
-              rpcUrls: ["https://rpc.testnet.arc.network"],
-              blockExplorerUrls: [EXPLORER],
-            },
-          ],
-        });
-      }
-
-      setWalletAddress(accounts[0]);
-      await readUsdcBalance(accounts[0]);
+      const account = await connectArcWallet();
+      setWalletAddress(account);
+      await readTokenBalance(account, invoice?.currency || "USDC");
       setStep("review");
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Wallet connection failed.");
+      setMessage(friendlyWalletError(error, "We couldn't connect your wallet. Try again."));
       setStep("error");
     }
   }
@@ -126,18 +107,34 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
       if (!freelancerAddr || !/^0x[0-9a-fA-F]{40}$/.test(freelancerAddr)) {
         throw new Error("This invoice has no payout wallet yet. Ask the sender to add one, then reopen this link.");
       }
-      const { escrowAddress: addr } = await createOnChainEscrow({
-        invoiceId,
-        freelancerAddress: freelancerAddr,
-        totalAmountUSDC: amount,
-        milestoneTitles: hasMilestones
-          ? milestones.map((m: { title?: string }, i: number) => m.title || `Milestone ${i + 1}`)
-          : ["Full payment"],
-        milestoneAmountsUSDC: hasMilestones
-          ? milestones.map((m: { amount?: string | number }) => parseFloat(String(m.amount || 0)))
-          : [amount],
-        disputeWindowDays: 7,
-      });
+      // If an earlier attempt already created the escrow, pick up where it stopped instead of creating a second one.
+      const existing = await findEscrowForInvoice(invoiceId);
+      if (existing?.cancelled) {
+        throw new Error("This invoice's escrow was cancelled. Ask the sender for a new payment link.");
+      }
+      if (existing && existing.client.toLowerCase() !== walletAddress.toLowerCase()) {
+        throw new Error(`A payment for this invoice was started from another wallet (${existing.client.slice(0, 6)}…${existing.client.slice(-4)}). Switch to that wallet to finish it.`);
+      }
+      if (existing?.funded) {
+        throw new Error("This invoice is already funded. Refresh the page to see its status; don't pay again.");
+      }
+      let addr = existing?.address ?? "";
+      if (!addr) {
+        const created = await createOnChainEscrow({
+          invoiceId,
+          freelancerAddress: freelancerAddr,
+          totalAmountUSDC: amount,
+          milestoneTitles: hasMilestones
+            ? milestones.map((m: { title?: string }, i: number) => m.title || `Milestone ${i + 1}`)
+            : ["Full payment"],
+          milestoneAmountsUSDC: hasMilestones
+            ? milestones.map((m: { amount?: string | number }) => parseFloat(String(m.amount || 0)))
+            : [amount],
+          disputeWindowDays: 7,
+          currency: invoice.currency === "EURC" ? "EURC" : "USDC",
+        });
+        addr = created.escrowAddress;
+      }
 
       setEscrowAddress(addr);
       setStep("funding");
@@ -162,7 +159,7 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
       }
       if (!confirmed) {
         throw new Error(
-          "Your USDC is safely in escrow on Arc, but Stablelane couldn't confirm it yet. Refresh this page in a minute; don't pay again.",
+          "Your payment is safely in escrow on Arc, but Stablelane couldn't confirm it yet. Refresh this page in a minute; don't pay again.",
         );
       }
 
@@ -185,8 +182,10 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
 
       setStep("paid");
     } catch (error) {
-      const raw = error instanceof Error ? error.message : "Payment failed.";
-      setMessage(/user (rejected|denied)/i.test(raw) ? "You cancelled the request in your wallet. Nothing was charged." : raw);
+      const raw = error instanceof Error ? error.message : "";
+      // Our own messages are already written for the payer; wallet and contract errors get translated.
+      const ours = /payout wallet|safely in escrow|escrow was cancelled|another wallet|already funded/.test(raw);
+      setMessage(ours ? raw : friendlyWalletError(error, "The payment didn't go through, and the invoice amount wasn't moved. Try again."));
       setStep("error");
     }
   }
@@ -215,7 +214,7 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
   const amount = invoice.amount || 0;
   const alreadyFunded = invoice.status === "In escrow" || invoice.status === "Completed";
   const settled = step === "paid" || alreadyFunded;
-  const insufficient = walletAddress !== null && usdcBalance !== null && usdcBalance < amount;
+  const insufficient = walletAddress !== null && tokenBalance !== null && tokenBalance < amount;
   const busy = step === "connecting" || step === "creating_escrow" || step === "funding" || step === "confirming";
 
   const statusPill = settled
@@ -232,6 +231,7 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
         <div id="pay" className="scroll-mt-6 lg:sticky lg:top-6">
           {settled ? (
             <SettledCard
+              invoiceId={invoiceId}
               invoice={invoice}
               justPaid={step === "paid"}
               escrowAddress={escrowAddress || invoice.escrow_address || ""}
@@ -266,7 +266,7 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
                   <div className="mt-1.5 flex items-center justify-between gap-3">
                     <span className="text-[#8d9a92]">Balance</span>
                     <span className={`num ${insufficient ? "text-[#f5b37a]" : "text-[#e4ebe4]"}`}>
-                      {usdcBalance === null ? "—" : `${formatMoney(usdcBalance)} USDC`}
+                      {tokenBalance === null ? "—" : `${formatMoney(tokenBalance)} ${currency}`}
                     </span>
                   </div>
                 </div>
@@ -276,9 +276,9 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
                 <div className="mt-3 flex gap-2.5 rounded-[12px] border border-[rgba(245,179,122,.25)] bg-[rgba(245,179,122,.06)] px-4 py-3 text-[0.84rem] leading-6 text-[#f1d2b4]">
                   <TriangleAlert className="mt-1 size-4 shrink-0 text-[#f5b37a]" aria-hidden />
                   <span>
-                    You need {formatMoney(amount - (usdcBalance ?? 0))} more USDC in this wallet.{" "}
+                    You need {formatMoney(amount - (tokenBalance ?? 0))} more {currency} in this wallet.{" "}
                     <a href={FAUCET} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#f5b37a] underline underline-offset-2">
-                      Get testnet USDC
+                      Get testnet {currency}
                     </a>
                     , then check again.
                   </span>
@@ -291,7 +291,7 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
                     {step === "connecting" ? <><Loader2 className="size-4 animate-spin" aria-hidden /> Waiting for your wallet…</> : "Connect wallet"}
                   </PrimaryButton>
                 ) : insufficient ? (
-                  <PrimaryButton onClick={() => readUsdcBalance(walletAddress)} disabled={busy}>
+                  <PrimaryButton onClick={() => readTokenBalance(walletAddress, currency)} disabled={busy}>
                     Check balance again
                   </PrimaryButton>
                 ) : (
@@ -399,11 +399,13 @@ function PrimaryButton({ children, onClick, disabled }: { children: React.ReactN
 }
 
 function SettledCard({
+  invoiceId,
   invoice,
   justPaid,
   escrowAddress,
   txHash,
 }: {
+  invoiceId: string;
   invoice: RemoteInvoiceDraftRow;
   justPaid: boolean;
   escrowAddress: string;
@@ -421,8 +423,16 @@ function SettledCard({
       <p className="mt-2 text-[0.88rem] leading-6 text-[#8d9a92]">
         {completed
           ? "Every milestone on this invoice has been released. There's nothing left to pay."
-          : `${formatMoney(invoice.amount || 0)} ${invoice.currency || "USDC"} is held in escrow on Arc. It's released to the sender one milestone at a time as work is approved.`}
+          : `${formatMoney(invoice.amount || 0)} ${invoice.currency || "USDC"} is held in escrow on Arc. Each milestone is released to the sender once you approve it, or automatically 7 days after they request it.`}
       </p>
+      {!completed ? (
+        <Link
+          href={`/invoice/${invoiceId}`}
+          className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-[12px] bg-[var(--accent)] px-4 text-[0.9rem] font-semibold text-[#08100b] transition hover:brightness-105"
+        >
+          Review milestones
+        </Link>
+      ) : null}
       {escrowAddress || txHash ? (
         <div className="mt-5 grid gap-2">
           {escrowAddress ? (

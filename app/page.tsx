@@ -70,7 +70,7 @@ const footerLinks = [
   {
     title: "Resources",
     links: [
-      { label: "Arcscan", href: "https://testnet.arcscan.app", external: true },
+      { label: "Arcscan", href: "https://explorer.testnet.arc.io", external: true },
       { label: "USDC faucet", href: "https://faucet.circle.com", external: true },
       { label: "ArcLume", href: "https://mimisco-git.github.io/ArcLume/", external: true },
       { label: "GitHub", href: "https://github.com/mimisco-git/Stablelane", external: true },

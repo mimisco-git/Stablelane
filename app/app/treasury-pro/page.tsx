@@ -5,7 +5,7 @@ import { useState, useEffect } from "react";
 import { fetchDashboardStatsDetailed } from "@/lib/supabase-data";
 import { createPublicClient, http } from "viem";
 
-const ARC_RPC = "https://rpc.testnet.arc.network";
+const ARC_RPC = "https://rpc.testnet.arc.io";
 const USDC_ADDRESS = "0x3600000000000000000000000000000000000000" as `0x${string}`;
 const EURC_ADDRESS = "0x89B50855Aa3bE2F677cD6303Cec089B5F319D72a" as `0x${string}`;
 const USYC_ADDRESS = "0xe9185F0c5F296Ed1797AaE4238D26CCaBEadb86C" as `0x${string}`;
@@ -18,7 +18,7 @@ const arcTestnet = {
   id: 5042002, name: "Arc Testnet", network: "arc-testnet",
   nativeCurrency: { name: "USDC", symbol: "USDC", decimals: 6 },
   rpcUrls: { default: { http: [ARC_RPC] }, public: { http: [ARC_RPC] } },
-  blockExplorers: { default: { name: "ArcScan", url: "https://testnet.arcscan.app" } },
+  blockExplorers: { default: { name: "ArcScan", url: "https://explorer.testnet.arc.io" } },
 } as const;
 
 type TreasuryTab = "overview" | "yield" | "multichain" | "approvals";
@@ -153,7 +153,7 @@ export default function TreasuryProPage() {
                     </div>
                     <div className="text-right">
                       <div className="font-bold">{tok.balance}</div>
-                      <a href={`https://testnet.arcscan.app/token/${tok.address}`} target="_blank" rel="noreferrer" className="text-[0.68rem] text-[var(--muted)] hover:text-[var(--accent)] transition">Arcscan ↗</a>
+                      <a href={`https://explorer.testnet.arc.io/token/${tok.address}`} target="_blank" rel="noreferrer" className="text-[0.68rem] text-[var(--muted)] hover:text-[var(--accent)] transition">Arcscan ↗</a>
                     </div>
                   </div>
                 ))}

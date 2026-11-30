@@ -21,13 +21,13 @@ type TxRecord = {
   timestamp: string;
 };
 
-const ARC_EXPLORER = "https://testnet.arcscan.app";
+const ARC_EXPLORER = "https://explorer.testnet.arc.io";
 const FAUCET_URL = "https://faucet.circle.com";
 const STORAGE_KEY = "stablelane_treasury_wallets";
 const TX_STORAGE_KEY = "stablelane_treasury_txs";
 
 function getPublicClient() {
-  return createPublicClient({ chain: arcTestnet, transport: http("https://rpc.testnet.arc.network") });
+  return createPublicClient({ chain: arcTestnet, transport: http("https://rpc.testnet.arc.io") });
 }
 
 function shortAddr(addr: string) {
@@ -97,8 +97,8 @@ export function TreasuryConsole() {
           chainId: `0x${arcTestnet.id.toString(16)}`,
           chainName: "Arc Testnet",
           nativeCurrency: { name: "USDC", symbol: "USDC", decimals: 6 },
-          rpcUrls: ["https://rpc.testnet.arc.network"],
-          blockExplorerUrls: ["https://testnet.arcscan.app"],
+          rpcUrls: ["https://rpc.testnet.arc.io"],
+          blockExplorerUrls: ["https://explorer.testnet.arc.io"],
         }],
       });
       const accounts = await win.ethereum.request({ method: "eth_requestAccounts" }) as string[];

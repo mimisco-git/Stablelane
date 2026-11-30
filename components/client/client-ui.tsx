@@ -7,8 +7,10 @@ import { cn } from "@/lib/utils";
 
 /* Shared building blocks for the pages clients see: /pay, /invoice and /client. */
 
+// Numbers and dates follow the visitor's own locale (e.g. 12,400.00 in the US, 12.400,00 in Germany).
+// These pages render their data in the browser only, so server and browser never disagree.
 export function formatMoney(value: number) {
-  return value.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return value.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
 export function formatDate(value: string | null | undefined) {
@@ -16,7 +18,7 @@ export function formatDate(value: string | null | undefined) {
   // Date-only strings (YYYY-MM-DD) are calendar dates: format them without a timezone shift.
   const d = /^\d{4}-\d{2}-\d{2}$/.test(value) ? new Date(`${value}T12:00:00`) : new Date(value);
   if (Number.isNaN(d.getTime())) return value;
-  return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  return d.toLocaleDateString(undefined, { dateStyle: "medium" });
 }
 
 export function shortAddress(value: string) {

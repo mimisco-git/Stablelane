@@ -6,7 +6,7 @@ export function siteUrl() {
 }
 
 export function explorerUrl() {
-  return (process.env.NEXT_PUBLIC_ARC_EXPLORER_URL || "https://testnet.arcscan.app").replace(/\/$/, "");
+  return (process.env.NEXT_PUBLIC_ARC_EXPLORER_URL || "https://explorer.testnet.arc.io").replace(/\/$/, "");
 }
 
 /** Escapes text for safe use inside HTML element content and quoted attributes. */

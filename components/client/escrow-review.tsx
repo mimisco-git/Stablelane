@@ -1,0 +1,320 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import { ArrowUpRight, Check, Clock, Loader2, MessageCircleWarning, RefreshCw, TriangleAlert, Wallet } from "lucide-react";
+import {
+  MILESTONE_STATUS,
+  approveMilestone,
+  arcTestnet,
+  connectArcWallet,
+  friendlyWalletError,
+  readEscrowSnapshot,
+  type EscrowSnapshot,
+  type OnChainMilestone,
+} from "@/lib/escrow-client";
+import { Card, Eyebrow, formatMoney, shortAddress } from "@/components/client/client-ui";
+
+export type EscrowProgress = { released: number; total: number; awaitingReview: number; cancelled: boolean };
+
+const EXPLORER = arcTestnet.blockExplorers.default.url;
+const toNumber = (units: bigint) => Number(units) / 1_000_000;
+
+function formatMoment(unixSeconds: number) {
+  return new Date(unixSeconds * 1000).toLocaleString(undefined, {
+    dateStyle: "medium",
+    timeStyle: "short",
+  });
+}
+
+/**
+ * The client's view of an escrow: what's been released, what's waiting for their approval,
+ * and when each requested milestone releases on its own. Reads the contract directly, so it is
+ * always current even if Stablelane's database is behind.
+ */
+export function EscrowReview({
+  escrowAddress,
+  currency,
+  senderName,
+  onProgress,
+}: {
+  escrowAddress: string;
+  currency: string;
+  senderName?: string | null;
+  onProgress?: (p: EscrowProgress) => void;
+}) {
+  const [snapshot, setSnapshot] = useState<EscrowSnapshot | null>(null);
+  const [loadError, setLoadError] = useState(false);
+  const [wallet, setWallet] = useState<string | null>(null);
+  const [confirming, setConfirming] = useState<number | null>(null);
+  const [concernFor, setConcernFor] = useState<number | null>(null);
+  const [busy, setBusy] = useState<"connect" | number | null>(null);
+  const [notice, setNotice] = useState<{ tone: "success" | "error"; text: string; tx?: string } | null>(null);
+
+  const load = useCallback(async () => {
+    setLoadError(false);
+    try {
+      const snap = await readEscrowSnapshot(escrowAddress);
+      setSnapshot(snap);
+      const released = snap.milestones.filter((m) => m.status === MILESTONE_STATUS.Released).length;
+      const awaitingReview = snap.milestones.filter((m) => m.status === MILESTONE_STATUS.Requested).length;
+      onProgress?.({ released, total: snap.milestones.length, awaitingReview, cancelled: snap.cancelled });
+    } catch {
+      setLoadError(true);
+    }
+  }, [escrowAddress, onProgress]);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  const sender = senderName || "the sender";
+  const isPayer = wallet && snapshot ? wallet.toLowerCase() === snapshot.client.toLowerCase() : false;
+
+  async function connect() {
+    setBusy("connect");
+    setNotice(null);
+    try {
+      setWallet(await connectArcWallet());
+    } catch (error) {
+      setNotice({ tone: "error", text: friendlyWalletError(error, "We couldn't connect your wallet. Try again.") });
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  async function approve(m: OnChainMilestone) {
+    setBusy(m.index);
+    setNotice(null);
+    try {
+      const tx = await approveMilestone(escrowAddress, m.index);
+      setConfirming(null);
+      setNotice({ tone: "success", text: `Released ${formatMoney(toNumber(m.amount))} ${currency} to ${sender} for “${m.title}”.`, tx });
+      await load();
+    } catch (error) {
+      setNotice({ tone: "error", text: friendlyWalletError(error, "The release didn't go through. Nothing was moved. Try again.") });
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  if (loadError) {
+    return (
+      <Card className="p-6">
+        <Eyebrow>Milestones in escrow</Eyebrow>
+        <p className="mt-3 text-[0.88rem] leading-6 text-[#8d9a92]">We couldn't reach the Arc network to read this escrow.</p>
+        <button
+          type="button"
+          onClick={load}
+          className="mt-4 inline-flex h-10 items-center gap-2 rounded-[12px] border border-white/[0.08] bg-white/[0.03] px-4 text-[0.86rem] text-[#e4ebe4] transition hover:border-white/[0.14]"
+        >
+          <RefreshCw className="size-4" aria-hidden /> Try again
+        </button>
+      </Card>
+    );
+  }
+
+  if (!snapshot) {
+    return (
+      <Card className="p-6" aria-busy="true">
+        <Eyebrow>Milestones in escrow</Eyebrow>
+        <div className="mt-4 grid gap-2.5" role="status" aria-label="Loading milestones">
+          {[0, 1].map((i) => (
+            <div key={i} className="h-14 animate-pulse rounded-[12px] bg-white/[0.04]" />
+          ))}
+        </div>
+      </Card>
+    );
+  }
+
+  const releasedUnits = snapshot.milestones.filter((m) => m.status === MILESTONE_STATUS.Released).reduce((s, m) => s + m.amount, BigInt(0));
+  const totalUnits = snapshot.milestones.reduce((s, m) => s + m.amount, BigInt(0));
+  const waiting = snapshot.milestones.filter((m) => m.status === MILESTONE_STATUS.Requested);
+
+  return (
+    <Card className="p-6">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <Eyebrow>Milestones in escrow</Eyebrow>
+        <span className="num text-[0.78rem] text-[#8d9a92]">
+          {formatMoney(toNumber(releasedUnits))} of {formatMoney(toNumber(totalUnits))} {currency} released
+        </span>
+      </div>
+
+      {snapshot.cancelled ? (
+        <p className="mt-4 rounded-[12px] border border-white/[0.07] bg-white/[0.02] px-4 py-3 text-[0.86rem] leading-6 text-[#c3cec6]">
+          This escrow was cancelled. Anything not yet released went back to the wallet that paid.
+        </p>
+      ) : waiting.length > 0 ? (
+        <p className="mt-3 text-[0.86rem] leading-6 text-[#c3cec6]">
+          {waiting.length === 1 ? "1 milestone is" : `${waiting.length} milestones are`} ready for your review.
+        </p>
+      ) : null}
+
+      <ol className="mt-4 grid gap-2.5">
+        {snapshot.milestones.map((m) => {
+          const amount = `${formatMoney(toNumber(m.amount))} ${currency}`;
+          const autoAt = m.requestedAt + snapshot.disputeWindowSeconds;
+          const requested = m.status === MILESTONE_STATUS.Requested && !snapshot.cancelled;
+          const released = m.status === MILESTONE_STATUS.Released;
+          return (
+            <li
+              key={m.index}
+              className={
+                "rounded-[14px] border px-4 py-3.5 " +
+                (requested ? "border-[rgba(201,255,96,.28)] bg-[rgba(201,255,96,.04)]" : "border-white/[0.06] bg-white/[0.02]")
+              }
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex min-w-0 items-start gap-3">
+                  <span
+                    className={
+                      "mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border " +
+                      (released
+                        ? "border-transparent bg-[var(--accent)] text-[#08100b]"
+                        : requested
+                          ? "border-[rgba(201,255,96,.5)] text-[var(--accent)]"
+                          : "border-white/[0.1] text-[#6f7d74]")
+                    }
+                    aria-hidden
+                  >
+                    {released ? <Check className="size-3.5" strokeWidth={3} /> : requested ? <Clock className="size-3.5" /> : <span className="size-1.5 rounded-full bg-current" />}
+                  </span>
+                  <div className="min-w-0">
+                    <div className="text-[0.92rem] text-[#e4ebe4]">{m.title || `Milestone ${m.index + 1}`}</div>
+                    <div className="mt-0.5 text-[0.8rem] leading-5 text-[#8d9a92]">
+                      {released
+                        ? "Released"
+                        : requested
+                          ? <>
+                              <span className="block">Delivered {formatMoment(m.requestedAt)}</span>
+                              <span className="block">Releases automatically {formatMoment(autoAt)}</span>
+                            </>
+                          : snapshot.cancelled
+                            ? "Refunded"
+                            : "Waiting for delivery"}
+                    </div>
+                  </div>
+                </div>
+                <span className="num shrink-0 text-[0.92rem] text-[#e4ebe4]">{formatMoney(toNumber(m.amount))}</span>
+              </div>
+
+              {requested ? (
+                <div className="mt-3.5 border-t border-white/[0.06] pt-3.5">
+                  {confirming === m.index ? (
+                    <div role="group" aria-label={`Confirm release of ${m.title}`}>
+                      <p className="text-[0.86rem] leading-6 text-[#e4ebe4]">
+                        Release {amount} to {sender}? Once released, it can't be reversed.
+                      </p>
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        <button
+                          type="button"
+                          onClick={() => approve(m)}
+                          disabled={busy !== null}
+                          className="inline-flex h-10 items-center gap-2 rounded-[12px] bg-[var(--accent)] px-4 text-[0.88rem] font-semibold text-[#08100b] transition hover:brightness-105 disabled:cursor-wait disabled:opacity-70"
+                        >
+                          {busy === m.index ? <><Loader2 className="size-4 animate-spin" aria-hidden /> Releasing…</> : `Yes, release ${amount}`}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setConfirming(null)}
+                          disabled={busy !== null}
+                          className="inline-flex h-10 items-center rounded-[12px] border border-white/[0.08] bg-white/[0.03] px-4 text-[0.88rem] text-[#e4ebe4] transition hover:border-white/[0.14]"
+                        >
+                          Not yet
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="flex flex-wrap gap-2">
+                      {!wallet ? (
+                        <button
+                          type="button"
+                          onClick={connect}
+                          disabled={busy !== null}
+                          className="inline-flex h-10 items-center gap-2 rounded-[12px] bg-[var(--accent)] px-4 text-[0.88rem] font-semibold text-[#08100b] transition hover:brightness-105 disabled:cursor-wait disabled:opacity-70"
+                        >
+                          {busy === "connect" ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Wallet className="size-4" aria-hidden />}
+                          Connect wallet to approve
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setConfirming(m.index)}
+                          disabled={!isPayer || busy !== null}
+                          className="inline-flex h-10 items-center gap-2 rounded-[12px] bg-[var(--accent)] px-4 text-[0.88rem] font-semibold text-[#08100b] transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                          <Check className="size-4" strokeWidth={2.5} aria-hidden /> Approve and release
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => setConcernFor(concernFor === m.index ? null : m.index)}
+                        aria-expanded={concernFor === m.index}
+                        className="inline-flex h-10 items-center gap-2 rounded-[12px] border border-white/[0.08] bg-white/[0.03] px-4 text-[0.88rem] text-[#e4ebe4] transition hover:border-white/[0.14]"
+                      >
+                        <MessageCircleWarning className="size-4 text-[#8d9a92]" aria-hidden /> Something's wrong?
+                      </button>
+                    </div>
+                  )}
+
+                  {concernFor === m.index && confirming !== m.index ? (
+                    <div className="mt-3 rounded-[12px] border border-white/[0.07] bg-[#0c1610] px-4 py-3 text-[0.84rem] leading-6 text-[#c3cec6]">
+                      <p>
+                        Don't approve yet. Contact {sender} and explain what needs to change, ideally by replying to the email this invoice came with.
+                      </p>
+                      <p className="mt-2 text-[#8d9a92]">
+                        If nothing is agreed, this milestone still releases automatically on {formatMoment(autoAt)}. Disputes can't be raised on-chain yet.
+                      </p>
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
+            </li>
+          );
+        })}
+      </ol>
+
+      {wallet && !isPayer ? (
+        <div role="alert" className="mt-4 flex gap-2.5 rounded-[12px] border border-[rgba(245,179,122,.25)] bg-[rgba(245,179,122,.06)] px-4 py-3 text-[0.84rem] leading-6 text-[#f1d2b4]">
+          <TriangleAlert className="mt-1 size-4 shrink-0 text-[#f5b37a]" aria-hidden />
+          <span>
+            You're connected as {shortAddress(wallet)}. Only the wallet that paid ({shortAddress(snapshot.client)}) can approve releases. Switch wallets in your wallet app, then reconnect.
+          </span>
+        </div>
+      ) : null}
+
+      {notice ? (
+        <div
+          role={notice.tone === "error" ? "alert" : "status"}
+          className={
+            "mt-4 rounded-[12px] border px-4 py-3 text-[0.84rem] leading-6 " +
+            (notice.tone === "error"
+              ? "border-[rgba(255,120,120,.22)] bg-[rgba(255,120,120,.06)] text-[#f3c2c2]"
+              : "border-[rgba(103,213,138,.25)] bg-[rgba(103,213,138,.06)] text-[#bfeccd]")
+          }
+        >
+          {notice.text}{" "}
+          {notice.tx ? (
+            <a href={`${EXPLORER}/tx/${notice.tx}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold underline underline-offset-2">
+              View transaction <ArrowUpRight className="size-3.5" aria-hidden />
+            </a>
+          ) : null}
+        </div>
+      ) : null}
+
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] pt-4 text-[0.78rem] text-[#7d8a82]">
+        <span>
+          Paid from <span className="num text-[#a9b8ad]">{shortAddress(snapshot.client)}</span>
+          {wallet && isPayer ? " · connected" : ""}
+        </span>
+        <a
+          href={`${EXPLORER}/address/${escrowAddress}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 transition hover:text-[var(--accent)]"
+        >
+          Escrow {shortAddress(escrowAddress)} <ArrowUpRight className="size-3.5" aria-hidden />
+        </a>
+      </div>
+    </Card>
+  );
+}
