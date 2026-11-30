@@ -330,13 +330,8 @@ export function AuthPanel() {
   /* ── render ──────────────────────────────────────────────────── */
   return (
     <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "1fr",
-        gap: 0,
-        minHeight: "calc(100vh - 6rem)",
-      }}
-      className="xl:grid-cols-[1fr_520px]"
+      style={{ minHeight: "calc(100vh - 6rem)" }}
+      className="grid grid-cols-1 gap-0 xl:grid-cols-[1fr_520px]"
     >
       {/* LEFT: branding panel */}
       <div

@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { getSupabaseBrowserClient } from "@/lib/supabase-client";
 import { readWalletHint, shortWallet, writeAccessMode, writeWalletHint, writePreviewAccessEnabled } from "@/lib/access-flow";
+import Image from "next/image";
+import { ArrowRight, Eye, Mail, Wallet } from "lucide-react";
 import { InlineNotice } from "@/components/ui-state";
 
 type EthereumProvider = {
@@ -18,7 +19,6 @@ function getEthereumProvider(): EthereumProvider | undefined {
 
 export function AppEntryPanel() {
   const router = useRouter();
-  const supabase = useMemo(() => getSupabaseBrowserClient(), []);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [walletHint, setWalletHint] = useState(readWalletHint());
@@ -67,119 +67,106 @@ export function AppEntryPanel() {
     router.push("/app");
   }
 
-  async function openWorkspace() {
-    if (!supabase) {
-      router.push("/app");
-      return;
-    }
-
-    const { data } = await supabase.auth.getSession();
-    if (data.session?.user?.email) {
-      writeAccessMode("email");
-      writePreviewAccessEnabled(false);
-      router.push("/app");
-      return;
-    }
-
-    router.push("/app");
-  }
+  const walletFailed = /no wallet|failed|rejected|denied/i.test(message);
 
   return (
-    <div className="grid gap-4 xl:grid-cols-[1.04fr_.96fr]">
-      <section className="rounded-[24px] border border-white/8 bg-[linear-gradient(180deg,rgba(16,27,20,.9),rgba(10,18,13,.84))] p-6 shadow-[0_24px_80px_rgba(0,0,0,.26)]">
-        <div className="mb-4 inline-flex items-center rounded-full border border-[var(--line)] bg-[rgba(201,255,96,.08)] px-3 py-2 text-[0.74rem] font-extrabold uppercase tracking-[0.12em] text-[var(--accent)]">
-          Access flow upgrade
+    <div className="mx-auto w-full max-w-[560px]">
+      <Link href="/" className="mb-10 inline-flex items-center gap-2.5">
+        <span className="relative size-9 overflow-hidden rounded-[12px] border border-white/10 bg-[#0c1610]">
+          <Image src="/brand/stablelane-mark.svg" alt="" fill className="object-cover" priority />
+        </span>
+        <span className="font-display text-[1.4rem] font-semibold leading-none tracking-[-0.03em] text-[#f1f5ef]">
+          Stablelane<span className="text-[var(--accent)]">.</span>
+        </span>
+      </Link>
+
+      <h1 className="font-display text-[clamp(2.2rem,5vw,2.9rem)] leading-[1] tracking-[-0.04em] text-[#f1f5ef]">
+        How do you want to continue?
+      </h1>
+      <p className="mt-3 text-[0.95rem] leading-7 text-[#8d9a92]">
+        Pick one to start. You can add the others later from Settings.
+      </p>
+
+      <div className="mt-8 grid gap-3">
+        <Choice
+          icon={<Mail />}
+          title="Continue with email"
+          detail="Your invoices, clients and escrows are saved to your account and synced across devices."
+          badge="Recommended"
+          onClick={continueWithEmail}
+        />
+        <Choice
+          icon={<Wallet />}
+          title={busy ? "Waiting for your wallet…" : "Continue with wallet"}
+          detail={
+            walletHint
+              ? `Last used: ${shortWallet(walletHint)}. Connect to fund escrows and release payments on Arc.`
+              : "Connect MetaMask, Rabby or another browser wallet to fund escrows and release payments on Arc."
+          }
+          onClick={continueWithWallet}
+          disabled={busy}
+        />
+        <Choice
+          icon={<Eye />}
+          title="Look around first"
+          detail="Explore the workspace in preview mode. Nothing is saved to an account."
+          onClick={continueInPreview}
+        />
+      </div>
+
+      {message ? (
+        <div className="mt-4" role="status">
+          <InlineNotice title={walletFailed ? "Wallet not connected" : "Wallet connected"} detail={message} tone={walletFailed ? "warning" : "success"} />
         </div>
-        <h1 className="mb-3 font-[family-name:var(--font-cormorant)] text-5xl leading-none tracking-[-0.05em] text-[var(--text)]">
-          Enter Stablelane without friction.
-        </h1>
-        <p className="mb-6 max-w-2xl text-[0.96rem] leading-7 text-[var(--muted)]">
-          Email sign-in and wallet connection now behave as two separate choices. Start with email, start with wallet, || browse in preview mode and connect the other side later.
-        </p>
+      ) : null}
 
-        <div className="grid gap-3">
-          <button
-            type="button"
-            onClick={continueWithEmail}
-            className="surface p-5 text-left transition hover:bg-white/5"
-          >
-            <div className="mb-1 text-[0.8rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Option 1</div>
-            <div className="mb-2 text-lg font-semibold text-[var(--text)]">Continue with email</div>
-            <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
-              Sign in with Supabase first, then connect your wallet later only when you need funding, Gateway, || release actions.
-            </p>
-          </button>
-
-          <button
-            type="button"
-            onClick={continueWithWallet}
-            disabled={busy}
-            className="surface p-5 text-left transition hover:bg-white/5 disabled:opacity-70"
-          >
-            <div className="mb-1 text-[0.8rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Option 2</div>
-            <div className="mb-2 text-lg font-semibold text-[var(--text)]">{busy ? "Connecting wallet..." : "Continue with wallet"}</div>
-            <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
-              Connect a wallet first and use the product immediately, then add your email later when you want synced account access and database-backed sign-in.
-            </p>
-          </button>
-
-          <button
-            type="button"
-            onClick={continueInPreview}
-            className="surface p-5 text-left transition hover:bg-white/5"
-          >
-            <div className="mb-1 text-[0.8rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Option 3</div>
-            <div className="mb-2 text-lg font-semibold text-[var(--text)]">Continue in preview mode</div>
-            <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
-              Browse the workspace first with no forced wallet flow. Add email and wallet later when you need saved records || transaction actions.
-            </p>
-          </button>
-        </div>
-
-        {message ? (
-          <div className="mt-4">
-            <InlineNotice title="Access mode" detail={message} tone={message.toLowerCase().includes("failed") || message.toLowerCase().includes("no wallet") ? "warning" : "success"} />
-          </div>
-        ) : null}
-      </section>
-
-      <aside className="surface p-6">
-        <div className="mb-4 text-[0.74rem] font-extrabold uppercase tracking-[0.12em] text-[var(--accent)]">
-          Current entry behavior
-        </div>
-
-        <div className="grid gap-3">
-          <div className="surface-inset p-4">
-            <div className="mb-1 text-[0.78rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Wallet hint</div>
-            <div className="font-semibold text-[var(--text)]">{walletHint ? shortWallet(walletHint) : "No wallet stored yet"}</div>
-          </div>
-
-          <div className="surface-inset p-4 text-[0.84rem] leading-6 text-[var(--muted)]">
-            A wallet should only prompt when you explicitly choose the wallet path || click a wallet action inside the app.
-          </div>
-
-          <div className="surface-inset p-4 text-[0.84rem] leading-6 text-[var(--muted)]">
-            Email sign-in remains the route for synced account access and database-backed records.
-          </div>
-
-          <div className="surface-inset p-4 text-[0.84rem] leading-6 text-[var(--muted)]">
-            Preview mode is still useful for browsing the product before committing to either auth path.
-          </div>
-        </div>
-
-        <div className="mt-4 flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={openWorkspace}
-            className="rounded-full bg-[var(--accent)] px-4 py-3 text-[0.92rem] font-bold text-[#08100b]"
-          >
-            Open workspace
-          </button>
-          <Link href="/auth" className="rounded-full border border-white/8 bg-white/3 px-4 py-3 text-[0.92rem] font-bold text-[var(--text)]">
-            Go to sign in
-          </Link>
-        </div>
-      </aside>
+      <p className="mt-8 text-[0.86rem] text-[#6f7d74]">
+        Already have an account?{" "}
+        <Link href="/auth" className="font-semibold text-[#e4ebe4] underline-offset-4 hover:underline">
+          Sign in
+        </Link>
+      </p>
     </div>
+  );
+}
+
+function Choice({
+  icon,
+  title,
+  detail,
+  badge,
+  onClick,
+  disabled,
+}: {
+  icon: ReactNode;
+  title: string;
+  detail: string;
+  badge?: string;
+  onClick: () => void;
+  disabled?: boolean;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      className="group flex w-full items-start gap-4 rounded-[16px] border border-white/[0.08] bg-white/[0.025] p-5 text-left transition hover:border-[rgba(201,255,96,.3)] hover:bg-white/[0.045] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(201,255,96,.5)] disabled:cursor-wait disabled:opacity-70"
+    >
+      <span className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-[12px] border border-white/[0.08] bg-[#0c1610] text-[var(--accent)] [&_svg]:size-[18px]">
+        {icon}
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="flex flex-wrap items-center gap-2">
+          <span className="text-[1rem] font-semibold text-[#f1f5ef]">{title}</span>
+          {badge ? (
+            <span className="rounded-full bg-[rgba(201,255,96,.1)] px-2 py-0.5 text-[0.66rem] font-semibold uppercase tracking-[0.1em] text-[var(--accent)]">
+              {badge}
+            </span>
+          ) : null}
+        </span>
+        <span className="mt-1 block text-[0.86rem] leading-6 text-[#8d9a92]">{detail}</span>
+      </span>
+      <ArrowRight className="mt-3 size-4 shrink-0 text-[#4c5951] transition group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" aria-hidden />
+    </button>
   );
 }

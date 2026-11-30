@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
@@ -88,8 +89,16 @@ export function InvitationAcceptanceCenter() {
   if (!rows.length) {
     return (
       <EmptyState
-        title="No invitations assigned to this account"
-        detail="Use the same email that was invited into the workspace, then come back here to accept or decline."
+        title="No invitations for this account"
+        detail="Sign in with the email address the invitation was sent to, then open the invitation link again."
+        action={
+          <Link
+            href="/auth"
+            className="inline-flex h-10 items-center rounded-[12px] bg-[var(--accent)] px-4 text-[0.86rem] font-semibold text-[#08100b] transition hover:brightness-105"
+          >
+            Sign in
+          </Link>
+        }
       />
     );
   }
@@ -103,18 +112,6 @@ export function InvitationAcceptanceCenter() {
           tone={message.toLowerCase().includes("could not") ? "warning" : "success"}
         />
       ) : null}
-
-      <section className="surface p-6 shadow-[0_24px_80px_rgba(0,0,0,.24)]">
-        <div className="mb-2 text-[0.74rem] font-extrabold uppercase tracking-[0.12em] text-[var(--accent)]">
-          Invitation acceptance
-        </div>
-        <h1 className="mb-3 font-[family-name:var(--font-cormorant)] text-5xl leading-none tracking-[-0.05em] text-[var(--text)]">
-          Join the workspace cleanly.
-        </h1>
-        <p className="max-w-3xl text-[0.92rem] leading-7 text-[var(--muted)]">
-          Accepting an invitation creates your workspace membership record using your signed-in email.
-        </p>
-      </section>
 
       <div className="grid gap-3">
         {rows.map((item) => {
