@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { createPublicClient, defineChain, http, isAddress, isHash, parseUnits, getAddress, type Hash } from "viem";
+import { isAddress, isHash, parseUnits, getAddress, type Hash } from "viem";
+import { arcClient, ESCROW_FACTORY } from "@/lib/server/arc";
 import { FACTORY_ABI, ESCROW_ABI } from "@/lib/escrow-abi";
 import { getSupabaseAdmin } from "@/lib/server/supabase-admin";
 import { clientFundedEmail, ownerFundedEmail, sendEmail } from "@/lib/server/email";
@@ -9,15 +10,7 @@ import { clientFundedEmail, ownerFundedEmail, sendEmail } from "@/lib/server/ema
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-const chainId = Number(process.env.NEXT_PUBLIC_ARC_CHAIN_ID || 5042002);
-const rpcUrl = process.env.ARC_RPC_URL || process.env.NEXT_PUBLIC_ARC_RPC_URL || "https://rpc.testnet.arc.io";
-const arc = defineChain({
-  id: chainId,
-  name: "Arc",
-  nativeCurrency: { name: "USDC", symbol: "USDC", decimals: 18 },
-  rpcUrls: { default: { http: [rpcUrl] } },
-});
-const FACTORY = process.env.NEXT_PUBLIC_TESTNET_ESCROW_FACTORY_ADDRESS || "";
+const FACTORY = ESCROW_FACTORY;
 const TOKENS: Record<string, string> = {
   USDC: process.env.NEXT_PUBLIC_ARC_TESTNET_USDC || "0x3600000000000000000000000000000000000000",
   EURC: process.env.NEXT_PUBLIC_ARC_TESTNET_EURC || "0x89B50855Aa3bE2F677cD6303Cec089B5F319D72a",
@@ -53,7 +46,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   // Already confirmed: return success without sending emails again.
   if (invoice.escrow_status === "funded") return NextResponse.json({ ok: true, alreadyFunded: true });
 
-  const chain = createPublicClient({ chain: arc, transport: http(rpcUrl) });
+  const chain = arcClient();
 
   try {
     // 1. The escrow must be the one our factory registered for this invoice.

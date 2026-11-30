@@ -85,6 +85,7 @@ export function InvoiceStatusView({ invoiceId }: { invoiceId: string }) {
         <div className="grid min-w-0 gap-5">
           {invoice.escrow_address ? (
             <EscrowReview
+              invoiceId={invoiceId}
               escrowAddress={invoice.escrow_address}
               currency={invoice.currency || "USDC"}
               senderName={invoice.workspace_name}

@@ -24,14 +24,14 @@ function cleanSubject(value: string) {
   return value.replace(/[\r\n]+/g, " ").slice(0, 200);
 }
 
-export async function sendEmail({ to, subject, html }: { to: string; subject: string; html: string }) {
+export async function sendEmail({ to, subject, html, replyTo }: { to: string; subject: string; html: string; replyTo?: string }) {
   const resendKey = process.env.RESEND_API_KEY;
   if (!resendKey) return { sent: false as const, reason: "No email configured" };
 
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: FROM, to: [to], subject: cleanSubject(subject), html }),
+    body: JSON.stringify({ from: FROM, to: [to], subject: cleanSubject(subject), html, ...(replyTo ? { reply_to: replyTo } : {}) }),
   });
 
   if (!res.ok) {
@@ -97,7 +97,7 @@ export function ownerFundedEmail(inv: FundedInvoice) {
       <h1 style="margin:0 0 8px;font-size:26px;font-weight:600;color:#ecf4ec;letter-spacing:-0.04em;line-height:1.2;">${clientName} funded your escrow</h1>
       <p style="margin:0 0 24px;font-size:15px;line-height:1.7;color:#85938b;">
         ${amountText} is now locked in a milestone escrow contract on Arc for
-        <strong style="color:#ecf4ec;">${title}</strong>. Funds will release when each milestone is approved.
+        <strong style="color:#ecf4ec;">${title}</strong>. Each milestone is released when the client approves it, or automatically 7 days after you mark it delivered.
       </p>
       ${amountBox("Amount locked", amountText)}
       <a href="${siteUrl()}/app/invoices/${encodeURIComponent(inv.id)}" style="display:block;background:#c9ff60;color:#08100b;text-align:center;padding:14px 24px;border-radius:999px;font-size:15px;font-weight:700;text-decoration:none;margin-bottom:16px;">Review invoice and milestones</a>
@@ -115,7 +115,7 @@ export function clientFundedEmail(inv: FundedInvoice) {
       <h1 style="margin:0 0 8px;font-size:26px;font-weight:600;color:#ecf4ec;letter-spacing:-0.04em;line-height:1.2;">Your escrow payment is locked</h1>
       <p style="margin:0 0 24px;font-size:15px;line-height:1.7;color:#85938b;">
         Your payment of <strong style="color:#ecf4ec;">${amountText}</strong> for <strong style="color:#ecf4ec;">${title}</strong>
-        is locked in a milestone escrow contract on Arc. Funds only release when each milestone is approved.
+        is locked in a milestone escrow contract on Arc. Each milestone is released when you approve it, or automatically 7 days after it's marked delivered if you don't raise a concern.
       </p>
       ${amountBox("Amount locked in escrow", amountText)}
       ${escrowBlock(inv.escrowAddress)}`;
@@ -153,5 +153,40 @@ export function welcomeEmail(displayName: string) {
   return {
     subject: "Welcome to Stablelane",
     html: layout("Welcome to Stablelane", body, "Built on Arc &middot; USDC settlement &middot; Zero platform fees"),
+  };
+}
+
+type Concern = {
+  invoiceId: string;
+  invoiceTitle: string;
+  clientName: string;
+  milestoneTitle: string;
+  message: string;
+  replyEmail: string | null;
+  autoReleaseAt: Date;
+};
+
+export function ownerConcernEmail(c: Concern) {
+  const client = escapeHtml(c.clientName || "Your client");
+  const milestone = escapeHtml(c.milestoneTitle);
+  const title = escapeHtml(c.invoiceTitle);
+  const message = escapeHtml(c.message).replace(/\n/g, "<br>");
+  const when = escapeHtml(c.autoReleaseAt.toUTCString().replace(":00 GMT", " UTC"));
+  const reply = c.replyEmail
+    ? `Reply to this email to answer ${client} directly.`
+    : `${client} didn't leave a reply address, so contact them the way you usually do.`;
+  const body = `
+      <h1 style="margin:0 0 8px;font-size:26px;font-weight:600;color:#ecf4ec;letter-spacing:-0.04em;line-height:1.2;">${client} raised a concern</h1>
+      <p style="margin:0 0 20px;font-size:15px;line-height:1.7;color:#85938b;">
+        About <strong style="color:#ecf4ec;">${milestone}</strong> on <strong style="color:#ecf4ec;">${title}</strong>.
+      </p>
+      <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:20px;margin-bottom:20px;font-size:15px;line-height:1.7;color:#d6e2d9;">${message}</div>
+      <p style="margin:0 0 24px;font-size:14px;line-height:1.7;color:#85938b;">
+        ${reply} The milestone still releases automatically on <strong style="color:#ecf4ec;">${when}</strong> unless the client approves it sooner.
+      </p>
+      <a href="${siteUrl()}/app/invoices/${encodeURIComponent(c.invoiceId)}" style="display:block;background:#c9ff60;color:#08100b;text-align:center;padding:14px 24px;border-radius:999px;font-size:15px;font-weight:700;text-decoration:none;">Open the invoice</a>`;
+  return {
+    subject: `${c.clientName || "Your client"} raised a concern about ${c.milestoneTitle}`,
+    html: layout("Client concern", body, "Stablelane &middot; Stablecoin revenue OS on Arc"),
   };
 }
