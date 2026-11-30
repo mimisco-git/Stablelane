@@ -2,6 +2,7 @@
 
 import { DashboardShell } from "@/components/dashboard-shell";
 import { useState, useRef, useEffect } from "react";
+import { BarChart3, FileText, Link2, RefreshCw, Users, Zap } from "lucide-react";
 import { createSupabaseBrowserClient } from "@/lib/supabase-browser";
 
 type ToolResult = { tool: string; input: Record<string, unknown>; result: string };
@@ -44,7 +45,7 @@ function ToolResultCard({ result }: { result: ToolResult }) {
   return (
     <div className="rounded-[14px] border border-[rgba(201,255,96,.2)] bg-[rgba(201,255,96,.04)] p-3 text-[0.78rem]">
       <div className="mb-2 flex items-center gap-2">
-        <span className="text-[var(--accent)]">⚡</span>
+        <Zap className="size-3.5 text-[var(--accent)]" aria-hidden />
         <span className="font-bold text-[var(--accent)]">{toolLabel[result.tool] || result.tool}</span>
       </div>
       {parsed ? (
@@ -251,14 +252,14 @@ export default function AgentPage() {
               <div className="mb-3 text-[0.74rem] font-bold uppercase tracking-[0.08em] text-[var(--muted)]">What it actually does</div>
               <div className="grid gap-2">
                 {[
-                  { icon: "📄", label: "Creates real invoices", desc: "Saved to your Supabase" },
-                  { icon: "🔗", label: "Generates payment links", desc: "Live /pay/[id] URLs" },
-                  { icon: "📊", label: "Reads live stats", desc: "From your real data" },
-                  { icon: "👥", label: "Lists your clients", desc: "From your workspace" },
-                  { icon: "🔄", label: "Updates statuses", desc: "Draft → Sent → Escrow" },
+                  { icon: FileText, label: "Creates real invoices", desc: "Saved to your Supabase" },
+                  { icon: Link2, label: "Generates payment links", desc: "Live /pay/[id] URLs" },
+                  { icon: BarChart3, label: "Reads live stats", desc: "From your real data" },
+                  { icon: Users, label: "Lists your clients", desc: "From your workspace" },
+                  { icon: RefreshCw, label: "Updates statuses", desc: "Draft → Sent → Escrow" },
                 ].map((cap, i) => (
                   <div key={i} className="flex items-center gap-3 rounded-[12px] bg-white/3 px-3 py-2">
-                    <span>{cap.icon}</span>
+                    <cap.icon className="size-4 shrink-0 text-[#8d9a92]" aria-hidden />
                     <div>
                       <div className="text-[0.82rem] font-semibold">{cap.label}</div>
                       <div className="text-[0.72rem] text-[var(--muted)]">{cap.desc}</div>
@@ -271,7 +272,7 @@ export default function AgentPage() {
             <div className="rounded-[20px] border border-[var(--line)] bg-[var(--surface)] p-4">
               <div className="mb-2 text-[0.74rem] font-bold uppercase tracking-[0.08em] text-[var(--muted)]">Stack</div>
               <div className="grid gap-1.5 text-[0.78rem]">
-                <div className="flex justify-between"><span className="text-[var(--muted)]">Model</span><span className="font-semibold">Claude Haiku 4.5</span></div>
+                <div className="flex justify-between"><span className="text-[var(--muted)]">Model</span><span className="font-semibold">Claude Opus 5.5</span></div>
                 <div className="flex justify-between"><span className="text-[var(--muted)]">Loop</span><span className="font-semibold">Agentic · up to 5 steps</span></div>
                 <div className="flex justify-between"><span className="text-[var(--muted)]">Database</span><span className="font-semibold">Supabase · real writes</span></div>
                 <div className="flex justify-between"><span className="text-[var(--muted)]">Chain</span><span className="font-semibold">Arc Testnet</span></div>

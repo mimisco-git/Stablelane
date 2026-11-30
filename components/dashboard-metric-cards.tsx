@@ -116,9 +116,9 @@ export function DashboardMetricCards() {
                       m.value === null ? "text-[#4c5951]" : m.emphasis ? "text-[var(--accent)]" : "text-[#f1f5ef]",
                     )}
                   >
-                    {m.value ?? "0"}
+                    {m.value ?? "—"}
                   </span>
-                  {m.unit ? <span className="num text-[0.74rem] text-[#6f7d74]">{m.unit}</span> : null}
+                  {m.unit && m.value !== null ? <span className="num text-[0.74rem] text-[#6f7d74]">{m.unit}</span> : null}
                 </>
               )}
             </div>

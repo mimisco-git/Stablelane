@@ -1,23 +1,36 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Cormorant_Garamond, Inter, DM_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { siteConfig } from "@/lib/site";
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
+// Fonts ship with the app (Fontsource, OFL-1.1) so builds never depend on Google Fonts.
+const cormorant = localFont({
   variable: "--font-cormorant",
-  weight: ["400", "500", "600"],
+  display: "swap",
+  src: [
+    { path: "./fonts/cormorant-garamond-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/cormorant-garamond-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/cormorant-garamond-latin-600-normal.woff2", weight: "600", style: "normal" },
+  ],
+  fallback: ["Georgia", "serif"],
 });
 
-const inter = Inter({
-  subsets: ["latin"],
+const inter = localFont({
   variable: "--font-inter",
+  display: "swap",
+  src: [{ path: "./fonts/inter-latin-wght-normal.woff2", weight: "100 900", style: "normal" }],
+  fallback: ["system-ui", "sans-serif"],
 });
 
-const dmMono = DM_Mono({
-  subsets: ["latin"],
+const dmMono = localFont({
   variable: "--font-mono",
-  weight: ["300", "400", "500"],
+  display: "swap",
+  src: [
+    { path: "./fonts/dm-mono-latin-300-normal.woff2", weight: "300", style: "normal" },
+    { path: "./fonts/dm-mono-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/dm-mono-latin-500-normal.woff2", weight: "500", style: "normal" },
+  ],
+  fallback: ["ui-monospace", "monospace"],
 });
 
 export const metadata: Metadata = {
