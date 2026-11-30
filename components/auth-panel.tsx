@@ -330,7 +330,7 @@ export function AuthPanel() {
   /* ── render ──────────────────────────────────────────────────── */
   return (
     <div
-      style={{ minHeight: "calc(100vh - 6rem)" }}
+      style={{ minHeight: "calc(100dvh - 6rem)" }}
       className="grid grid-cols-1 gap-0 xl:grid-cols-[1fr_520px]"
     >
       {/* LEFT: branding panel */}
@@ -513,7 +513,7 @@ export function AuthPanel() {
             <button
               type="button"
               onClick={() => setPasswordVisible((v) => !v)}
-              style={{ background: "none", border: "none", cursor: "pointer", color: "#85938b", display: "flex", alignItems: "center", padding: "2px", flexShrink: 0 }}
+              style={{ background: "none", border: "none", cursor: "pointer", color: "#85938b", display: "flex", alignItems: "center", justifyContent: "center", padding: "10px", margin: "-10px -8px -10px 0", flexShrink: 0 }}
               aria-label={passwordVisible ? "Hide password" : "Show password"}
             >
               <EyeIcon open={passwordVisible} />

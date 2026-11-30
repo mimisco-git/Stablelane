@@ -303,14 +303,14 @@ export function EscrowReview({
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] pt-4 text-[0.78rem] text-[#7d8a82]">
         <span>
-          Paid from <span className="num text-[#a9b8ad]">{shortAddress(snapshot.client)}</span>
+          Paid from <span className="mono text-[#a9b8ad]">{shortAddress(snapshot.client)}</span>
           {wallet && isPayer ? " · connected" : ""}
         </span>
         <a
           href={`${EXPLORER}/address/${escrowAddress}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 transition hover:text-[var(--accent)]"
+          className="hit-area inline-flex items-center gap-1 transition hover:text-[var(--accent)]"
         >
           Escrow {shortAddress(escrowAddress)} <ArrowUpRight className="size-3.5" aria-hidden />
         </a>

@@ -5,9 +5,9 @@ export default function PrivacyPage() {
   return (
     <div>
       <SiteNav />
-      <main className="mx-auto w-[min(calc(100%-36px),780px)] py-24">
+      <main id="main" tabIndex={-1} className="mx-auto w-[min(calc(100%-36px),780px)] py-24">
         <div className="mb-8">
-          <Link href="/" className="text-[0.85rem] text-[var(--muted)] hover:text-[var(--text)] transition-colors">
+          <Link href="/" className="hit-area text-[0.85rem] text-[var(--muted)] hover:text-[var(--text)] transition-colors">
             ← Back to home
           </Link>
         </div>

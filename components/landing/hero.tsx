@@ -122,7 +122,7 @@ export function Hero() {
                 href="https://explorer.testnet.arc.io"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 text-[0.78rem] text-[#66726b] transition-colors hover:text-[#c9ff60]"
+                className="hit-area inline-flex items-center gap-1 text-[0.78rem] text-[#66726b] transition-colors hover:text-[#c9ff60]"
               >
                 Arcscan <ArrowUpRight className="size-3" />
               </a>

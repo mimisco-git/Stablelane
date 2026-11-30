@@ -188,7 +188,7 @@ export function WalletConnectPanel() {
         <div className="border-t border-white/[0.06] px-4 py-3 sm:border-l sm:border-t-0">
           <dt className="text-[0.72rem] text-[#6f7d74]">Explorer</dt>
           <dd className="mt-1 text-[0.86rem]">
-            <Link href={network.explorerUrl || siteConfig.arc.explorerUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-[var(--accent)] hover:underline">
+            <Link href={network.explorerUrl || siteConfig.arc.explorerUrl} target="_blank" rel="noopener noreferrer" className="hit-area font-medium text-[var(--accent)] hover:underline">
               Open explorer ↗
             </Link>
           </dd>

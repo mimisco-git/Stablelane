@@ -115,19 +115,20 @@ export function GlobalSearch() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex h-9 items-center gap-2 rounded-[10px] border border-white/[0.07] bg-white/[0.03] px-2.5 text-[0.82rem] text-[#8d9a92] transition hover:bg-white/[0.06] hover:text-[#eaf1ea] sm:w-56 lg:w-64"
+        aria-label="Search"
+        className="flex size-9 items-center justify-center gap-2 rounded-[10px] border border-white/[0.07] bg-white/[0.03] text-[0.82rem] text-[#8d9a92] transition hover:bg-white/[0.06] hover:text-[#eaf1ea] lg:w-64 lg:justify-start lg:px-2.5"
       >
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
           <circle cx="6" cy="6" r="4.5" stroke="currentColor" strokeWidth="1.3"/>
           <path d="M9.5 9.5L12 12" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/>
         </svg>
-        <span className="hidden sm:block">Search invoices, clients…</span>
-        <span className="ml-auto hidden rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 font-mono text-[0.66rem] sm:block">⌘K</span>
+        <span className="hidden lg:block">Search invoices, clients…</span>
+        <span className="ml-auto hidden rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 font-mono text-[0.66rem] lg:block">⌘K</span>
       </button>
 
       {open && (
-        <div className="fixed inset-0 z-[100] flex items-start justify-center px-4 pt-[15vh]" onClick={() => setOpen(false)}>
-          <div className="w-full max-w-xl rounded-[24px] border border-white/12 bg-[linear-gradient(180deg,rgba(14,25,18,.98),rgba(10,18,13,.96))] shadow-[0_28px_90px_rgba(0,0,0,.7)] backdrop-blur-xl" onClick={(e) => e.stopPropagation()}>
+        <div className="fixed inset-0 z-[100] flex items-start justify-center bg-black/60 px-4 pt-[max(12vh,env(safe-area-inset-top))] short:pt-4" onClick={() => setOpen(false)}>
+          <div role="dialog" aria-modal="true" aria-label="Search" className="glass-panel glass-edge relative w-full max-w-xl rounded-[24px]" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center gap-3 border-b border-white/8 px-4 py-3">
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="shrink-0 text-[var(--muted)]">
                 <circle cx="7" cy="7" r="5" stroke="currentColor" strokeWidth="1.5"/>
@@ -142,7 +143,7 @@ export function GlobalSearch() {
                 className="flex-1 bg-transparent text-[0.95rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)]"
               />
               {loading && <div className="h-4 w-4 animate-spin rounded-full border-2 border-[var(--accent)] border-t-transparent" />}
-              <button onClick={() => setOpen(false)} className="text-[0.8rem] text-[var(--muted-2)] hover:text-[var(--muted)]">Esc</button>
+              <button type="button" onClick={() => setOpen(false)} aria-label="Close search" className="hit-area rounded-md border border-white/10 px-1.5 py-0.5 text-[0.72rem] text-[var(--muted-2)] hover:text-[var(--muted)]">Esc</button>
             </div>
 
             <div className="max-h-80 overflow-y-auto p-2">

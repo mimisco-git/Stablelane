@@ -139,7 +139,7 @@ export function ClientPortalView({ clientId }: { clientId: string }) {
                     </div>
                     <div className="mt-1 text-[0.8rem] text-[#7d8a82]">
                       {due ? `Due ${due}` : `Issued ${formatDate(inv.created_at) ?? ""}`}
-                      {inv.reference ? <span className="num"> · {inv.reference}</span> : null}
+                      {inv.reference ? <span className="mono"> · {inv.reference}</span> : null}
                     </div>
                   </div>
                   <div className="num whitespace-nowrap text-[1rem] text-[#f1f5ef]">

@@ -2,9 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { Bell, ChevronRight, LogIn, LogOut, Menu, Plus, X } from "lucide-react";
+import { Bell, ChevronRight, Ellipsis, LogIn, LogOut, Plus } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { getSupabaseBrowserClient } from "@/lib/supabase-client";
 import { readWalletHint, shortWallet } from "@/lib/access-flow";
 import { useAppEnvironment } from "@/lib/use-app-environment";
@@ -75,7 +76,7 @@ function NetworkPill() {
   );
 }
 
-function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
+function Sidebar({ onNavigate, hideBrand = false }: { onNavigate?: () => void; hideBrand?: boolean }) {
   const pathname = usePathname() || "/app";
   const { supabase, email, wallet, ready } = useSession();
   const router = useRouter();
@@ -89,9 +90,11 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex h-16 shrink-0 items-center px-3">
-        <Brand />
-      </div>
+      {hideBrand ? null : (
+        <div className="flex h-16 shrink-0 items-center px-3">
+          <Brand />
+        </div>
+      )}
 
       <div className="px-3 pb-3">
         <Link
@@ -165,6 +168,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
               type="button"
               onClick={signOut}
               title="Sign out"
+              aria-label="Sign out"
               className="flex size-8 items-center justify-center rounded-[10px] text-[#6f7d74] transition hover:bg-white/5 hover:text-[#e4ebe4]"
             >
               <LogOut className="size-4" />
@@ -173,6 +177,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
             <Link
               href="/auth"
               title="Sign in"
+              aria-label="Sign in"
               className="flex size-8 items-center justify-center rounded-[10px] text-[#6f7d74] transition hover:bg-white/5 hover:text-[#e4ebe4]"
             >
               <LogIn className="size-4" />
@@ -184,23 +189,15 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
-function Topbar({ onMenu }: { onMenu: () => void }) {
+function Topbar() {
   const pathname = usePathname() || "/app";
   const crumbs = crumbsFor(pathname);
   const [unread, setUnread] = useState(0);
   useEffect(() => setUnread(unreadCount()), [pathname]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[rgba(6,12,8,.72)] backdrop-blur-xl">
-      <div className="flex h-16 items-center gap-3 px-4 sm:px-6 lg:px-8">
-        <button
-          type="button"
-          onClick={onMenu}
-          aria-label="Open menu"
-          className="-ml-1 flex size-9 items-center justify-center rounded-[10px] text-[#9aab9f] transition hover:bg-white/5 lg:hidden"
-        >
-          <Menu className="size-5" />
-        </button>
+    <header className="glass-bar sticky top-0 z-40 border-b border-white/[0.06]">
+      <div className="flex h-16 items-center gap-3 px-4 short:h-12 sm:px-6 lg:px-8">
 
         <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1.5 text-[0.86rem]">
           <span className="hidden text-[#6f7d74] sm:inline">Workspace</span>
@@ -220,6 +217,7 @@ function Topbar({ onMenu }: { onMenu: () => void }) {
           <Link
             href="/app/notifications"
             title="Notifications"
+            aria-label={unread > 0 ? `Notifications, ${unread} unread` : "Notifications"}
             className="relative flex size-9 items-center justify-center rounded-[10px] border border-white/[0.07] bg-white/[0.03] text-[#9aab9f] transition hover:bg-white/[0.06] hover:text-[#eaf1ea]"
           >
             <Bell className="size-4" />
@@ -259,13 +257,13 @@ function SessionStrip() {
           </span>
         </span>
         <span className="ml-auto flex items-center gap-2">
-          <Link href="/start" className="rounded-full px-3 py-1 font-medium text-[#a9b8ad] transition hover:text-[#eaf1ea]">
+          <Link href="/start" className="hit-area rounded-full px-3 py-1 font-medium text-[#a9b8ad] transition hover:text-[#eaf1ea]">
             Access options
           </Link>
           {supabase ? (
             <Link
               href="/auth"
-              className="rounded-full bg-[var(--accent)] px-3.5 py-1 font-semibold text-[#08100b] transition hover:-translate-y-px"
+              className="hit-area rounded-full bg-[var(--accent)] px-3.5 py-1 font-semibold text-[#08100b] transition hover:-translate-y-px"
             >
               Sign in
             </Link>
@@ -276,57 +274,161 @@ function SessionStrip() {
   );
 }
 
-export function AppFrame({ children }: { children: ReactNode }) {
-  const [open, setOpen] = useState(false);
-  const pathname = usePathname();
+const TABS = appNav[0].items.slice(0, 4);
 
-  useEffect(() => setOpen(false), [pathname]);
+/** Bottom tab bar on phones: the four most-used sections plus "More" for everything else. */
+function TabBar({ onMore, moreOpen, moreRef }: { onMore: () => void; moreOpen: boolean; moreRef: React.RefObject<HTMLButtonElement | null> }) {
+  const pathname = usePathname() || "/app";
+  const inTabs = TABS.some((t) => isActive(t.href, pathname));
+  return (
+    <nav
+      aria-label="Primary"
+      className="glass-bar fixed inset-x-0 bottom-0 z-40 border-t border-white/[0.07] pb-[env(safe-area-inset-bottom)] lg:hidden"
+    >
+      <ul className="mx-auto grid h-[58px] max-w-[560px] grid-cols-5 short:h-11">
+        {TABS.map((tab) => {
+          const active = isActive(tab.href, pathname);
+          const Icon = tab.icon;
+          return (
+            <li key={tab.href}>
+              <Link
+                href={tab.href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "flex h-full flex-col items-center justify-center gap-1 text-[0.66rem] font-medium tracking-[0.01em] transition-colors focus-visible:outline-none focus-visible:text-[var(--accent)] short:flex-row short:gap-1.5 short:text-[0.75rem]",
+                  active ? "text-[var(--accent)]" : "text-[#8d9a92] active:text-[#e4ebe4]",
+                )}
+              >
+                <Icon className="size-[22px]" strokeWidth={active ? 2 : 1.6} aria-hidden />
+                {tab.label}
+              </Link>
+            </li>
+          );
+        })}
+        <li>
+          <button
+            ref={moreRef}
+            type="button"
+            onClick={onMore}
+            aria-haspopup="dialog"
+            aria-expanded={moreOpen}
+            className={cn(
+              "flex h-full w-full flex-col items-center justify-center gap-1 text-[0.66rem] font-medium tracking-[0.01em] transition-colors focus-visible:outline-none focus-visible:text-[var(--accent)] short:flex-row short:gap-1.5 short:text-[0.75rem]",
+              moreOpen || !inTabs ? "text-[var(--accent)]" : "text-[#8d9a92]",
+            )}
+          >
+            <Ellipsis className="size-[22px]" strokeWidth={moreOpen || !inTabs ? 2 : 1.6} aria-hidden />
+            More
+          </button>
+        </li>
+      </ul>
+    </nav>
+  );
+}
+
+/** "More" as a bottom sheet: every section, the account row, and New invoice. */
+function MoreSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const reduce = useReducedMotion();
+  const panel = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    window.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
+    const prev = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    const focusables = () => [...(panel.current?.querySelectorAll<HTMLElement>("a,button") ?? [])];
+    // Focus the sheet itself (no ring on touch); Tab moves into its items.
+    requestAnimationFrame(() => panel.current?.focus());
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") return onClose();
+      if (e.key !== "Tab") return;
+      const items = focusables();
+      const i = items.indexOf(document.activeElement as HTMLElement);
+      if (e.shiftKey && i <= 0) {
+        e.preventDefault();
+        items[items.length - 1]?.focus();
+      } else if (i === -1) {
+        e.preventDefault();
+        items[0]?.focus();
+      } else if (!e.shiftKey && i === items.length - 1) {
+        e.preventDefault();
+        items[0]?.focus();
+      }
     };
-  }, [open]);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.documentElement.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open, onClose]);
 
   return (
-    <div className="app-scope min-h-screen">
-      <aside className="fixed inset-y-0 left-0 z-50 hidden w-[248px] border-r border-white/[0.06] bg-[rgba(5,10,7,.82)] backdrop-blur-xl lg:block">
+    <AnimatePresence>
+      {open ? (
+        <div className="fixed inset-0 z-[60] lg:hidden">
+          <motion.button
+            type="button"
+            aria-label="Close menu"
+            tabIndex={-1}
+            onClick={onClose}
+            className="absolute inset-0 bg-black/55 backdrop-blur-[2px]"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+          />
+          <motion.div
+            ref={panel}
+            role="dialog"
+            aria-modal="true"
+            aria-label="All sections"
+            tabIndex={-1}
+            className="glass-sheet glass-edge absolute inset-x-0 bottom-0 flex max-h-[86dvh] flex-col rounded-t-[24px] pb-[env(safe-area-inset-bottom)] outline-none"
+            initial={reduce ? { opacity: 0 } : { y: "100%" }}
+            animate={reduce ? { opacity: 1 } : { y: 0 }}
+            exit={reduce ? { opacity: 0 } : { y: "100%" }}
+            transition={reduce ? { duration: 0.15 } : { type: "spring", stiffness: 380, damping: 38 }}
+            data-lenis-prevent
+          >
+            <div className="flex shrink-0 justify-center pb-1 pt-2.5" aria-hidden>
+              <span className="h-1 w-9 rounded-full bg-white/[0.16]" />
+            </div>
+            <div className="min-h-0 flex-1 overflow-y-auto">
+              <Sidebar onNavigate={onClose} hideBrand />
+            </div>
+          </motion.div>
+        </div>
+      ) : null}
+    </AnimatePresence>
+  );
+}
+
+export function AppFrame({ children }: { children: ReactNode }) {
+  const [moreOpen, setMoreOpen] = useState(false);
+  const moreRef = useRef<HTMLButtonElement>(null);
+  const pathname = usePathname();
+
+  useEffect(() => setMoreOpen(false), [pathname]);
+  const closeMore = useCallback(() => {
+    setMoreOpen(false);
+    requestAnimationFrame(() => moreRef.current?.focus());
+  }, []);
+
+  return (
+    <div className="app-scope min-h-dvh">
+      <aside className="glass-bar fixed inset-y-0 left-0 z-50 hidden w-[248px] border-r border-white/[0.06] lg:block">
         <Sidebar />
       </aside>
 
-      {open ? (
-        <div className="fixed inset-0 z-[60] lg:hidden">
-          <button
-            type="button"
-            aria-label="Close menu"
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm animate-in fade-in"
-            onClick={() => setOpen(false)}
-          />
-          <aside className="absolute inset-y-0 left-0 w-[min(84vw,288px)] border-r border-white/[0.08] bg-[#070d09] shadow-[20px_0_80px_rgba(0,0,0,.6)] animate-in slide-in-from-left duration-200">
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              aria-label="Close menu"
-              className="absolute right-3 top-3.5 z-10 flex size-9 items-center justify-center rounded-[10px] text-[#9aab9f] hover:bg-white/5"
-            >
-              <X className="size-5" />
-            </button>
-            <Sidebar onNavigate={() => setOpen(false)} />
-          </aside>
-        </div>
-      ) : null}
-
       <div className="lg:pl-[248px]">
-        <Topbar onMenu={() => setOpen(true)} />
+        <Topbar />
         <SessionStrip />
-        <main className="px-4 pb-20 pt-8 sm:px-6 lg:px-8 lg:pt-10">
+        <main id="main" tabIndex={-1} className="px-4 pb-[calc(96px+env(safe-area-inset-bottom))] pt-8 short:pb-[calc(72px+env(safe-area-inset-bottom))] short:pt-5 sm:px-6 lg:px-8 lg:pb-20 lg:pt-10">
           <div className="mx-auto w-full max-w-[1240px]">{children}</div>
         </main>
       </div>
+
+      <TabBar onMore={() => setMoreOpen(true)} moreOpen={moreOpen} moreRef={moreRef} />
+      <MoreSheet open={moreOpen} onClose={closeMore} />
     </div>
   );
 }

@@ -52,7 +52,7 @@ export function ClientPageShell({ children, wide = false }: { children: ReactNod
         <div>{children}</div>
         <footer className="mt-12 text-center text-[0.75rem] text-[#6f7d74]">
           Payments settle in USDC or EURC on Arc testnet through escrow contracts.{" "}
-          <Link href="/privacy" className="underline-offset-2 hover:text-[#a9b8ad] hover:underline">
+          <Link href="/privacy" className="hit-area underline-offset-2 hover:text-[#a9b8ad] hover:underline">
             Privacy
           </Link>
         </footer>
@@ -147,7 +147,7 @@ export function InvoiceSummary({ invoice, status }: { invoice: RemoteInvoiceDraf
         ) : null}
         {invoice.reference ? (
           <Meta label="Reference" icon={<Hash />}>
-            <span className="num">{invoice.reference}</span>
+            <span className="mono">{invoice.reference}</span>
           </Meta>
         ) : null}
       </dl>

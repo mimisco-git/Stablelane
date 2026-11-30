@@ -39,7 +39,7 @@ export function TextLink({ href, children }: { href: string; children: ReactNode
   return (
     <Link
       href={href}
-      className="group inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-1 text-[0.8rem] font-medium text-[#9aab9f] transition hover:bg-white/[0.04] hover:text-[#eef3ee]"
+      className="hit-area group inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-1 text-[0.8rem] font-medium text-[#9aab9f] transition hover:bg-white/[0.04] hover:text-[#eef3ee]"
     >
       {children}
       <ArrowUpRight className="size-3.5 transition group-hover:-translate-y-px group-hover:translate-x-px" />

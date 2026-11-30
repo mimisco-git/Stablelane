@@ -2,6 +2,9 @@
 @import "tw-animate-css";
 
 :root {
+  --font-inter: "SL Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-cormorant: "SL Cormorant", "Iowan Old Style", Georgia, serif;
+  --font-mono: "SL Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --bg: #060e09;
   --bg-2: #0a1510;
   --bg-3: #0f1d14;
@@ -151,11 +154,34 @@ button, a { transition-property: color, background-color, border-color, transfor
   border: 1px solid rgba(255, 255, 255, 0.06);
   background: rgba(255, 255, 255, 0.022);
 }
+/* Figures: Inter's tabular numerals keep columns aligned without the slashed zero of a code font. */
 @utility num {
-  font-family: var(--font-mono), ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.01em;
+  font-feature-settings: "tnum" 1;
+  letter-spacing: -0.015em;
 }
+/* Machine strings: wallet addresses, transaction hashes, invoice references. */
+@utility mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: -64px;
+  z-index: 100;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #08100b;
+  padding: 10px 16px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: top 160ms ease;
+}
+main:focus { outline: none; }
+.skip-link:focus-visible { top: 16px; outline: 2px solid #f1f5ef; outline-offset: 2px; }
 
 /* Inside the app, quiet the landing page's grid and noise overlays so data reads first. */
 body:has(.app-scope)::before { opacity: 0.45; }
@@ -173,3 +199,88 @@ body:has(.app-scope)::before { opacity: 0.45; }
   outline: none;
 }
 .app-nav-scroll { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.08) transparent; }
+
+/* ── Device behaviour ─────────────────────────────────────────────── */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+/* iOS Safari zooms into any field under 16px when it's focused, and doesn't zoom back. */
+@media (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: max(16px, 1em) !important;
+  }
+}
+/* Landscape phones: short viewports get compact chrome. */
+@custom-variant short (@media (max-height: 500px) and (orientation: landscape));
+
+/* A larger invisible touch area for small text links and icon buttons (Apple HIG: 44pt). */
+@utility hit-area {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -10px -8px;
+  }
+}
+
+/* ── Glass ────────────────────────────────────────────────────────────
+   One material for every floating layer (bars, sheets, menus), in three densities.
+   Content stays on solid surfaces so text is always legible; glass is for chrome.
+   Each layer: frosted, colour-saturated backdrop, a lit top edge, and soft depth. */
+.glass-bar,
+.glass-panel,
+.glass-sheet {
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015) 60%),
+    var(--glass-tint);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.045),
+    var(--glass-shadow);
+}
+.glass-bar {
+  --glass-blur: 22px;
+  --glass-tint: rgba(8, 14, 10, 0.8);
+  --glass-shadow: 0 10px 34px -18px rgba(0, 0, 0, 0.8);
+}
+.glass-panel {
+  --glass-blur: 30px;
+  --glass-tint: rgba(11, 19, 14, 0.88);
+  --glass-shadow: 0 24px 64px -24px rgba(0, 0, 0, 0.85);
+}
+.glass-sheet {
+  --glass-blur: 40px;
+  --glass-tint: rgba(9, 16, 12, 0.92);
+  --glass-shadow: 0 -20px 70px -10px rgba(0, 0, 0, 0.75);
+}
+/* Specular edge: a hairline that catches light at the top and fades down the sides. */
+/* Needs a positioned element (relative, sticky or fixed); all glass layers are. */
+.glass-edge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05) 35%, rgba(255, 255, 255, 0.02) 70%, rgba(201, 255, 96, 0.08));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+/* No blur support, or the person asked for less transparency: solid surfaces. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-bar, .glass-panel, .glass-sheet { --glass-tint: #0b130e; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass-bar, .glass-panel, .glass-sheet {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    --glass-tint: #0b130e;
+  }
+}

@@ -310,7 +310,7 @@ export function InvoiceBuilder({ draftId }: InvoiceBuilderProps) {
   return (
     <div className="grid gap-4 xl:grid-cols-[1.06fr_.94fr]">
       <section className="surface p-5">
-        <div className="mb-4 flex items-center justify-between gap-3">
+        <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="mb-1 text-base font-bold tracking-normal">
               {activeDraft ? "Edit invoice draft" : "Invoice details"}
@@ -347,7 +347,7 @@ export function InvoiceBuilder({ draftId }: InvoiceBuilderProps) {
                     value={value}
                     onChange={(e) => updateField(key as keyof FormState, e.target.value as never)}
                     placeholder={label}
-                    className="surface-inset px-4 py-3 text-[var(--text)] outline-none placeholder:text-[var(--muted-2)]"
+                    className="surface-inset w-full min-w-0 px-4 py-3 text-[var(--text)] outline-none placeholder:text-[var(--muted-2)]"
                   />
                 </label>
               ))}
@@ -359,7 +359,7 @@ export function InvoiceBuilder({ draftId }: InvoiceBuilderProps) {
                 <select
                   value={form.currency}
                   onChange={(e) => updateField("currency", e.target.value as FormState["currency"])}
-                  className="surface-inset px-4 py-3 text-[var(--text)]"
+                  className="surface-inset w-full min-w-0 px-4 py-3 text-[var(--text)]"
                 >
                   <option>USDC</option>
                   <option>EURC</option>
@@ -371,7 +371,7 @@ export function InvoiceBuilder({ draftId }: InvoiceBuilderProps) {
                 <select
                   value={form.paymentMode}
                   onChange={(e) => updateField("paymentMode", e.target.value as FormState["paymentMode"])}
-                  className="surface-inset px-4 py-3 text-[var(--text)]"
+                  className="surface-inset w-full min-w-0 px-4 py-3 text-[var(--text)]"
                 >
                   <option>Milestone escrow</option>
                   <option>Direct payment</option>
@@ -406,7 +406,7 @@ export function InvoiceBuilder({ draftId }: InvoiceBuilderProps) {
                   ))}
                 </select>
               ) : (
-                <div className="surface-inset px-4 py-3 text-[0.84rem] text-[var(--muted)]">
+                <div className="surface-inset w-full min-w-0 px-4 py-3 text-[0.84rem] text-[var(--muted)]">
                   No saved clients yet. Add one in the Clients page to reuse it here.
                 </div>
               )}
@@ -453,7 +453,7 @@ export function InvoiceBuilder({ draftId }: InvoiceBuilderProps) {
                 value={form.freelancerWallet}
                 onChange={(e) => updateField("freelancerWallet", e.target.value)}
                 placeholder="0x... your Arc testnet wallet"
-                className="surface-inset px-4 py-3 font-mono text-[0.88rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]"
+                className="surface-inset w-full min-w-0 px-4 py-3 font-mono text-[0.88rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]"
               />
             </label>
 
@@ -476,7 +476,7 @@ export function InvoiceBuilder({ draftId }: InvoiceBuilderProps) {
                     <div className="mb-3 flex items-center justify-between gap-3">
                       <strong>{milestone.title || `Milestone ${index + 1}`}</strong>
                       {form.milestones.length > 1 ? (
-                        <button type="button" onClick={() => removeMilestone(milestone.id)} className="text-[0.8rem] font-semibold text-[var(--muted)]">
+                        <button type="button" onClick={() => removeMilestone(milestone.id)} className="hit-area rounded-md px-1 text-[0.8rem] font-semibold text-[var(--muted)] hover:text-[var(--text)]">
                           Remove
                         </button>
                       ) : null}
@@ -486,13 +486,13 @@ export function InvoiceBuilder({ draftId }: InvoiceBuilderProps) {
                         value={milestone.title}
                         onChange={(e) => updateMilestone(milestone.id, "title", e.target.value)}
                         placeholder="Milestone title"
-                        className="surface-inset px-4 py-3 text-[var(--text)] outline-none placeholder:text-[var(--muted-2)]"
+                        className="surface-inset w-full min-w-0 px-4 py-3 text-[var(--text)] outline-none placeholder:text-[var(--muted-2)]"
                       />
                       <input
                         value={milestone.amount}
                         onChange={(e) => updateMilestone(milestone.id, "amount", e.target.value)}
                         placeholder="Amount"
-                        className="surface-inset px-4 py-3 text-[var(--text)] outline-none placeholder:text-[var(--muted-2)]"
+                        className="surface-inset w-full min-w-0 px-4 py-3 text-[var(--text)] outline-none placeholder:text-[var(--muted-2)]"
                       />
                     </div>
                     <textarea
@@ -527,7 +527,7 @@ export function InvoiceBuilder({ draftId }: InvoiceBuilderProps) {
                       value={split.member}
                       onChange={(e) => updateSplit(split.id, "member", e.target.value)}
                       placeholder="Member name"
-                      className="surface-inset px-4 py-3 text-[var(--text)] outline-none placeholder:text-[var(--muted-2)]"
+                      className="surface-inset w-full min-w-0 px-4 py-3 text-[var(--text)] outline-none placeholder:text-[var(--muted-2)]"
                     />
                     <input
                       value={split.percent}
@@ -536,7 +536,7 @@ export function InvoiceBuilder({ draftId }: InvoiceBuilderProps) {
                       min={0}
                       max={100}
                       placeholder="Percent"
-                      className="surface-inset px-4 py-3 text-[var(--text)] outline-none placeholder:text-[var(--muted-2)]"
+                      className="surface-inset w-full min-w-0 px-4 py-3 text-[var(--text)] outline-none placeholder:text-[var(--muted-2)]"
                     />
                     {form.splits.length > 1 ? (
                       <button type="button" onClick={() => removeSplit(split.id)} className="rounded-full border border-white/8 bg-white/3 px-4 py-3 text-[0.82rem] font-semibold text-[var(--text)]">
