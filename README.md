@@ -45,6 +45,15 @@ Open http://localhost:3000
 | `NEXT_PUBLIC_AUTH_APPLE_ENABLED` | No | `true` to show Apple sign-in button |
 | `NEXT_PUBLIC_AUTH_X_ENABLED` | No | `true` to show X sign-in button |
 
+Server-only variables (set in Vercel, never prefix with `NEXT_PUBLIC_`):
+
+| Variable | Required | Description |
+|---|---|---|
+| `SUPABASE_SERVICE_ROLE_KEY` | Yes | Lets `/api/invoices/[id]/confirm-funding` record verified escrow funding |
+| `RESEND_API_KEY` | No | Enables payment and welcome emails |
+| `ANTHROPIC_API_KEY` | No | Enables the AI agent |
+| `ARC_RPC_URL` | No | Private RPC for server-side chain checks (falls back to `NEXT_PUBLIC_ARC_RPC_URL`) |
+
 Contract address variables (leave blank until deployed):
 
 - `NEXT_PUBLIC_TESTNET_ESCROW_FACTORY_ADDRESS`
@@ -57,6 +66,8 @@ Contract address variables (leave blank until deployed):
 ## Database setup
 
 Run `supabase/schema.sql` in your Supabase SQL editor. This creates all tables with row-level security policies.
+
+If your database was set up before 2026-11-30, also run `supabase/migrations/20261130_security_fixes.sql` once. It closes public read/write access to invoices and scopes clients to their owner.
 
 ## Arc testnet config
 

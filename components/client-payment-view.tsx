@@ -45,12 +45,8 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
     const supabase = getSupabaseBrowserClient();
     if (!supabase) { setStep("not_found"); return; }
 
-    // Public fetch - no auth required, invoice must exist by ID
-    const { data } = await supabase
-      .from("invoice_drafts")
-      .select("*")
-      .eq("id", invoiceId)
-      .maybeSingle();
+    // Public, read-only lookup of one invoice (limited fields). See get_public_invoice in schema.sql.
+    const { data } = await supabase.rpc("get_public_invoice", { p_invoice_id: invoiceId });
 
     if (!data) { setStep("not_found"); return; }
     setInvoice(data as RemoteInvoiceDraftRow);
@@ -119,7 +115,11 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
       const milestones = Array.isArray(invoice.milestones) ? invoice.milestones : [];
       const hasMilestones = milestones.length > 0;
 
-      const freelancerAddr = invoice.freelancer_wallet || walletAddress;
+      // Never fall back to the payer's wallet: that would make the client pay themselves.
+      const freelancerAddr = invoice.freelancer_wallet;
+      if (!freelancerAddr || !/^0x[0-9a-fA-F]{40}$/.test(freelancerAddr)) {
+        throw new Error("This invoice has no payout wallet yet. Ask the freelancer to add one before paying.");
+      }
       const { txHash: createTx, escrowAddress: addr } = await createOnChainEscrow({
         invoiceId,
         freelancerAddress: freelancerAddr,
@@ -140,51 +140,23 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
       const fundTx = await fundEscrow(addr);
       setTxHash(fundTx);
 
-      // Update invoice status in Supabase
-      const supabase = getSupabaseBrowserClient();
-      if (supabase) {
-        await supabase
-          .from("invoice_drafts")
-          .update({
-            status: "In escrow",
-            escrow_status: "funded",
-            escrow_address: addr,
-            funding_tx_hash: fundTx,
-          })
-          .eq("id", invoiceId);
+      // Ask the server to verify the escrow on-chain and record it. The server also
+      // sends the payment emails, using addresses from the database.
+      setMessage("Confirming payment on Arc...");
+      let confirmed = false;
+      for (let attempt = 0; attempt < 3 && !confirmed; attempt++) {
+        try {
+          const res = await fetch(`/api/invoices/${encodeURIComponent(invoiceId)}/confirm-funding`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ txHash: fundTx }),
+          });
+          confirmed = res.ok;
+        } catch {}
+        if (!confirmed) await new Promise((r) => setTimeout(r, 1500));
       }
-
-      // Notify the invoice owner by email
-      try {
-        const supabaseForOwner = getSupabaseBrowserClient();
-        if (supabaseForOwner && invoice.owner_id) {
-          // Fetch owner email from workspace_profiles
-          const { data: profile } = await supabaseForOwner
-            .from("workspace_profiles")
-            .select("contact_email")
-            .eq("user_id", invoice.owner_id)
-            .maybeSingle();
-
-          const ownerEmail = (profile as any)?.contact_email;
-          if (ownerEmail) {
-            await fetch("/api/notify-payment", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                invoiceId,
-                invoiceTitle: invoice.title,
-                clientName: invoice.client_name,
-                clientEmail: invoice.client_email || null,
-                amount: invoice.amount,
-                currency: invoice.currency,
-                escrowAddress: addr,
-                ownerEmail,
-              }),
-            });
-          }
-        }
-      } catch {
-        // Email failure should never break the payment flow
+      if (!confirmed) {
+        throw new Error(`Funds are in escrow on-chain (tx ${fundTx}), but Stablelane could not confirm it yet. Refresh this page in a minute.`);
       }
 
       // Push notification to localStorage for the workspace owner's bell

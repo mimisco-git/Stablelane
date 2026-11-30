@@ -59,12 +59,8 @@ export default function AuthCallbackPage() {
           try {
             fetch("/api/welcome", {
               method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                email: data.session.user.email,
-                name: data.session.user.user_metadata?.full_name || "",
-              }),
-            });
+              headers: { Authorization: `Bearer ${data.session.access_token}` },
+            }).catch(() => {});
           } catch {}
         }
 
