@@ -1,37 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import "./fonts.css";
 import "./globals.css";
-import localFont from "next/font/local";
 import { siteConfig } from "@/lib/site";
-
-// Fonts ship with the app (Fontsource, OFL-1.1) so builds never depend on Google Fonts.
-const cormorant = localFont({
-  variable: "--font-cormorant",
-  display: "swap",
-  src: [
-    { path: "./fonts/cormorant-garamond-latin-400-normal.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/cormorant-garamond-latin-500-normal.woff2", weight: "500", style: "normal" },
-    { path: "./fonts/cormorant-garamond-latin-600-normal.woff2", weight: "600", style: "normal" },
-  ],
-  fallback: ["Georgia", "serif"],
-});
-
-const inter = localFont({
-  variable: "--font-inter",
-  display: "swap",
-  src: [{ path: "./fonts/inter-latin-wght-normal.woff2", weight: "100 900", style: "normal" }],
-  fallback: ["system-ui", "sans-serif"],
-});
-
-const dmMono = localFont({
-  variable: "--font-mono",
-  display: "swap",
-  src: [
-    { path: "./fonts/dm-mono-latin-300-normal.woff2", weight: "300", style: "normal" },
-    { path: "./fonts/dm-mono-latin-400-normal.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/dm-mono-latin-500-normal.woff2", weight: "500", style: "normal" },
-  ],
-  fallback: ["ui-monospace", "monospace"],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
@@ -54,6 +24,14 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#060e09",
+  colorScheme: "dark",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -61,7 +39,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${cormorant.variable} ${inter.variable} ${dmMono.variable}`}>
+      <head>
+        <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      </head>
+      <body>
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
         {children}
       </body>
     </html>

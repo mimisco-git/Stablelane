@@ -80,7 +80,7 @@ export default function AuthCallbackPage() {
   }, [router, supabase]);
 
   return (
-    <main className="flex min-h-screen items-center justify-center">
+    <main id="main" tabIndex={-1} className="flex min-h-screen items-center justify-center">
       <div className="text-center">
         <div className="mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-2 border-[var(--accent)] border-t-transparent" />
         <p className="text-[0.9rem] text-[var(--muted)]">Signing you in...</p>

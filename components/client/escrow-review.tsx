@@ -303,7 +303,7 @@ export function EscrowReview({
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] pt-4 text-[0.78rem] text-[#7d8a82]">
         <span>
-          Paid from <span className="num text-[#a9b8ad]">{shortAddress(snapshot.client)}</span>
+          Paid from <span className="mono text-[#a9b8ad]">{shortAddress(snapshot.client)}</span>
           {wallet && isPayer ? " · connected" : ""}
         </span>
         <a

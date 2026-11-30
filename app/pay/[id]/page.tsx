@@ -14,7 +14,7 @@ export default async function PayPage({
 }) {
   const { id } = await params;
   return (
-    <main className="min-h-screen">
+    <main id="main" tabIndex={-1} className="min-h-screen">
       <ClientPaymentView invoiceId={id} />
     </main>
   );

@@ -147,7 +147,7 @@ export function InvoiceSummary({ invoice, status }: { invoice: RemoteInvoiceDraf
         ) : null}
         {invoice.reference ? (
           <Meta label="Reference" icon={<Hash />}>
-            <span className="num">{invoice.reference}</span>
+            <span className="mono">{invoice.reference}</span>
           </Meta>
         ) : null}
       </dl>

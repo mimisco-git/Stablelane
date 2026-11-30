@@ -261,7 +261,7 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
                     <span className="flex items-center gap-2 text-[#8d9a92]">
                       <Wallet className="size-4" aria-hidden /> Wallet
                     </span>
-                    <span className="num text-[#e4ebe4]">{shortAddress(walletAddress)}</span>
+                    <span className="mono text-[#e4ebe4]">{shortAddress(walletAddress)}</span>
                   </div>
                   <div className="mt-1.5 flex items-center justify-between gap-3">
                     <span className="text-[#8d9a92]">Balance</span>
@@ -454,7 +454,7 @@ function ExplorerLink({ href, label, value }: { href: string; label: string; val
       className="group flex items-center justify-between gap-3 rounded-[12px] border border-white/[0.07] bg-white/[0.02] px-4 py-3 text-[0.84rem] transition hover:border-white/[0.14]"
     >
       <span className="text-[#8d9a92]">{label}</span>
-      <span className="flex items-center gap-1.5 num text-[#e4ebe4]">
+      <span className="flex items-center gap-1.5 mono text-[#e4ebe4]">
         {value}
         <ArrowUpRight className="size-3.5 text-[#6f7d74] transition group-hover:text-[var(--accent)]" aria-hidden />
       </span>

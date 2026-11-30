@@ -95,7 +95,7 @@ export default function HomePage() {
       <div className="overflow-x-clip">
         <SiteNav />
 
-        <main>
+        <main id="main" tabIndex={-1}>
           <Hero />
           <HowItWorks />
 

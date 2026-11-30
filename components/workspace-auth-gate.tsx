@@ -108,7 +108,7 @@ export function WorkspaceAuthGate({
   }
 
   return (
-    <main className="mx-auto w-[min(calc(100%-36px),1360px)] py-12">
+    <main id="main" tabIndex={-1} className="mx-auto w-[min(calc(100%-36px),1360px)] py-12">
       <div className="rounded-[28px] border border-white/8 bg-[linear-gradient(180deg,rgba(16,27,20,.92),rgba(10,18,13,.86))] p-8 shadow-[0_24px_80px_rgba(0,0,0,.28)]">
         <div className="mb-3 inline-flex items-center rounded-full border border-[var(--line)] bg-[rgba(201,255,96,.08)] px-3 py-2 text-[0.74rem] font-extrabold uppercase tracking-[0.12em] text-[var(--accent)]">
           Protected workspace

@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-screen items-center justify-center px-4">
+    <main id="main" tabIndex={-1} className="flex min-h-screen items-center justify-center px-4">
       <div className="text-center">
         <div className="mb-6 font-[family-name:var(--font-cormorant)] text-[8rem] leading-none tracking-[-0.08em] text-white/10">
           404
