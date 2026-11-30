@@ -20,6 +20,8 @@ if git -C .. rev-parse >/dev/null 2>&1 && git -C .. cat-file -e 355be5a:supabase
   run t_upgrade -f supabase_stub.sql -f /tmp/stablelane_schema_before.sql -f seed.sql >/dev/null
   run t_upgrade -f ../migrations/20261130_security_fixes.sql >/dev/null
   run t_upgrade -f ../migrations/20261130_security_fixes.sql >/dev/null
+  run t_upgrade -f ../migrations/20261201_milestone_concerns.sql >/dev/null
+  run t_upgrade -f ../migrations/20261201_milestone_concerns.sql >/dev/null
   run t_upgrade -f checks.sql 2>&1 | grep -E "ok:|FAIL"
 fi
 

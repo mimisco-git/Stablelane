@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useId, useState } from "react";
 import { ArrowUpRight, Check, Clock, Loader2, MessageCircleWarning, RefreshCw, TriangleAlert, Wallet } from "lucide-react";
 import {
   MILESTONE_STATUS,
@@ -32,11 +32,13 @@ function formatMoment(unixSeconds: number) {
  * always current even if Stablelane's database is behind.
  */
 export function EscrowReview({
+  invoiceId,
   escrowAddress,
   currency,
   senderName,
   onProgress,
 }: {
+  invoiceId: string;
   escrowAddress: string;
   currency: string;
   senderName?: string | null;
@@ -257,14 +259,13 @@ export function EscrowReview({
                   )}
 
                   {concernFor === m.index && confirming !== m.index ? (
-                    <div className="mt-3 rounded-[12px] border border-white/[0.07] bg-[#0c1610] px-4 py-3 text-[0.84rem] leading-6 text-[#c3cec6]">
-                      <p>
-                        Don't approve yet. Contact {sender} and explain what needs to change, ideally by replying to the email this invoice came with.
-                      </p>
-                      <p className="mt-2 text-[#8d9a92]">
-                        If nothing is agreed, this milestone still releases automatically on {formatMoment(autoAt)}. Disputes can't be raised on-chain yet.
-                      </p>
-                    </div>
+                    <ConcernForm
+                      invoiceId={invoiceId}
+                      escrowAddress={escrowAddress}
+                      milestone={m}
+                      sender={sender}
+                      autoReleaseLabel={formatMoment(autoAt)}
+                    />
                   ) : null}
                 </div>
               ) : null}
@@ -316,5 +317,134 @@ export function EscrowReview({
         </a>
       </div>
     </Card>
+  );
+}
+
+const concernKey = (escrow: string, index: number) => `stablelane_concern_${escrow.toLowerCase()}_${index}`;
+
+/** Lets the client tell the sender what's wrong. Doesn't stop the automatic release: says so plainly. */
+function ConcernForm({
+  invoiceId,
+  escrowAddress,
+  milestone,
+  sender,
+  autoReleaseLabel,
+}: {
+  invoiceId: string;
+  escrowAddress: string;
+  milestone: OnChainMilestone;
+  sender: string;
+  autoReleaseLabel: string;
+}) {
+  const fieldId = useId();
+  const [message, setMessage] = useState("");
+  const [email, setEmail] = useState("");
+  const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [error, setError] = useState("");
+  const [emailed, setEmailed] = useState(false);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(concernKey(escrowAddress, milestone.index));
+      if (saved) {
+        setState("sent");
+        setEmailed(saved === "emailed");
+      }
+    } catch {}
+  }, [escrowAddress, milestone.index]);
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    if (message.trim().length < 10) {
+      setError("Add a little more detail (at least 10 characters).");
+      setState("error");
+      return;
+    }
+    setState("sending");
+    setError("");
+    try {
+      const res = await fetch(`/api/invoices/${encodeURIComponent(invoiceId)}/concerns`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ milestoneIndex: milestone.index, message: message.trim(), replyEmail: email.trim() || undefined }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; emailed?: boolean };
+      if (!res.ok || !data.ok) throw new Error(data.error || "Couldn't send your concern. Try again.");
+      setEmailed(Boolean(data.emailed));
+      setState("sent");
+      try {
+        localStorage.setItem(concernKey(escrowAddress, milestone.index), data.emailed ? "emailed" : "saved");
+      } catch {}
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Couldn't send your concern. Try again.");
+      setState("error");
+    }
+  }
+
+  if (state === "sent") {
+    return (
+      <div role="status" className="mt-3 rounded-[12px] border border-[rgba(103,213,138,.25)] bg-[rgba(103,213,138,.06)] px-4 py-3 text-[0.84rem] leading-6 text-[#bfeccd]">
+        <p className="font-medium text-[#d9f5e2]">Concern sent to {sender}.</p>
+        <p className="mt-1 text-[#a9c9b4]">
+          {emailed ? "They've been emailed and can reply to you directly." : "They'll see it on the invoice in their workspace."} This milestone still
+          releases automatically on {autoReleaseLabel} unless you approve it sooner.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={submit} className="mt-3 grid gap-3 rounded-[12px] border border-white/[0.07] bg-[#0c1610] p-4" noValidate>
+      <div className="grid gap-1.5">
+        <label htmlFor={`${fieldId}-msg`} className="text-[0.84rem] font-medium text-[#e4ebe4]">
+          What needs to change?
+        </label>
+        <textarea
+          id={`${fieldId}-msg`}
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+          rows={4}
+          maxLength={2000}
+          required
+          aria-invalid={state === "error" && message.trim().length < 10}
+          aria-describedby={`${fieldId}-hint`}
+          placeholder="Be specific so it can be fixed quickly."
+          className="w-full min-w-0 resize-y rounded-[10px] border border-white/[0.08] bg-white/[0.03] px-3 py-2.5 text-[0.88rem] leading-6 text-[#e4ebe4] placeholder:text-[#6f7d74] focus:border-[rgba(201,255,96,.35)] focus:outline-none"
+        />
+        <p id={`${fieldId}-hint`} className="text-[0.76rem] leading-5 text-[#7d8a82]">
+          {sender} is notified right away. This doesn't stop the automatic release on {autoReleaseLabel}; only approving it early or agreeing a fix with {sender} changes the outcome.
+        </p>
+      </div>
+      <div className="grid gap-1.5">
+        <label htmlFor={`${fieldId}-email`} className="text-[0.84rem] font-medium text-[#e4ebe4]">
+          Your email <span className="font-normal text-[#7d8a82]">(optional, so they can reply)</span>
+        </label>
+        <input
+          id={`${fieldId}-email`}
+          type="email"
+          inputMode="email"
+          autoComplete="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          className="w-full min-w-0 rounded-[10px] border border-white/[0.08] bg-white/[0.03] px-3 py-2.5 text-[0.88rem] text-[#e4ebe4] placeholder:text-[#6f7d74] focus:border-[rgba(201,255,96,.35)] focus:outline-none"
+          placeholder="you@company.com"
+        />
+      </div>
+      {state === "error" && error ? (
+        <p role="alert" className="text-[0.82rem] text-[#f3c2c2]">
+          {error}
+        </p>
+      ) : null}
+      <div>
+        <button
+          type="submit"
+          disabled={state === "sending"}
+          className="inline-flex h-10 items-center gap-2 rounded-[12px] border border-white/[0.1] bg-white/[0.06] px-4 text-[0.88rem] font-medium text-[#f1f5ef] transition hover:bg-white/[0.1] disabled:cursor-wait disabled:opacity-70"
+        >
+          {state === "sending" ? <Loader2 className="size-4 animate-spin" aria-hidden /> : null}
+          {state === "sending" ? "Sending…" : `Send to ${sender}`}
+        </button>
+      </div>
+    </form>
   );
 }

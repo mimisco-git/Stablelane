@@ -52,3 +52,24 @@ select pg_temp.expect((select escrow_status from public.invoice_drafts where id 
 update public.workspace_profiles set contact_email = 'alice@studio.test' where user_id = 'aaaaaaaa-0000-0000-0000-000000000001';
 select pg_temp.expect(true, 'contact_email column exists and is writable');
 reset role;
+
+-- ── Milestone concerns ─────────────────────────────────────────────────────
+reset role;
+insert into public.milestone_concerns (invoice_id, milestone_index, message) values
+  ('a1a1a1a1-0000-0000-0000-000000000001', 0, 'Logo files are missing the dark variant.'),
+  ('b2b2b2b2-0000-0000-0000-000000000002', 0, 'The app crashes on launch for us.');
+create or replace function pg_temp.denied(sql text) returns boolean language plpgsql as
+$$ begin execute sql; return false; exception when insufficient_privilege then return true; end $$;
+
+set role anon; select set_config('request.jwt.claim.sub', '', false);
+select pg_temp.expect(pg_temp.denied('select count(*) from public.milestone_concerns'), 'anon cannot read concerns');
+select pg_temp.expect(pg_temp.denied($q$insert into public.milestone_concerns (invoice_id, milestone_index, message) values ('a1a1a1a1-0000-0000-0000-000000000001', 0, 'spam spam spam')$q$), 'anon cannot write concerns');
+reset role;
+
+set role authenticated; select set_config('request.jwt.claim.sub', 'aaaaaaaa-0000-0000-0000-000000000001', false);
+select pg_temp.expect((select count(*) from public.milestone_concerns) = 1, 'alice sees only concerns on her invoices');
+select pg_temp.expect(pg_temp.denied($q$insert into public.milestone_concerns (invoice_id, milestone_index, message) values ('a1a1a1a1-0000-0000-0000-000000000001', 0, 'self-written concern')$q$), 'signed-in users cannot insert concerns directly');
+update public.milestone_concerns set resolved_at = now();
+select pg_temp.expect(pg_temp.denied($q$update public.milestone_concerns set message = 'rewritten by owner'$q$), 'owner cannot rewrite the client''s message');
+reset role;
+select pg_temp.expect((select count(*) from public.milestone_concerns where resolved_at is not null) = 1, 'alice resolved hers, bob''s untouched');

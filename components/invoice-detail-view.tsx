@@ -12,6 +12,7 @@ import { InvoiceHistoryPanel } from "@/components/invoice-history-panel";
 import { SettlementReceiptsPanel } from "@/components/settlement-receipts-panel";
 import { DocumentExportPanel } from "@/components/document-export-panel";
 import { ReleaseApprovalPanel } from "@/components/release-approval-panel";
+import { InvoiceConcernsPanel } from "@/components/invoice-concerns-panel";
 import { readLocalInvoices, removeLocalInvoice } from "@/lib/storage";
 import { deleteRemoteInvoiceDraft, fetchRemoteInvoiceDraftById } from "@/lib/supabase-data";
 import type { InvoiceDraft, RemoteInvoiceDraftRow } from "@/lib/types";
@@ -150,6 +151,13 @@ export function InvoiceDetailView({ invoiceId }: InvoiceDetailViewProps) {
       <div className="rounded-[20px] border border-[var(--line)] bg-[rgba(201,255,96,.08)] p-4 text-[0.84rem] leading-6 text-[var(--accent)]">
         This invoice is loaded from <strong>{source === "workspace" ? "your workspace records" : "your browser drafts"}</strong>.
       </div>
+
+      {source === "workspace" ? (
+        <InvoiceConcernsPanel
+          invoiceId={invoiceId}
+          milestoneTitles={(invoice.milestones || []).map((m: { title?: string }, i: number) => m.title || `Milestone ${i + 1}`)}
+        />
+      ) : null}
 
       <div className="grid gap-4 xl:grid-cols-[1.08fr_.92fr]">
         <section className="surface p-5">
