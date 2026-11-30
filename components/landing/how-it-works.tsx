@@ -1,0 +1,277 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useInView } from "framer-motion";
+import { ArrowDown, BadgeCheck, Check, Link2, LockKeyhole, Send } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { EASE_OUT, Reveal } from "@/components/landing/motion";
+import { body, eyebrow, mono, panel, sectionTitle } from "@/components/landing/ui";
+
+const steps = [
+  {
+    n: "01",
+    title: "Send a USDC invoice",
+    text: "Set the amount, break the work into milestones, and send your client a payment link. No bank details, no FX conversion, no waiting for a wire.",
+  },
+  {
+    n: "02",
+    title: "Client funds escrow first",
+    text: "Before work starts, the client locks the full amount in a milestone escrow contract on Arc. You can see the money is there. They can see it's protected.",
+  },
+  {
+    n: "03",
+    title: "Approve, release, split",
+    text: "When a milestone is approved, funds release in under a second and route straight to every collaborator's wallet. One settlement, everyone paid.",
+  },
+  {
+    n: "04",
+    title: "Build your Revenue Passport",
+    text: "Every settled invoice becomes verifiable on-chain history. Volume, settlement rate and client diversity add up to a portable score you can show anyone.",
+  },
+];
+
+// ── Step visuals ─────────────────────────────────────────────────────────────
+
+function Row({ label, value, strong }: { label: string; value: string; strong?: boolean }) {
+  return (
+    <div className="flex items-center justify-between border-b border-white/[0.05] py-3 last:border-0">
+      <span className="text-[0.8rem] text-[#7d8a82]">{label}</span>
+      <span className={cn("text-[0.84rem]", strong ? "font-semibold text-[#eef3ec]" : "text-[#cfd8cd]")}>{value}</span>
+    </div>
+  );
+}
+
+function InvoiceVisual() {
+  return (
+    <div className={cn(panel, "p-6")}>
+      <div className="mb-4 flex items-center justify-between">
+        <span className="text-[0.95rem] font-semibold text-[#eef3ec]">New invoice</span>
+        <span className={cn(mono, "rounded-full bg-white/[0.05] px-2.5 py-1 text-[0.68rem] text-[#8b978f]")}>Draft</span>
+      </div>
+      <Row label="Client" value="Northwind Studio" />
+      <Row label="Project" value="Brand identity system" />
+      <Row label="Amount" value="12,400.00 USDC" strong />
+      <Row label="Milestones" value="3 · escrow-protected" />
+      <Row label="Due" value="30 days" />
+      <div className="mt-5 flex items-center gap-2 rounded-[14px] border border-white/[0.07] bg-black/20 px-3.5 py-3">
+        <Link2 className="size-4 text-[#7d8a82]" />
+        <span className={cn(mono, "flex-1 truncate text-[0.74rem] text-[#a9b4ad]")}>stablelane.vercel.app/pay/inv-2048</span>
+        <span className="flex items-center gap-1.5 rounded-full bg-[#c9ff60] px-3 py-1.5 text-[0.72rem] font-semibold text-[#08100b]">
+          <Send className="size-3" /> Send
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function EscrowVisual() {
+  return (
+    <div className={cn(panel, "p-6")}>
+      <div className="flex flex-col items-center text-center">
+        <div className="w-full rounded-[16px] border border-white/[0.07] bg-black/20 px-4 py-3 text-left">
+          <div className="text-[0.68rem] uppercase tracking-[0.14em] text-[#66726b]">From client wallet</div>
+          <div className={cn(mono, "mt-1 text-[0.82rem] text-[#cfd8cd]")}>0x91c2…4e0b</div>
+        </div>
+        <ArrowDown className="my-3 size-4 text-[#66726b]" />
+        <div className="w-full rounded-[18px] border border-[rgba(201,255,96,0.2)] bg-[rgba(201,255,96,0.05)] px-5 py-7">
+          <LockKeyhole className="mx-auto size-6 text-[#c9ff60]" strokeWidth={1.6} />
+          <div className={cn(mono, "mt-4 text-[2rem] font-medium tracking-[-0.03em] text-[#f3f7f1]")}>12,400.00</div>
+          <div className="mt-1 text-[0.78rem] text-[#97a39c]">USDC locked in milestone escrow</div>
+          <div className="mx-auto mt-5 flex w-fit items-center gap-2 rounded-full bg-black/30 px-3 py-1.5">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#5fd88a]" />
+            <span className={cn(mono, "text-[0.7rem] text-[#a9b4ad]")}>MilestoneEscrow · 0x7a3f…c91e</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ReleaseVisual() {
+  const routes = [
+    { role: "Designer", wallet: "0x4b1e…a02f", amount: "3,840.00" },
+    { role: "Developer", wallet: "0xd93c…71b8", amount: "1,920.00" },
+    { role: "Project lead", wallet: "0x18fa…3c6d", amount: "640.00" },
+  ];
+  return (
+    <div className={cn(panel, "p-6")}>
+      <div className="flex items-center gap-3 rounded-[16px] border border-[rgba(201,255,96,0.2)] bg-[rgba(201,255,96,0.05)] p-4">
+        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#c9ff60] text-[#08100b]">
+          <Check className="size-4" strokeWidth={2.6} />
+        </span>
+        <div className="flex-1">
+          <div className="text-[0.88rem] font-semibold text-[#eef3ec]">Milestone 2 approved</div>
+          <div className={cn(mono, "text-[0.72rem] text-[#97a39c]")}>6,400.00 USDC · finalized in 0.42s</div>
+        </div>
+      </div>
+      <div className="mt-5 mb-2 text-[0.68rem] uppercase tracking-[0.14em] text-[#66726b]">Routed to</div>
+      <ul className="grid gap-2">
+        {routes.map((r) => (
+          <li key={r.role} className="flex items-center justify-between rounded-[14px] border border-white/[0.06] bg-white/[0.02] px-4 py-3">
+            <span>
+              <span className="block text-[0.82rem] font-medium text-[#e4ebe2]">{r.role}</span>
+              <span className={cn(mono, "block text-[0.7rem] text-[#6f7b74]")}>{r.wallet}</span>
+            </span>
+            <span className={cn(mono, "text-[0.86rem] text-[#c9ff60]")}>+{r.amount}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function PassportVisual() {
+  const score = 86;
+  const r = 52;
+  const c = 2 * Math.PI * r;
+  const signals = [
+    { label: "Invoice volume", v: 92 },
+    { label: "Escrow settlement", v: 100 },
+    { label: "Client diversity", v: 74 },
+    { label: "Arc activity", v: 78 },
+  ];
+  return (
+    <div className={cn(panel, "p-6")}>
+      <div className="flex items-center gap-6">
+        <div className="relative h-[128px] w-[128px] shrink-0">
+          <svg viewBox="0 0 128 128" className="h-full w-full -rotate-90">
+            <circle cx="64" cy="64" r={r} fill="none" stroke="rgba(255,255,255,0.07)" strokeWidth="8" />
+            <motion.circle
+              cx="64"
+              cy="64"
+              r={r}
+              fill="none"
+              stroke="#c9ff60"
+              strokeWidth="8"
+              strokeLinecap="round"
+              strokeDasharray={c}
+              initial={{ strokeDashoffset: c }}
+              animate={{ strokeDashoffset: c * (1 - score / 100) }}
+              transition={{ duration: 1.2, ease: EASE_OUT }}
+            />
+          </svg>
+          <div className="absolute inset-0 flex flex-col items-center justify-center">
+            <span className={cn(mono, "text-[2rem] font-medium tracking-[-0.04em] text-[#f3f7f1]")}>{score}</span>
+            <span className="text-[0.64rem] text-[#7d8a82]">of 100</span>
+          </div>
+        </div>
+        <div>
+          <div className="flex items-center gap-1.5 text-[0.95rem] font-semibold text-[#eef3ec]">
+            Revenue Passport <BadgeCheck className="size-4 text-[#c9ff60]" />
+          </div>
+          <div className="mt-1 text-[0.78rem] leading-6 text-[#8b978f]">
+            42 settled invoices · 11 clients
+            <br />
+            Verified on Arc
+          </div>
+        </div>
+      </div>
+      <ul className="mt-6 grid gap-3">
+        {signals.map((s) => (
+          <li key={s.label}>
+            <div className="mb-1.5 flex justify-between text-[0.74rem]">
+              <span className="text-[#8b978f]">{s.label}</span>
+              <span className={cn(mono, "text-[#cfd8cd]")}>{s.v}</span>
+            </div>
+            <div className="h-1 overflow-hidden rounded-full bg-white/[0.06]">
+              <motion.div
+                className="h-full rounded-full bg-[#c9ff60]/80"
+                initial={{ width: 0 }}
+                animate={{ width: `${s.v}%` }}
+                transition={{ duration: 1, ease: EASE_OUT, delay: 0.15 }}
+              />
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+const visuals = [InvoiceVisual, EscrowVisual, ReleaseVisual, PassportVisual];
+
+// ── Section ──────────────────────────────────────────────────────────────────
+
+function Step({ index, active, onActive }: { index: number; active: boolean; onActive: (i: number) => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  // A step becomes active when it crosses the middle band of the viewport.
+  const inBand = useInView(ref, { margin: "-45% 0px -45% 0px" });
+  useEffect(() => {
+    if (inBand) onActive(index);
+  }, [inBand, index, onActive]);
+
+  const step = steps[index];
+  const Visual = visuals[index];
+  return (
+    <div ref={ref} className="py-10 lg:flex lg:min-h-[66vh] lg:items-center lg:py-0 lg:last:min-h-[56vh]">
+      <div className={cn("transition-opacity duration-500", active ? "lg:opacity-100" : "lg:opacity-35")}>
+        <div className={cn(mono, "text-[0.8rem] text-[#c9ff60]")}>{step.n}</div>
+        <h3 className="mt-3 font-display text-[clamp(2rem,3.4vw,2.9rem)] leading-[1] tracking-[-0.04em] text-[#f1f5ef]">
+          {step.title}
+        </h3>
+        <p className={cn(body, "mt-4 max-w-[30rem]")}>{step.text}</p>
+      </div>
+      {/* Small screens: the visual sits under its step instead of pinning. */}
+      <Reveal className="mt-8 lg:hidden">
+        <Visual />
+      </Reveal>
+    </div>
+  );
+}
+
+export function HowItWorks() {
+  const [active, setActive] = useState(0);
+  const Visual = visuals[active];
+
+  return (
+    <section id="how" className="relative mx-auto w-[min(calc(100%-40px),1200px)] pt-32 pb-16 lg:pt-40 lg:pb-0">
+      <Reveal className="max-w-[40rem]">
+        <div className={eyebrow}>How it works</div>
+        <h2 className={cn(sectionTitle, "mt-4")}>From invoice to settled USDC, in one flow.</h2>
+      </Reveal>
+
+      <div className="mt-10 lg:mt-0 lg:grid lg:grid-cols-[1fr_1.05fr] lg:gap-20">
+        <div>
+          {steps.map((s, i) => (
+            <Step key={s.n} index={i} active={active === i} onActive={setActive} />
+          ))}
+        </div>
+
+        <div className="hidden lg:block">
+          <div className="sticky top-[calc(50vh-230px)] flex h-[460px] items-center">
+            <div className="relative w-full">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-12 -z-10 bg-[radial-gradient(55%_55%_at_50%_50%,rgba(201,255,96,0.1),transparent_70%)] blur-2xl"
+              />
+              {/* Progress */}
+              <div className="mb-5 flex gap-1.5" aria-hidden="true">
+                {steps.map((s, i) => (
+                  <span key={s.n} className="h-[3px] flex-1 overflow-hidden rounded-full bg-white/[0.07]">
+                    <motion.span
+                      className="block h-full rounded-full bg-[#c9ff60]"
+                      initial={false}
+                      animate={{ width: i <= active ? "100%" : "0%" }}
+                      transition={{ duration: 0.5, ease: EASE_OUT }}
+                    />
+                  </span>
+                ))}
+              </div>
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={active}
+                  initial={{ opacity: 0, y: 16, scale: 0.985 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -12, scale: 0.985 }}
+                  transition={{ duration: 0.45, ease: EASE_OUT }}
+                >
+                  <Visual />
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
