@@ -81,8 +81,8 @@ export function SiteNav() {
     const prevOverflow = document.documentElement.style.overflow;
     document.documentElement.style.overflow = "hidden";
     lenis?.stop();
-    const first = sheet.current?.querySelector<HTMLElement>("a,button");
-    first?.focus();
+    // Focus the sheet itself (no ring on touch); Tab moves into its links.
+    sheet.current?.focus();
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") return close();
@@ -120,7 +120,7 @@ export function SiteNav() {
         className={cn(
           "relative z-10 mx-auto flex h-14 w-full max-w-[1240px] items-center justify-between gap-4 rounded-[18px] border pl-3 pr-2 transition-[background-color,border-color,box-shadow] duration-500 sm:pl-4",
           solid
-            ? "border-white/[0.08] bg-[rgba(8,14,10,0.72)] shadow-[0_12px_40px_-16px_rgba(0,0,0,.8),inset_0_1px_0_rgba(255,255,255,0.05)] backdrop-blur-2xl backdrop-saturate-150"
+            ? "glass-bar glass-edge border-transparent"
             : "border-transparent bg-transparent",
         )}
       >
@@ -212,11 +212,12 @@ export function SiteNav() {
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
+            tabIndex={-1}
             initial={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }}
             transition={{ duration: reduce ? 0.12 : 0.28, ease: EASE }}
-            className="fixed inset-x-0 bottom-0 top-0 z-0 overflow-y-auto bg-[#060b08] px-6 pb-[max(2rem,env(safe-area-inset-bottom))] pt-24 backdrop-blur-2xl lg:hidden"
+            className="glass-sheet fixed inset-x-0 bottom-0 top-0 z-0 overflow-y-auto px-6 outline-none pb-[max(2rem,env(safe-area-inset-bottom))] pt-24 backdrop-blur-2xl lg:hidden"
             data-lenis-prevent
           >
             <ul className="mx-auto grid max-w-[560px]">

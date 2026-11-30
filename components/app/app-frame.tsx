@@ -196,8 +196,8 @@ function Topbar() {
   useEffect(() => setUnread(unreadCount()), [pathname]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[rgba(6,12,8,.72)] backdrop-blur-xl">
-      <div className="flex h-16 items-center gap-3 px-4 sm:px-6 lg:px-8">
+    <header className="glass-bar sticky top-0 z-40 border-b border-white/[0.06]">
+      <div className="flex h-16 items-center gap-3 px-4 short:h-12 sm:px-6 lg:px-8">
 
         <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1.5 text-[0.86rem]">
           <span className="hidden text-[#6f7d74] sm:inline">Workspace</span>
@@ -257,13 +257,13 @@ function SessionStrip() {
           </span>
         </span>
         <span className="ml-auto flex items-center gap-2">
-          <Link href="/start" className="rounded-full px-3 py-1 font-medium text-[#a9b8ad] transition hover:text-[#eaf1ea]">
+          <Link href="/start" className="hit-area rounded-full px-3 py-1 font-medium text-[#a9b8ad] transition hover:text-[#eaf1ea]">
             Access options
           </Link>
           {supabase ? (
             <Link
               href="/auth"
-              className="rounded-full bg-[var(--accent)] px-3.5 py-1 font-semibold text-[#08100b] transition hover:-translate-y-px"
+              className="hit-area rounded-full bg-[var(--accent)] px-3.5 py-1 font-semibold text-[#08100b] transition hover:-translate-y-px"
             >
               Sign in
             </Link>
@@ -283,9 +283,9 @@ function TabBar({ onMore, moreOpen, moreRef }: { onMore: () => void; moreOpen: b
   return (
     <nav
       aria-label="Primary"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-white/[0.07] bg-[rgba(6,11,8,.82)] pb-[env(safe-area-inset-bottom)] backdrop-blur-2xl backdrop-saturate-150 lg:hidden"
+      className="glass-bar fixed inset-x-0 bottom-0 z-40 border-t border-white/[0.07] pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
-      <ul className="mx-auto grid h-[58px] max-w-[560px] grid-cols-5">
+      <ul className="mx-auto grid h-[58px] max-w-[560px] grid-cols-5 short:h-11">
         {TABS.map((tab) => {
           const active = isActive(tab.href, pathname);
           const Icon = tab.icon;
@@ -295,7 +295,7 @@ function TabBar({ onMore, moreOpen, moreRef }: { onMore: () => void; moreOpen: b
                 href={tab.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex h-full flex-col items-center justify-center gap-1 text-[0.66rem] font-medium tracking-[0.01em] transition-colors focus-visible:outline-none focus-visible:text-[var(--accent)]",
+                  "flex h-full flex-col items-center justify-center gap-1 text-[0.66rem] font-medium tracking-[0.01em] transition-colors focus-visible:outline-none focus-visible:text-[var(--accent)] short:flex-row short:gap-1.5 short:text-[0.75rem]",
                   active ? "text-[var(--accent)]" : "text-[#8d9a92] active:text-[#e4ebe4]",
                 )}
               >
@@ -313,7 +313,7 @@ function TabBar({ onMore, moreOpen, moreRef }: { onMore: () => void; moreOpen: b
             aria-haspopup="dialog"
             aria-expanded={moreOpen}
             className={cn(
-              "flex h-full w-full flex-col items-center justify-center gap-1 text-[0.66rem] font-medium tracking-[0.01em] transition-colors focus-visible:outline-none focus-visible:text-[var(--accent)]",
+              "flex h-full w-full flex-col items-center justify-center gap-1 text-[0.66rem] font-medium tracking-[0.01em] transition-colors focus-visible:outline-none focus-visible:text-[var(--accent)] short:flex-row short:gap-1.5 short:text-[0.75rem]",
               moreOpen || !inTabs ? "text-[var(--accent)]" : "text-[#8d9a92]",
             )}
           >
@@ -336,7 +336,8 @@ function MoreSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
     const prev = document.documentElement.style.overflow;
     document.documentElement.style.overflow = "hidden";
     const focusables = () => [...(panel.current?.querySelectorAll<HTMLElement>("a,button") ?? [])];
-    requestAnimationFrame(() => focusables()[0]?.focus());
+    // Focus the sheet itself (no ring on touch); Tab moves into its items.
+    requestAnimationFrame(() => panel.current?.focus());
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") return onClose();
       if (e.key !== "Tab") return;
@@ -345,6 +346,9 @@ function MoreSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
       if (e.shiftKey && i <= 0) {
         e.preventDefault();
         items[items.length - 1]?.focus();
+      } else if (i === -1) {
+        e.preventDefault();
+        items[0]?.focus();
       } else if (!e.shiftKey && i === items.length - 1) {
         e.preventDefault();
         items[0]?.focus();
@@ -377,7 +381,8 @@ function MoreSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
             role="dialog"
             aria-modal="true"
             aria-label="All sections"
-            className="absolute inset-x-0 bottom-0 flex max-h-[86dvh] flex-col rounded-t-[24px] border border-b-0 border-white/[0.1] bg-[#0e1711] pb-[env(safe-area-inset-bottom)] shadow-[0_-24px_80px_rgba(0,0,0,.7)]"
+            tabIndex={-1}
+            className="glass-sheet glass-edge absolute inset-x-0 bottom-0 flex max-h-[86dvh] flex-col rounded-t-[24px] pb-[env(safe-area-inset-bottom)] outline-none"
             initial={reduce ? { opacity: 0 } : { y: "100%" }}
             animate={reduce ? { opacity: 1 } : { y: 0 }}
             exit={reduce ? { opacity: 0 } : { y: "100%" }}
@@ -409,15 +414,15 @@ export function AppFrame({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <div className="app-scope min-h-screen">
-      <aside className="fixed inset-y-0 left-0 z-50 hidden w-[248px] border-r border-white/[0.06] bg-[rgba(5,10,7,.82)] backdrop-blur-xl lg:block">
+    <div className="app-scope min-h-dvh">
+      <aside className="glass-bar fixed inset-y-0 left-0 z-50 hidden w-[248px] border-r border-white/[0.06] lg:block">
         <Sidebar />
       </aside>
 
       <div className="lg:pl-[248px]">
         <Topbar />
         <SessionStrip />
-        <main id="main" tabIndex={-1} className="px-4 pb-[calc(96px+env(safe-area-inset-bottom))] pt-8 sm:px-6 lg:px-8 lg:pb-20 lg:pt-10">
+        <main id="main" tabIndex={-1} className="px-4 pb-[calc(96px+env(safe-area-inset-bottom))] pt-8 short:pb-[calc(72px+env(safe-area-inset-bottom))] short:pt-5 sm:px-6 lg:px-8 lg:pb-20 lg:pt-10">
           <div className="mx-auto w-full max-w-[1240px]">{children}</div>
         </main>
       </div>

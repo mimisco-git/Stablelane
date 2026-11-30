@@ -310,7 +310,7 @@ export function EscrowReview({
           href={`${EXPLORER}/address/${escrowAddress}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 transition hover:text-[var(--accent)]"
+          className="hit-area inline-flex items-center gap-1 transition hover:text-[var(--accent)]"
         >
           Escrow {shortAddress(escrowAddress)} <ArrowUpRight className="size-3.5" aria-hidden />
         </a>

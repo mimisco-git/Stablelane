@@ -14,7 +14,7 @@ export default async function ClientPortalPage({
 }) {
   const { id } = await params;
   return (
-    <main id="main" tabIndex={-1} className="min-h-screen">
+    <main id="main" tabIndex={-1} className="min-h-dvh">
       <ClientPortalView clientId={id} />
     </main>
   );

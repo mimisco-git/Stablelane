@@ -292,12 +292,12 @@ export default function HomePage() {
                   {col.links.map((l) => (
                     <li key={l.label}>
                       {"external" in l && l.external ? (
-                        <a href={l.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[0.86rem] text-[#a9b4ad] transition-colors hover:text-[#eef3ec]">
+                        <a href={l.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-8 items-center gap-1 text-[0.86rem] text-[#a9b4ad] transition-colors hover:text-[#eef3ec]">
                           {l.label}
                           <ArrowUpRight className="size-3 opacity-50" />
                         </a>
                       ) : (
-                        <Link href={l.href} className="text-[0.86rem] text-[#a9b4ad] transition-colors hover:text-[#eef3ec]">
+                        <Link href={l.href} className="inline-flex min-h-8 items-center text-[0.86rem] text-[#a9b4ad] transition-colors hover:text-[#eef3ec]">
                           {l.label}
                         </Link>
                       )}

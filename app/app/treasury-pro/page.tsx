@@ -153,7 +153,7 @@ export default function TreasuryProPage() {
                     </div>
                     <div className="text-right">
                       <div className="font-bold">{tok.balance}</div>
-                      <a href={`https://explorer.testnet.arc.io/token/${tok.address}`} target="_blank" rel="noreferrer" className="text-[0.68rem] text-[var(--muted)] hover:text-[var(--accent)] transition">Arcscan ↗</a>
+                      <a href={`https://explorer.testnet.arc.io/token/${tok.address}`} target="_blank" rel="noopener noreferrer" className="hit-area text-[0.72rem] text-[var(--muted)] hover:text-[var(--accent)] transition">Arcscan ↗</a>
                     </div>
                   </div>
                 ))}

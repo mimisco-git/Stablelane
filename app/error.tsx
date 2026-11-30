@@ -10,7 +10,7 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
   }, [error]);
 
   return (
-    <main id="main" tabIndex={-1} className="flex min-h-screen items-center justify-center px-4">
+    <main id="main" tabIndex={-1} className="flex min-h-dvh items-center justify-center px-4">
       <div className="max-w-md text-center">
         <div className="mb-2 text-[0.72rem] font-bold uppercase tracking-[0.12em] text-[var(--accent)]">Something went wrong</div>
         <h1 className="mb-4 font-[family-name:var(--font-cormorant)] text-[2.5rem] leading-[1.05] tracking-[-0.05em]">

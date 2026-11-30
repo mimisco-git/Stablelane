@@ -60,7 +60,7 @@ export function ContractPathPanel() {
                   href={`https://explorer.testnet.arc.io/address/${address}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[0.78rem] font-semibold text-[var(--accent)]"
+                  className="hit-area text-[0.78rem] font-semibold text-[var(--accent)]"
                 >
                   View on Arc
                 </Link>

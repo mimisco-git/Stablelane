@@ -328,7 +328,7 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
       </div>
 
       {!settled ? (
-        <div className="fixed inset-x-0 bottom-0 z-20 border-t border-white/[0.08] bg-[rgba(8,14,10,.92)] px-4 py-3 backdrop-blur-xl lg:hidden">
+        <div className="glass-bar fixed inset-x-0 bottom-0 z-20 border-t border-white/[0.08] px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 lg:hidden">
           <div className="mx-auto flex max-w-[1040px] items-center justify-between gap-4">
             <div className="min-w-0">
               <div className="text-[0.72rem] text-[#7d8a82]">Amount due</div>

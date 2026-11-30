@@ -3,13 +3,13 @@ import { AuthPanel } from "@/components/auth-panel";
 
 function AuthPageFallback() {
   return (
-    <main id="main" tabIndex={-1} className="mx-auto w-[min(calc(100%-36px),1280px)] py-8" style={{ minHeight: "calc(100vh - 4rem)" }}>
+    <main id="main" tabIndex={-1} className="mx-auto w-[min(calc(100%-36px),1280px)] py-8" style={{ minHeight: "calc(100dvh - 4rem)" }}>
       <div
         style={{
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          minHeight: "calc(100vh - 8rem)",
+          minHeight: "calc(100dvh - 8rem)",
           borderRadius: "28px",
           border: "0.5px solid rgba(255,255,255,0.07)",
           background: "linear-gradient(180deg, rgba(16,27,20,0.94) 0%, rgba(10,18,13,0.9) 100%)",
@@ -29,7 +29,7 @@ export default function AuthPage() {
     <Suspense fallback={<AuthPageFallback />}>
       <main id="main" tabIndex={-1}
         className="mx-auto w-[min(calc(100%-36px),1280px)]"
-        style={{ paddingTop: "2rem", paddingBottom: "2rem", minHeight: "calc(100vh - 4rem)" }}
+        style={{ paddingTop: "2rem", paddingBottom: "2rem", minHeight: "calc(100dvh - 4rem)" }}
       >
         <AuthPanel />
       </main>
