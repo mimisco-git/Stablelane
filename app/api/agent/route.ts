@@ -1,7 +1,26 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import Anthropic from "@anthropic-ai/sdk";
 
-const ANTHROPIC_API_URL = "https://api.anthropic.com/v1/messages";
+const AGENT_MODEL = "claude-opus-5-5";
+const MAX_HISTORY_MESSAGES = 20;
+const MAX_MESSAGE_CHARS = 4000;
+
+/** Only plain text turns from the browser; anything else is dropped. */
+function sanitizeHistory(history: unknown): Anthropic.Beta.BetaMessageParam[] {
+  if (!Array.isArray(history)) return [];
+  return history
+    .filter(
+      (m): m is { role: "user" | "assistant"; content: string } =>
+        !!m &&
+        typeof m === "object" &&
+        (m.role === "user" || m.role === "assistant") &&
+        typeof m.content === "string" &&
+        m.content.trim().length > 0,
+    )
+    .slice(-MAX_HISTORY_MESSAGES)
+    .map((m) => ({ role: m.role, content: m.content.slice(0, MAX_MESSAGE_CHARS) }));
+}
 
 // Server-side Supabase client using service role
 function getSupabase(authToken?: string) {
@@ -20,7 +39,7 @@ function getSupabase(authToken?: string) {
 }
 
 // ── Tool definitions ──────────────────────────────────────────────────────────
-const tools = [
+const tools: Anthropic.Beta.BetaTool[] = [
   {
     name: "create_invoice",
     description: "Create a real invoice in Stablelane with USDC milestone escrow. This actually saves to the database.",
@@ -365,9 +384,14 @@ Rules:
 
 You are talking to: ${user.email || user.id}`;
 
-    let messages: Array<{ role: string; content: unknown }> = [
-      ...history,
-      { role: "user", content: message }
+    if (typeof message !== "string" || message.length > MAX_MESSAGE_CHARS) {
+      return NextResponse.json({ error: "Message is too long." }, { status: 400 });
+    }
+
+    const client = new Anthropic({ apiKey });
+    const messages: Anthropic.Beta.BetaMessageParam[] = [
+      ...sanitizeHistory(history),
+      { role: "user", content: message },
     ];
 
     const toolResults: Array<{ tool: string; input: Record<string, unknown>; result: string }> = [];
@@ -375,64 +399,48 @@ You are talking to: ${user.email || user.id}`;
 
     // Agentic loop - keep going until done or 5 iterations
     for (let i = 0; i < 5; i++) {
-      const response = await fetch(ANTHROPIC_API_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-api-key": apiKey,
-          "anthropic-version": "2023-06-01"
-        },
-        body: JSON.stringify({
-          model: "claude-haiku-4-5-20251001",
-          max_tokens: 1024,
-          system: systemPrompt,
-          tools,
-          messages
-        })
+      const response = await client.beta.messages.create({
+        model: AGENT_MODEL,
+        max_tokens: 16000,
+        output_config: { effort: "medium" },
+        betas: ["server-side-fallback-2026-07-01"],
+        fallbacks: "default",
+        system: systemPrompt,
+        tools,
+        messages,
       });
 
-      if (!response.ok) {
-        const err = await response.text();
-        return NextResponse.json({ error: `Anthropic API error: ${err}` }, { status: 500 });
+      if (response.stop_reason === "refusal") {
+        finalResponse = "I can't help with that request. Try asking about your invoices, clients or payment links.";
+        break;
       }
 
-      const data = await response.json();
-
-      // Collect text
-      const textBlocks = data.content?.filter((b: { type: string }) => b.type === "text") || [];
-      const toolBlocks = data.content?.filter((b: { type: string }) => b.type === "tool_use") || [];
+      const textBlocks = response.content.filter(
+        (b): b is Anthropic.Beta.BetaTextBlock => b.type === "text",
+      );
+      const toolBlocks = response.content.filter(
+        (b): b is Anthropic.Beta.BetaToolUseBlock => b.type === "tool_use",
+      );
 
       if (textBlocks.length > 0) {
-        finalResponse = textBlocks.map((b: { text: string }) => b.text).join("\n");
+        finalResponse = textBlocks.map((b) => b.text).join("\n");
       }
 
-      // If no tool calls or end_turn, we're done
-      if (toolBlocks.length === 0 || data.stop_reason === "end_turn") break;
+      // Done when the model stops asking for tools (or ran out of room)
+      if (response.stop_reason !== "tool_use" || toolBlocks.length === 0) break;
 
-      // Add assistant message to history
-      messages.push({ role: "assistant", content: data.content });
+      // Keep the full assistant turn (including thinking blocks) for the next request
+      messages.push({ role: "assistant", content: response.content });
 
-      // Execute all tool calls
-      const toolResultContents = [];
+      // Execute all tool calls, then return every result in one user turn
+      const toolResultContents: Anthropic.Beta.BetaToolResultBlockParam[] = [];
       for (const block of toolBlocks) {
-        const result = await executeTool(
-          block.name,
-          block.input as Record<string, unknown>,
-          supabase,
-          user.id,
-          siteUrl
-        );
-
-        toolResults.push({ tool: block.name, input: block.input, result });
-
-        toolResultContents.push({
-          type: "tool_result",
-          tool_use_id: block.id,
-          content: result
-        });
+        const input = (block.input ?? {}) as Record<string, unknown>;
+        const result = await executeTool(block.name, input, supabase, user.id, siteUrl);
+        toolResults.push({ tool: block.name, input, result });
+        toolResultContents.push({ type: "tool_result", tool_use_id: block.id, content: result });
       }
 
-      // Add tool results to messages for next iteration
       messages.push({ role: "user", content: toolResultContents });
     }
 
@@ -444,6 +452,12 @@ You are talking to: ${user.email || user.id}`;
 
   } catch (err) {
     console.error("Agent error:", err);
+    if (err instanceof Anthropic.RateLimitError) {
+      return NextResponse.json({ error: "The agent is busy right now. Try again in a minute." }, { status: 429 });
+    }
+    if (err instanceof Anthropic.APIError) {
+      return NextResponse.json({ error: "The agent couldn't reach the AI service. Try again shortly." }, { status: 502 });
+    }
     return NextResponse.json(
       { error: err instanceof Error ? err.message : "Agent failed" },
       { status: 500 }

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState, useEffect, useMemo, useRef } from "react";
 import { usePathname } from "next/navigation";
@@ -62,12 +63,9 @@ export function SiteNav() {
 
         {/* Logo */}
         <Link href="/" className="group flex items-center gap-2.5 shrink-0">
-          <div className="flex h-9 w-9 items-center justify-center rounded-[12px] border border-white/12 bg-[linear-gradient(135deg,rgba(201,255,96,0.15),rgba(103,213,138,0.08))] shadow-[0_4px_16px_rgba(0,0,0,.4)]">
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-              <path d="M4 14L9 4L14 14" stroke="#c9ff60" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
-              <path d="M5.5 11h7" stroke="#c9ff60" strokeWidth="1.4" strokeLinecap="round" opacity="0.6"/>
-            </svg>
-          </div>
+          <span className="relative size-9 overflow-hidden rounded-[12px] border border-white/10 bg-[#0c1610] shadow-[0_4px_16px_rgba(0,0,0,.4)]">
+            <Image src="/brand/stablelane-mark.svg" alt="" fill className="object-cover" priority />
+          </span>
           <span className="font-[family-name:var(--font-cormorant)] text-[1.45rem] font-semibold tracking-[-0.04em] text-[var(--text)]">
             Stablelane<span className="text-[var(--accent)]">.</span>
           </span>
