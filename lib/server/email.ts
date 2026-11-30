@@ -51,7 +51,8 @@ function layout(badge: string, body: string, footer: string) {
 <body style="margin:0;padding:0;background:#0a120d;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
   <div style="max-width:560px;margin:40px auto;padding:0 20px;">
     <div style="margin-bottom:28px;">
-      <span style="font-size:22px;font-weight:700;color:#ecf4ec;letter-spacing:-0.03em;">Stablelane<span style="color:#c9ff60;">.</span></span>
+      <img src="${siteUrl()}/brand/stablelane-mark.png" width="36" height="36" alt="" style="vertical-align:middle;margin-right:4px;border:0;">
+      <span style="vertical-align:middle;font-size:22px;font-weight:700;color:#eaf2ff;letter-spacing:-0.035em;">Stable<span style="color:#00c8e4;">lane</span></span>
     </div>
     <div style="background:linear-gradient(180deg,rgba(14,25,18,.96),rgba(10,18,13,.92));border:1px solid rgba(255,255,255,0.08);border-radius:24px;padding:32px;">
       <div style="display:inline-block;background:rgba(201,255,96,.12);border-radius:999px;padding:4px 14px;margin-bottom:16px;">

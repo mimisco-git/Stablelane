@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { BrandLockup } from "@/components/brand";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
@@ -48,12 +48,7 @@ function unreadCount(): number {
 function Brand() {
   return (
     <Link href="/app" className="flex items-center gap-2.5 px-2">
-      <span className="relative size-8 overflow-hidden rounded-[10px] border border-white/10 bg-[#0c1610]">
-        <Image src="/brand/stablelane-mark.svg" alt="" fill className="object-cover" priority />
-      </span>
-      <span className="font-display text-[1.32rem] font-semibold leading-none tracking-[-0.03em] text-[#f1f5ef]">
-        Stablelane<span className="text-[var(--accent)]">.</span>
-      </span>
+<BrandLockup size={44} textClassName="text-[1.2rem]" />
     </Link>
   );
 }

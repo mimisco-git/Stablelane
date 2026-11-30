@@ -8,8 +8,11 @@ export const metadata: Metadata = {
   title: `${siteConfig.name} | Settlement Infrastructure for the Global Freelance Economy`,
   description: "Stablelane is a stablecoin-native revenue OS built on Arc. Milestone escrow, AI-powered invoice management, payout splits, and an on-chain Revenue Passport. Powered by Circle.",
   icons: {
-    icon: "/favicon.svg",
-    apple: "/apple-touch-icon.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
   },
   openGraph: {
     title: `${siteConfig.name} | Settlement Infrastructure for the Global Freelance Economy`,

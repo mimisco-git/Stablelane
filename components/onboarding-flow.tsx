@@ -1,6 +1,7 @@
 "use client";
 
 import { ArcFaucetGuide } from "@/components/arc-faucet-guide";
+import { BrandLockup } from "@/components/brand";
 
 import { useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
@@ -171,9 +172,7 @@ export function OnboardingFlow() {
         <div className="w-full max-w-lg">
           {/* Logo */}
           <div className="mb-8 text-center">
-            <span className="font-[family-name:var(--font-cormorant)] text-2xl font-semibold">
-              Stablelane<span className="text-[var(--accent)]">.</span>
-            </span>
+            <BrandLockup size={54} textClassName="text-[1.5rem]" />
           </div>
           <div className="relative overflow-hidden rounded-[28px] border border-white/8 bg-[linear-gradient(180deg,rgba(14,25,18,.96),rgba(10,18,13,.92))] p-8 shadow-[0_28px_90px_rgba(0,0,0,.5)]">
             <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[radial-gradient(circle,rgba(201,255,96,.08),transparent_70%)]" />

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { BrandLockup } from "@/components/brand";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { CalendarDays, Hash, Loader2, SearchX } from "lucide-react";
@@ -37,12 +37,7 @@ export function ClientPageShell({ children, wide = false }: { children: ReactNod
       <div className={cn("mx-auto w-full", wide ? "max-w-[960px]" : "max-w-[1040px]")}>
         <header className="mb-8 flex items-center justify-between gap-4 sm:mb-10">
           <Link href="/" className="inline-flex items-center gap-2.5" aria-label="Stablelane home">
-            <span className="relative size-8 overflow-hidden rounded-[10px] border border-white/10 bg-[#0c1610]">
-              <Image src="/brand/stablelane-mark.svg" alt="" fill className="object-cover" priority />
-            </span>
-            <span className="font-display text-[1.3rem] font-semibold leading-none tracking-[-0.03em] text-[#f1f5ef]">
-              Stablelane<span className="text-[var(--accent)]">.</span>
-            </span>
+<BrandLockup size={44} textClassName="text-[1.2rem]" />
           </Link>
           <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 text-[0.75rem] text-[#a9b8ad]">
             <span className="size-1.5 rounded-full bg-[#67d58a]" aria-hidden />

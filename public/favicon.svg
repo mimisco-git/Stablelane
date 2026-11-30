@@ -1,16 +1,10 @@
-<svg width="64" height="64" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <!-- Small-size Stablelane mark: the lane "S" from the full mark, enlarged and without glow or frame,
-       so it stays legible at 16-32 px (browser tabs, bookmarks). The full mark is brand/stablelane-mark.svg. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="412 50 700 700" fill="none">
+  <!-- Stablelane favicon: the bright lane from the Stablelane mark, simplified for 16-48px. -->
   <defs>
-    <linearGradient id="lane" x1="420" y1="140" x2="640" y2="900" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#E4FF9E"/>
-      <stop offset="0.55" stop-color="#B4F07A"/>
-      <stop offset="1" stop-color="#5FD88A"/>
+    <linearGradient id="g" x1="458" y1="0" x2="1067" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0099D8"/><stop offset="1" stop-color="#00E8ED"/>
     </linearGradient>
   </defs>
-  <rect width="1024" height="1024" rx="232" fill="#0B1710"/>
-  <rect x="8" y="8" width="1008" height="1008" rx="224" stroke="#C9FF60" stroke-opacity="0.22" stroke-width="16"/>
-  <g transform="translate(512 512) scale(1.22) translate(-558.5 -516)">
-    <path d="M603 216C539 219 491 240 454 279C418 318 403 362 405 404C406 433 414 457 429 476C444 494 466 514 495 536C532 563 554 585 560 603C566 620 563 644 551 674C536 713 506 760 459 816H637C677 765 701 719 710 680C719 640 714 604 694 573C675 543 643 513 598 483C560 458 537 440 530 427C524 414 527 393 540 365C554 334 579 301 615 266C633 248 658 232 690 216H603Z" fill="url(#lane)"/>
-  </g>
+  <rect x="412" y="50" width="700" height="700" rx="158" fill="#030817"/>
+  <g transform="translate(762 400) scale(1.02) translate(-762 -400)"><path d="M806 305 L1059 305 Q1067 305 1061 311 L1013 357 Q1009 361 1002 361 L886 361 Q852 361 828 385 L742 471 Q718 495 684 495 L466 495 Q458 495 464 489 L512 443 Q516 439 523 439 L614 439 Q648 439 672 415 L758 329 Q782 305 806 305Z" fill="url(#g)"/></g>
 </svg>

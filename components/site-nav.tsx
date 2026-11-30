@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { BrandLockup } from "@/components/brand";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
@@ -125,12 +125,7 @@ export function SiteNav() {
         )}
       >
         <Link href="/" className="flex shrink-0 items-center gap-2.5 rounded-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(201,255,96,.5)]" aria-label="Stablelane home">
-          <span className="relative size-8 overflow-hidden rounded-[10px] border border-white/10 bg-[#0c1610]">
-            <Image src="/brand/stablelane-mark.svg" alt="" fill className="object-cover" priority />
-          </span>
-          <span className="font-display text-[1.4rem] font-semibold leading-none tracking-[-0.03em] text-[#f1f5ef]">
-            Stablelane<span className="text-[var(--accent)]">.</span>
-          </span>
+<BrandLockup size={48} textClassName="text-[1.3rem]" />
         </Link>
 
         <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-0.5 lg:flex">

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { BrandLockup } from "@/components/brand";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { getSupabaseBrowserClient } from "@/lib/supabase-client";
@@ -355,9 +356,7 @@ export function AuthPanel() {
         {/* Logo */}
         <div style={{ position: "relative" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "3rem" }}>
-            <span style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "1.6rem", fontWeight: 600, letterSpacing: "-0.02em", color: "#ecf4ec" }}>
-              Stablelane<span style={{ color: "#c9ff60" }}>.</span>
-            </span>
+            <BrandLockup size={54} textClassName="text-[1.5rem]" />
           </div>
 
           <p style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "clamp(2rem, 3.5vw, 3rem)", fontWeight: 300, lineHeight: 1.08, letterSpacing: "-0.04em", color: "#ecf4ec", maxWidth: "380px", marginBottom: "2rem" }}>

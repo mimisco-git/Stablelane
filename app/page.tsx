@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandLockup } from "@/components/brand";
 import { ArrowRight, ArrowUpRight, Check, X } from "lucide-react";
 import { SiteNav } from "@/components/site-nav";
 import { Button } from "@/components/ui/button";
@@ -278,9 +279,7 @@ export default function HomePage() {
         <footer className="border-t border-white/[0.06]">
           <div className={cn(wrap, "grid grid-cols-2 gap-x-8 gap-y-12 py-16 md:grid-cols-[1.4fr_repeat(3,1fr)]")}>
             <div className="col-span-2 md:col-span-1">
-              <div className="font-display text-[1.6rem] tracking-[-0.03em] text-[#f1f5ef]">
-                Stablelane<span className="text-[#c9ff60]">.</span>
-              </div>
+              <BrandLockup size={52} textClassName="text-[1.45rem]" />
               <p className="mt-3 max-w-[18rem] text-[0.84rem] leading-6 text-[#7d8a82]">
                 The settlement infrastructure for the global freelance economy.
               </p>
