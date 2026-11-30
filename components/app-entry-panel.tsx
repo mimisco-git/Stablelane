@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { BrandLockup } from "@/components/brand";
 import { useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { readWalletHint, shortWallet, writeAccessMode, writeWalletHint, writePreviewAccessEnabled } from "@/lib/access-flow";
-import Image from "next/image";
 import { ArrowRight, Eye, Mail, Wallet } from "lucide-react";
 import { InlineNotice } from "@/components/ui-state";
 
@@ -72,12 +72,7 @@ export function AppEntryPanel() {
   return (
     <div className="mx-auto w-full max-w-[560px]">
       <Link href="/" className="mb-10 inline-flex items-center gap-2.5">
-        <span className="relative size-9 overflow-hidden rounded-[12px] border border-white/10 bg-[#0c1610]">
-          <Image src="/brand/stablelane-mark.svg" alt="" fill className="object-cover" priority />
-        </span>
-        <span className="font-display text-[1.4rem] font-semibold leading-none tracking-[-0.03em] text-[#f1f5ef]">
-          Stablelane<span className="text-[var(--accent)]">.</span>
-        </span>
+<BrandLockup size={48} textClassName="text-[1.3rem]" />
       </Link>
 
       <h1 className="font-display text-[clamp(2.2rem,5vw,2.9rem)] leading-[1] tracking-[-0.04em] text-[#f1f5ef]">
