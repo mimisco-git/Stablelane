@@ -57,7 +57,7 @@ export function ContractPathPanel() {
               <div className="text-[0.78rem] font-bold uppercase tracking-[0.08em] text-[var(--muted-2)]">{label}</div>
               {address && (
                 <Link
-                  href={`https://testnet.arcscan.app/address/${address}`}
+                  href={`https://explorer.testnet.arc.io/address/${address}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[0.78rem] font-semibold text-[var(--accent)]"

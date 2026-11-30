@@ -1,63 +1,52 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { Check } from "lucide-react";
 import { getSupabaseBrowserClient } from "@/lib/supabase-client";
 import type { RemoteInvoiceDraftRow } from "@/lib/types";
+import {
+  Card,
+  ClientPageShell,
+  Eyebrow,
+  InvoiceSummary,
+  StatePanel,
+  formatMoney,
+  invoiceStatusPill,
+} from "@/components/client/client-ui";
+import { EscrowReview, type EscrowProgress } from "@/components/client/escrow-review";
 
-type Step = {
-  label: string;
-  detail: string;
-  done: boolean;
-  active: boolean;
-};
+type Stage = { label: string; detail: string; done: boolean; current: boolean };
 
-function getSteps(invoice: RemoteInvoiceDraftRow): Step[] {
+function stagesFor(invoice: RemoteInvoiceDraftRow, chain: EscrowProgress | null): Stage[] {
   const status = invoice.status;
   const escrow = invoice.escrow_status;
+  // The chain is the source of truth once an escrow exists; the database can lag behind releases.
+  const funded = Boolean(chain) || escrow === "funded" || escrow === "released" || status === "In escrow" || status === "Completed";
+  const settled = chain ? chain.total > 0 && chain.released === chain.total : status === "Completed" || escrow === "released";
 
   return [
-    {
-      label: "Invoice created",
-      detail: "Invoice drafted and sent to client.",
-      done: true,
-      active: status === "Draft" || status === "Sent",
-    },
-    {
-      label: "Client reviewing",
-      detail: "Client has received the payment link.",
-      done: status !== "Draft",
-      active: status === "Sent",
-    },
-    {
-      label: "Escrow funded",
-      detail: "Client locked USDC into the milestone escrow contract on Arc.",
-      done: escrow === "funded" || escrow === "released" || status === "Completed",
-      active: status === "In escrow" && escrow === "funded",
-    },
-    {
-      label: "Work in progress",
-      detail: "Milestones are being delivered.",
-      done: escrow === "released" || status === "Completed",
-      active: status === "In escrow",
-    },
-    {
-      label: "Settled",
-      detail: "Funds released on-chain. Revenue recorded.",
-      done: status === "Completed" || escrow === "released",
-      active: false,
-    },
+    { label: "Invoice sent", detail: "The payment link was shared with the client.", done: true, current: false },
+    { label: "Awaiting payment", detail: "The client reviews the invoice and pays from their wallet.", done: funded, current: !funded },
+    { label: "Funds in escrow", detail: "Payment is held in an escrow contract on Arc.", done: funded, current: false },
+    { label: "Milestones released", detail: "Each milestone is released once approved, or after its 7-day dispute window.", done: settled, current: funded && !settled },
+    { label: "Settled", detail: "Every milestone has been paid out.", done: settled, current: false },
   ];
 }
 
 export function InvoiceStatusView({ invoiceId }: { invoiceId: string }) {
   const [invoice, setInvoice] = useState<RemoteInvoiceDraftRow | null>(null);
   const [loading, setLoading] = useState(true);
+  const [chain, setChain] = useState<EscrowProgress | null>(null);
+  const onProgress = useCallback((p: EscrowProgress) => setChain(p), []);
 
   useEffect(() => {
     async function load() {
       const supabase = getSupabaseBrowserClient();
-      if (!supabase) { setLoading(false); return; }
+      if (!supabase) {
+        setLoading(false);
+        return;
+      }
       // Public, read-only lookup of one invoice (limited fields).
       const { data } = await supabase.rpc("get_public_invoice", { p_invoice_id: invoiceId });
       setInvoice(data as RemoteInvoiceDraftRow | null);
@@ -66,148 +55,106 @@ export function InvoiceStatusView({ invoiceId }: { invoiceId: string }) {
     load();
   }, [invoiceId]);
 
-  if (loading) return (
-    <div className="flex min-h-screen items-center justify-center">
-      <div className="h-8 w-8 animate-spin rounded-full border-2 border-[var(--accent)] border-t-transparent" />
-    </div>
-  );
+  if (loading) {
+    return (
+      <ClientPageShell>
+        <StatePanel tone="loading" title="Loading invoice" detail="Fetching the latest status." />
+      </ClientPageShell>
+    );
+  }
 
-  if (!invoice) return (
-    <div className="flex min-h-screen items-center justify-center px-4 text-center">
-      <div>
-        <div className="mb-3 text-4xl opacity-20">◈</div>
-        <h1 className="mb-2 font-[family-name:var(--font-cormorant)] text-3xl">Invoice not found</h1>
-        <p className="text-[var(--muted)]">This invoice may have been removed or the link is invalid.</p>
-      </div>
-    </div>
-  );
+  if (!invoice) {
+    return (
+      <ClientPageShell>
+        <StatePanel
+          tone="empty"
+          title="We couldn't find this invoice"
+          detail="The link may be incomplete or the invoice was withdrawn. Ask the sender for a fresh link."
+        />
+      </ClientPageShell>
+    );
+  }
 
-  const steps = getSteps(invoice);
-  const currentStep = steps.filter((s) => s.done).length;
-  const milestones = Array.isArray(invoice.milestones) ? invoice.milestones : [];
-  const isPaid = invoice.status === "In escrow" || invoice.status === "Completed";
+  const stages = stagesFor(invoice, chain);
+  const doneCount = stages.filter((s) => s.done).length;
+  const paid = invoice.status === "In escrow" || invoice.status === "Completed";
 
   return (
-    <div className="min-h-screen px-4 py-12">
-      {/* Nav */}
-      <div className="mx-auto mb-8 flex max-w-xl items-center justify-between">
-        <span className="font-[family-name:var(--font-cormorant)] text-xl font-semibold">
-          Stablelane<span className="text-[var(--accent)]">.</span>
-        </span>
-        <span className="rounded-full border border-white/8 bg-white/3 px-3 py-1.5 text-[0.75rem] font-bold text-[var(--muted)]">
-          Invoice status
-        </span>
-      </div>
-
-      <div className="mx-auto max-w-xl grid gap-4">
-        {/* Header card */}
-        <div className="rounded-[24px] border border-white/8 bg-[linear-gradient(180deg,rgba(14,25,18,.92),rgba(10,18,13,.88))] p-6 shadow-[0_28px_90px_rgba(0,0,0,.38)]">
-          <div className="mb-4">
-            <div className="mb-1 text-[0.72rem] font-bold uppercase tracking-[0.1em] text-[var(--muted-2)]">Invoice</div>
-            <h1 className="font-[family-name:var(--font-cormorant)] text-3xl tracking-[-0.04em]">{invoice.title}</h1>
-            <p className="text-[0.88rem] text-[var(--muted)]">{invoice.client_name}</p>
-          </div>
-          <div className="flex items-center justify-between gap-4">
-            <div>
-              <div className="font-[family-name:var(--font-cormorant)] text-[2.5rem] tracking-[-0.05em] text-[var(--accent)]">
-                {Number(invoice.amount || 0).toLocaleString()} {invoice.currency}
-              </div>
-            </div>
-            <div className={`rounded-full px-4 py-2 text-[0.75rem] font-bold uppercase tracking-[0.08em] ${
-              invoice.status === "Completed" ? "bg-[rgba(103,213,138,.12)] text-[var(--accent-2)]"
-              : invoice.status === "In escrow" ? "bg-[rgba(201,255,96,.12)] text-[var(--accent)]"
-              : "bg-white/5 text-[var(--muted)]"
-            }`}>
-              {invoice.status}
-            </div>
-          </div>
-        </div>
-
-        {/* Progress timeline */}
-        <div className="rounded-[24px] border border-white/8 bg-[linear-gradient(180deg,rgba(14,25,18,.88),rgba(10,18,13,.82))] p-6">
-          <div className="mb-2 text-[0.72rem] font-bold uppercase tracking-[0.1em] text-[var(--muted-2)]">
-            Progress: {currentStep}/{steps.length} steps
-          </div>
-          <div className="mb-5 h-1.5 w-full overflow-hidden rounded-full bg-white/8">
-            <div
-              className="h-full rounded-full bg-[linear-gradient(90deg,var(--accent),var(--accent-2))] transition-all duration-700"
-              style={{ width: `${(currentStep / steps.length) * 100}%` }}
+    <ClientPageShell>
+      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_360px]">
+        <div className="grid min-w-0 gap-5">
+          {invoice.escrow_address ? (
+            <EscrowReview
+              escrowAddress={invoice.escrow_address}
+              currency={invoice.currency || "USDC"}
+              senderName={invoice.workspace_name}
+              onProgress={onProgress}
             />
-          </div>
-          <div className="grid gap-4">
-            {steps.map((step, i) => (
-              <div key={step.label} className="flex gap-4">
-                <div className="flex flex-col items-center gap-1">
-                  <div className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-[0.72rem] font-bold ${
-                    step.done
-                      ? "border-[var(--accent)] bg-[rgba(201,255,96,.12)] text-[var(--accent)]"
-                      : step.active
-                      ? "border-[var(--accent)] bg-transparent text-[var(--accent)]"
-                      : "border-white/12 bg-white/3 text-[var(--muted-2)]"
-                  }`}>
-                    {step.done ? "✓" : i + 1}
-                  </div>
-                  {i < steps.length - 1 && (
-                    <div className={`w-px flex-1 ${step.done ? "bg-[var(--accent)] opacity-30" : "bg-white/8"}`} style={{ minHeight: 16 }} />
-                  )}
-                </div>
-                <div className="pb-2">
-                  <div className={`text-[0.88rem] font-semibold ${step.done || step.active ? "text-[var(--text)]" : "text-[var(--muted)]"}`}>
-                    {step.label}
-                    {step.active && <span className="ml-2 rounded-full bg-[rgba(201,255,96,.12)] px-2 py-0.5 text-[0.68rem] font-bold text-[var(--accent)]">Now</span>}
-                  </div>
-                  <div className="text-[0.78rem] text-[var(--muted)]">{step.detail}</div>
-                </div>
-              </div>
-            ))}
-          </div>
+          ) : null}
+          <InvoiceSummary
+            invoice={invoice}
+            status={invoiceStatusPill(chain && chain.total > 0 && chain.released === chain.total ? "Completed" : invoice.status)}
+          />
         </div>
 
-        {/* Milestones */}
-        {milestones.length > 0 && (
-          <div className="rounded-[24px] border border-white/8 bg-[linear-gradient(180deg,rgba(14,25,18,.88),rgba(10,18,13,.82))] p-6">
-            <h2 className="mb-4 text-base font-bold">Milestones</h2>
-            <div className="grid gap-2">
-              {milestones.map((m: any, i: number) => (
-                <div key={i} className="flex items-center justify-between rounded-xl border border-white/8 bg-white/3 px-4 py-3">
-                  <span className="text-[0.88rem] text-[var(--muted)]">{m.title || `Milestone ${i + 1}`}</span>
-                  <span className="font-semibold">{m.amount} {invoice.currency}</span>
-                </div>
-              ))}
+        <div className="grid gap-5 lg:sticky lg:top-6">
+          <Card className="p-6">
+            <div className="flex items-baseline justify-between gap-3">
+              <Eyebrow>Progress</Eyebrow>
+              <span className="num text-[0.78rem] text-[#8d9a92]">
+                {doneCount} of {stages.length}
+              </span>
             </div>
-          </div>
-        )}
+            <div className="mt-3 h-1 overflow-hidden rounded-full bg-white/[0.06]" aria-hidden>
+              <div className="h-full rounded-full bg-[var(--accent)] transition-[width] duration-700" style={{ width: `${(doneCount / stages.length) * 100}%` }} />
+            </div>
+            <ol className="mt-5 grid">
+              {stages.map((s, i) => (
+                <li key={s.label} className="relative flex gap-3.5 pb-5 last:pb-0">
+                  {i < stages.length - 1 ? (
+                    <span className={`absolute left-[11px] top-7 h-[calc(100%-1.5rem)] w-px ${s.done ? "bg-[rgba(201,255,96,.35)]" : "bg-white/[0.08]"}`} aria-hidden />
+                  ) : null}
+                  <span
+                    className={
+                      "relative flex size-6 shrink-0 items-center justify-center rounded-full border text-[0.7rem] font-semibold " +
+                      (s.done
+                        ? "border-transparent bg-[var(--accent)] text-[#08100b]"
+                        : s.current
+                          ? "border-[rgba(201,255,96,.5)] bg-[#0c1610] text-[var(--accent)]"
+                          : "border-white/[0.1] bg-[#0c1610] text-[#6f7d74]")
+                    }
+                    aria-hidden
+                  >
+                    {s.done ? <Check className="size-3.5" strokeWidth={3} /> : i + 1}
+                  </span>
+                  <div className="min-w-0">
+                    <div className={`flex flex-wrap items-center gap-2 text-[0.9rem] ${s.done || s.current ? "text-[#e4ebe4]" : "text-[#8d9a92]"}`}>
+                      {s.label}
+                      {s.current ? (
+                        <span className="rounded-full bg-[rgba(201,255,96,.1)] px-2 py-0.5 text-[0.66rem] font-semibold uppercase tracking-[0.1em] text-[var(--accent)]">
+                          Now
+                        </span>
+                      ) : null}
+                      <span className="sr-only">{s.done ? "(done)" : s.current ? "(current step)" : ""}</span>
+                    </div>
+                    <p className="mt-0.5 text-[0.8rem] leading-5 text-[#7d8a82]">{s.detail}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
 
-        {/* Escrow info */}
-        {invoice.escrow_address && (
-          <div className="rounded-[24px] border border-[var(--line)] bg-[rgba(201,255,96,.04)] p-6">
-            <div className="mb-1 text-[0.72rem] font-bold uppercase tracking-[0.1em] text-[var(--accent)]">On-chain escrow</div>
-            <div className="mb-3 break-all font-mono text-[0.82rem] text-[var(--accent)]">{invoice.escrow_address}</div>
-            <a
-              href={`https://testnet.arcscan.app/address/${invoice.escrow_address}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[0.82rem] font-semibold text-[var(--accent)] underline underline-offset-2"
-            >
-              View on Arc Explorer ↗
-            </a>
-          </div>
-        )}
+            {!paid ? (
+              <Link
+                href={`/pay/${invoiceId}`}
+                className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-[14px] bg-[var(--accent)] px-5 text-[0.95rem] font-semibold text-[#08100b] shadow-[0_8px_30px_rgba(201,255,96,.18)] transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(201,255,96,.6)]"
+              >
+                Pay {formatMoney(invoice.amount || 0)} {invoice.currency || "USDC"}
+              </Link>
+            ) : null}
+          </Card>
 
-        {/* Pay CTA if unpaid */}
-        {!isPaid && (
-          <Link
-            href={`/pay/${invoiceId}`}
-            className="block w-full rounded-[20px] bg-[var(--accent)] px-6 py-4 text-center text-[1rem] font-bold text-[#08100b] transition hover:-translate-y-px"
-          >
-            Pay {Number(invoice.amount || 0).toLocaleString()} {invoice.currency}
-          </Link>
-        )}
-
-        <p className="text-center text-[0.75rem] text-[var(--muted)]">
-          Powered by Stablelane &middot; Stablecoin invoicing on Arc testnet
-        </p>
+        </div>
       </div>
-    </div>
+    </ClientPageShell>
   );
 }

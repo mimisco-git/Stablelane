@@ -366,7 +366,7 @@ export function EscrowTransactionPanel({
           <div className="flex items-center justify-between gap-3">
             <span className="break-all font-mono text-[0.82rem] text-[var(--accent)]">{escrowAddress}</span>
             <Link
-              href={`https://testnet.arcscan.app/address/${escrowAddress}`}
+              href={`https://explorer.testnet.arc.io/address/${escrowAddress}`}
               target="_blank"
               rel="noopener noreferrer"
               className="shrink-0 text-[0.78rem] font-semibold text-[var(--accent)]"

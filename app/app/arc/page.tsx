@@ -22,7 +22,7 @@ export default function ArcPage() {
         <div className="grid gap-3 sm:grid-cols-3">
           {[
             { label: "Chain ID", value: "5042002", note: "Arc testnet" },
-            { label: "RPC", value: "rpc.testnet.arc.network", note: "Public endpoint" },
+            { label: "RPC", value: "rpc.testnet.arc.io", note: "Public endpoint" },
             { label: "Gas token", value: "USDC", note: "6 decimals, ERC-20" },
           ].map((item) => (
             <div key={item.label} className="surface p-4">
@@ -38,7 +38,7 @@ export default function ArcPage() {
           <h2 className="mb-4 text-base font-bold tracking-normal">Arc resources</h2>
           <div className="grid gap-3 sm:grid-cols-2">
             {[
-              { label: "Arc Explorer", url: "https://testnet.arcscan.app", detail: "View transactions, contracts, and wallet activity" },
+              { label: "Arc Explorer", url: "https://explorer.testnet.arc.io", detail: "View transactions, contracts, and wallet activity" },
               { label: "Circle Faucet", url: "https://faucet.circle.com", detail: "Get testnet USDC and EURC for testing" },
               { label: "Arc Docs", url: "https://docs.arc.network", detail: "Developer documentation and contract addresses" },
               { label: "Arc Community", url: "https://arc.network/community", detail: "Discord, forum, and builder resources" },

@@ -13,15 +13,15 @@ select pg_temp.expect(not (public.get_public_invoice('a1a1a1a1-0000-0000-0000-00
 select pg_temp.expect(not (public.get_public_invoice('a1a1a1a1-0000-0000-0000-000000000001') ? 'splits'), 'public invoice hides splits');
 select pg_temp.expect(public.get_public_invoice('00000000-0000-0000-0000-000000000000') is null, 'unknown invoice id returns null');
 select pg_temp.expect((public.get_client_portal('11111111-0000-0000-0000-000000000001') -> 'client' ->> 'client_name') = 'Acme', 'anon reads client portal');
-select pg_temp.expect(jsonb_array_length(public.get_client_portal('11111111-0000-0000-0000-000000000001') -> 'invoices') = 1, 'portal lists only that client''s invoices');
+select pg_temp.expect(jsonb_array_length(public.get_client_portal('11111111-0000-0000-0000-000000000001') -> 'invoices') = 1, 'portal lists only that client''s sent invoices (no drafts)');
 select pg_temp.expect(public.get_client_portal('33333333-0000-0000-0000-000000000003') is null, 'unowned (ambiguous) client portal is hidden');
 select pg_temp.expect((select count(*) from public.clients) = 0, 'anon cannot list clients');
 reset role;
-select pg_temp.expect((select sum(amount) from public.invoice_drafts) = 1400, 'anon update changed nothing');
+select pg_temp.expect((select sum(amount) from public.invoice_drafts) = 1600, 'anon update changed nothing');
 
 -- ── Alice, signed in ───────────────────────────────────────────────────────
 set role authenticated; select set_config('request.jwt.claim.sub', 'aaaaaaaa-0000-0000-0000-000000000001', false);
-select pg_temp.expect((select count(*) from public.invoice_drafts) = 1, 'alice sees only her invoice');
+select pg_temp.expect((select count(*) from public.invoice_drafts) = 2 and not exists (select 1 from public.invoice_drafts where owner_id <> 'aaaaaaaa-0000-0000-0000-000000000001'), 'alice sees only her invoices');
 select pg_temp.expect((select count(*) from public.clients) = 1, 'alice sees only her client');
 select pg_temp.expect((select client_name from public.clients) = 'Acme', 'backfill gave Acme to alice');
 update public.invoice_drafts set amount = 1 where id = 'b2b2b2b2-0000-0000-0000-000000000002';

@@ -33,7 +33,7 @@ function shortAddr(a: string) { return `${a.slice(0, 8)}...${a.slice(-6)}`; }
 function shortHash(h: string) { return `${h.slice(0, 10)}...`; }
 
 function getPublicClient() {
-  return createPublicClient({ chain: arcTestnet, transport: http("https://rpc.testnet.arc.network") });
+  return createPublicClient({ chain: arcTestnet, transport: http("https://rpc.testnet.arc.io") });
 }
 
 export function EscrowMini() {
@@ -278,9 +278,9 @@ export function EscrowMini() {
                   </span>
                 </div>
                 <div className="mb-3 grid gap-2 surface-inset p-3 text-[0.78rem] text-[var(--muted)]">
-                  <div className="flex justify-between"><span>Escrow</span><a href={`https://testnet.arcscan.app/address/${r.escrowAddress}`} target="_blank" rel="noopener noreferrer" className="font-mono text-[var(--accent)]">{shortAddr(r.escrowAddress)} ↗</a></div>
+                  <div className="flex justify-between"><span>Escrow</span><a href={`https://explorer.testnet.arc.io/address/${r.escrowAddress}`} target="_blank" rel="noopener noreferrer" className="font-mono text-[var(--accent)]">{shortAddr(r.escrowAddress)} ↗</a></div>
                   <div className="flex justify-between"><span>Created</span><span>{new Date(r.createdAt).toLocaleDateString()}</span></div>
-                  {r.releaseTx && <div className="flex justify-between"><span>Release tx</span><a href={`https://testnet.arcscan.app/tx/${r.releaseTx}`} target="_blank" rel="noopener noreferrer" className="font-mono text-[var(--accent)]">{shortHash(r.releaseTx)} ↗</a></div>}
+                  {r.releaseTx && <div className="flex justify-between"><span>Release tx</span><a href={`https://explorer.testnet.arc.io/tx/${r.releaseTx}`} target="_blank" rel="noopener noreferrer" className="font-mono text-[var(--accent)]">{shortHash(r.releaseTx)} ↗</a></div>}
                 </div>
                 {r.status === "funded" && (
                   <button onClick={() => releaseEscrow(r)} disabled={loading} className="w-full rounded-xl border border-[var(--line)] bg-[rgba(201,255,96,.08)] px-4 py-3 text-[0.88rem] font-bold text-[var(--accent)] transition hover:bg-[rgba(201,255,96,.12)] disabled:opacity-50">

@@ -2,8 +2,18 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { getSupabaseBrowserClient } from "@/lib/supabase-client";
 import type { RemoteInvoiceDraftRow } from "@/lib/types";
+import {
+  Card,
+  ClientPageShell,
+  Eyebrow,
+  StatePanel,
+  formatDate,
+  formatMoney,
+  invoiceStatusPill,
+} from "@/components/client/client-ui";
 
 type ClientInfo = {
   id: string;
@@ -13,17 +23,19 @@ type ClientInfo = {
   notes: string | null;
 };
 
-function StatusBadge({ status }: { status: string }) {
-  const tone =
-    status === "Completed" ? "bg-[rgba(103,213,138,.12)] text-[var(--accent-2)]"
-    : status === "In escrow" ? "bg-[rgba(201,255,96,.12)] text-[var(--accent)]"
-    : status === "Sent" ? "bg-[rgba(216,196,139,.12)] text-[var(--accent-3)]"
-    : "bg-white/5 text-[var(--muted)]";
-  return (
-    <span className={`rounded-full px-3 py-1 text-[0.72rem] font-bold uppercase tracking-[0.08em] ${tone}`}>
-      {status}
-    </span>
-  );
+type Totals = Record<string, { due: number; escrow: number; paid: number }>;
+
+function totalsByCurrency(invoices: RemoteInvoiceDraftRow[]): Totals {
+  const out: Totals = {};
+  for (const inv of invoices) {
+    const cur = inv.currency || "USDC";
+    const t = (out[cur] ||= { due: 0, escrow: 0, paid: 0 });
+    const amount = Number(inv.amount || 0);
+    if (inv.status === "Completed") t.paid += amount;
+    else if (inv.status === "In escrow") t.escrow += amount;
+    else t.due += amount;
+  }
+  return out;
 }
 
 export function ClientPortalView({ clientId }: { clientId: string }) {
@@ -34,157 +46,156 @@ export function ClientPortalView({ clientId }: { clientId: string }) {
 
   useEffect(() => {
     load();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [clientId]);
 
   async function load() {
     const supabase = getSupabaseBrowserClient();
-    if (!supabase) { setLoading(false); return; }
+    if (!supabase) {
+      setNotFound(true);
+      setLoading(false);
+      return;
+    }
 
-    // Public, read-only lookup of one client and their invoices (limited fields).
+    // Public, read-only lookup of one client and their sent invoices (limited fields).
     const { data } = await supabase.rpc("get_client_portal", { p_client_id: clientId });
     const portal = data as { client: ClientInfo; invoices: RemoteInvoiceDraftRow[] } | null;
 
-    if (!portal?.client) { setNotFound(true); setLoading(false); return; }
+    if (!portal?.client) {
+      setNotFound(true);
+      setLoading(false);
+      return;
+    }
     setClient(portal.client);
-    setInvoices(portal.invoices || []);
+    // Drafts are filtered in the database too; this is a second guard.
+    setInvoices((portal.invoices || []).filter((inv) => inv.status !== "Draft"));
     setLoading(false);
   }
 
-  const totalValue = invoices.reduce((sum, inv) => sum + Number(inv.amount || 0), 0);
-  const inEscrow = invoices.filter((inv) => inv.status === "In escrow").reduce((sum, inv) => sum + Number(inv.amount || 0), 0);
-  const completed = invoices.filter((inv) => inv.status === "Completed").reduce((sum, inv) => sum + Number(inv.amount || 0), 0);
-
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center">
-        <div className="text-center">
-          <div className="mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-2 border-[var(--accent)] border-t-transparent" />
-          <p className="text-[0.9rem] text-[var(--muted)]">Loading client portal...</p>
-        </div>
-      </div>
+      <ClientPageShell wide>
+        <StatePanel tone="loading" title="Loading your invoices" detail="Fetching everything shared with you." />
+      </ClientPageShell>
     );
   }
 
   if (notFound || !client) {
     return (
-      <div className="flex min-h-screen items-center justify-center px-4">
-        <div className="text-center">
-          <div className="mb-4 text-5xl opacity-20">◈</div>
-          <h1 className="mb-2 font-[family-name:var(--font-cormorant)] text-3xl">Client not found</h1>
-          <p className="text-[var(--muted)]">This client portal link may be invalid.</p>
-        </div>
-      </div>
+      <ClientPageShell wide>
+        <StatePanel
+          tone="empty"
+          title="We couldn't find this page"
+          detail="The link may be incomplete or no longer shared. Ask the sender for a fresh link."
+        />
+      </ClientPageShell>
     );
   }
 
+  const totals = totalsByCurrency(invoices);
+  const currencies = Object.keys(totals);
+  const from = invoices.find((i) => i.workspace_name)?.workspace_name;
+  const open = invoices.filter((i) => i.status !== "In escrow" && i.status !== "Completed");
+
   return (
-    <div className="min-h-screen px-4 py-12">
-      {/* Nav */}
-      <div className="mx-auto mb-8 flex max-w-3xl items-center justify-between">
-        <span className="font-[family-name:var(--font-cormorant)] text-xl font-semibold">
-          Stablelane<span className="text-[var(--accent)]">.</span>
-        </span>
-        <span className="rounded-full border border-white/8 bg-white/3 px-3 py-1.5 text-[0.75rem] font-bold text-[var(--muted)]">
-          Client portal
-        </span>
-      </div>
-
-      <div className="mx-auto max-w-3xl">
-        {/* Client card */}
-        <div className="mb-6 rounded-[24px] border border-white/8 bg-[linear-gradient(180deg,rgba(14,25,18,.92),rgba(10,18,13,.88))] p-6 shadow-[0_28px_90px_rgba(0,0,0,.38)]">
-          <div className="mb-5 flex items-start justify-between gap-4">
-            <div>
-              <div className="mb-1 text-[0.72rem] font-bold uppercase tracking-[0.1em] text-[var(--muted-2)]">Client</div>
-              <h1 className="font-[family-name:var(--font-cormorant)] text-4xl tracking-[-0.04em]">{client.client_name}</h1>
-              <p className="text-[0.88rem] text-[var(--muted)]">{client.client_email}</p>
-            </div>
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[var(--line)] bg-[rgba(201,255,96,.08)] text-2xl font-bold text-[var(--accent)]">
-              {client.client_name.charAt(0).toUpperCase()}
-            </div>
-          </div>
-
-          {/* Summary stats */}
-          <div className="grid gap-3 sm:grid-cols-3">
-            {[
-              { label: "Total invoiced", value: `${totalValue.toLocaleString("en-US", { maximumFractionDigits: 0 })} USDC` },
-              { label: "In escrow", value: `${inEscrow.toLocaleString("en-US", { maximumFractionDigits: 0 })} USDC` },
-              { label: "Settled", value: `${completed.toLocaleString("en-US", { maximumFractionDigits: 0 })} USDC` },
-            ].map((s) => (
-              <div key={s.label} className="rounded-2xl border border-white/8 bg-white/3 px-4 py-3">
-                <div className="text-[0.7rem] font-bold uppercase tracking-[0.08em] text-[var(--muted-2)]">{s.label}</div>
-                <div className="font-[family-name:var(--font-cormorant)] text-[1.5rem] tracking-[-0.04em] text-[var(--accent)]">{s.value}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Invoices */}
-        <div className="rounded-[24px] border border-white/8 bg-[linear-gradient(180deg,rgba(14,25,18,.88),rgba(10,18,13,.82))] p-6">
-          <h2 className="mb-4 text-base font-bold">All invoices</h2>
-          {invoices.length === 0 ? (
-            <p className="text-[0.88rem] text-[var(--muted)]">No invoices yet for this client.</p>
-          ) : (
-            <div className="grid gap-3">
-              {invoices.map((inv) => (
-                <div key={inv.id} className="rounded-2xl border border-white/8 bg-white/3 p-4">
-                  <div className="mb-2 flex flex-wrap items-start justify-between gap-3">
-                    <div>
-                      <div className="font-semibold">{inv.title}</div>
-                      <div className="text-[0.8rem] text-[var(--muted)]">
-                        {new Date(inv.created_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
-                        {inv.due_date && ` · Due ${inv.due_date}`}
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <span className="font-semibold">{Number(inv.amount || 0).toLocaleString()} {inv.currency}</span>
-                      <StatusBadge status={inv.status} />
-                    </div>
-                  </div>
-                  {inv.description && (
-                    <p className="mb-3 text-[0.82rem] leading-6 text-[var(--muted)]">{inv.description}</p>
-                  )}
-                  {Array.isArray(inv.milestones) && inv.milestones.length > 0 && (
-                    <div className="grid gap-1.5">
-                      {inv.milestones.map((m: any, i: number) => (
-                        <div key={i} className="flex items-center justify-between rounded-lg border border-white/8 bg-white/3 px-3 py-2 text-[0.8rem]">
-                          <span className="text-[var(--muted)]">{m.title || `Milestone ${i + 1}`}</span>
-                          <span className="font-semibold">{m.amount} {inv.currency}</span>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                  {(inv.status === "Draft" || inv.status === "Sent") && (
-                    <div className="mt-3">
-                      <Link
-                        href={`/pay/${inv.id}`}
-                        className="inline-flex rounded-xl bg-[var(--accent)] px-4 py-2.5 text-[0.85rem] font-bold text-[#08100b] transition hover:-translate-y-px"
-                      >
-                        Pay invoice
-                      </Link>
-                    </div>
-                  )}
-                  {inv.escrow_address && (
-                    <div className="mt-3">
-                      <a
-                        href={`https://testnet.arcscan.app/address/${inv.escrow_address}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[0.78rem] text-[var(--accent)] underline underline-offset-2"
-                      >
-                        View escrow on Arc ↗
-                      </a>
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-
-        <p className="mt-6 text-center text-[0.75rem] text-[var(--muted)]">
-          Powered by Stablelane · Stablecoin revenue on Arc testnet
+    <ClientPageShell wide>
+      <div className="mb-8">
+        <Eyebrow>{from ? `Invoices from ${from}` : "Your invoices"}</Eyebrow>
+        <h1 className="mt-2 font-display text-[clamp(2.2rem,5vw,3rem)] leading-[1] tracking-[-0.04em] text-[#f1f5ef]">{client.client_name}</h1>
+        <p className="mt-3 text-[0.95rem] text-[#8d9a92]">
+          {open.length > 0
+            ? `${open.length} ${open.length === 1 ? "invoice is" : "invoices are"} waiting for payment.`
+            : invoices.length > 0
+              ? "You're all caught up. Nothing is waiting for payment."
+              : "Nothing has been shared with you yet."}
         </p>
       </div>
-    </div>
+
+      {currencies.length > 0 ? (
+        <div className="mb-5 grid gap-3 sm:grid-cols-3">
+          <Total label="Awaiting payment" totals={totals} pick="due" highlight />
+          <Total label="Held in escrow" totals={totals} pick="escrow" />
+          <Total label="Paid" totals={totals} pick="paid" />
+        </div>
+      ) : null}
+
+      <Card className="overflow-hidden">
+        <div className="border-b border-white/[0.06] px-6 py-4">
+          <h2 className="text-[1rem] font-semibold text-[#f1f5ef]">All invoices</h2>
+        </div>
+        {invoices.length === 0 ? (
+          <p className="px-6 py-10 text-center text-[0.9rem] text-[#8d9a92]">No invoices yet. They'll appear here as soon as they're sent.</p>
+        ) : (
+          <ul>
+            {invoices.map((inv) => {
+              const payable = inv.status !== "In escrow" && inv.status !== "Completed";
+              const due = formatDate(inv.due_date);
+              return (
+                <li key={inv.id} className="flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-white/[0.05] px-6 py-4 last:border-0">
+                  <div className="min-w-0 flex-1 basis-56">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <span className="truncate text-[0.95rem] text-[#e4ebe4]">{inv.title || "Invoice"}</span>
+                      {invoiceStatusPill(inv.status)}
+                    </div>
+                    <div className="mt-1 text-[0.8rem] text-[#7d8a82]">
+                      {due ? `Due ${due}` : `Issued ${formatDate(inv.created_at) ?? ""}`}
+                      {inv.reference ? <span className="num"> · {inv.reference}</span> : null}
+                    </div>
+                  </div>
+                  <div className="num whitespace-nowrap text-[1rem] text-[#f1f5ef]">
+                    {formatMoney(Number(inv.amount || 0))} <span className="text-[0.78rem] text-[#8d9a92]">{inv.currency || "USDC"}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    {payable ? (
+                      <Link
+                        href={`/pay/${inv.id}`}
+                        className="inline-flex h-9 items-center gap-1.5 rounded-[10px] bg-[var(--accent)] px-3.5 text-[0.84rem] font-semibold text-[#08100b] transition hover:brightness-105"
+                      >
+                        Pay <ArrowRight className="size-3.5" aria-hidden />
+                      </Link>
+                    ) : null}
+                    <Link
+                      href={`/invoice/${inv.id}`}
+                      className="inline-flex h-9 items-center gap-1.5 rounded-[10px] border border-white/[0.08] bg-white/[0.03] px-3.5 text-[0.84rem] text-[#e4ebe4] transition hover:border-white/[0.14]"
+                    >
+                      {inv.status === "In escrow" ? "Review milestones" : "Details"}
+                    </Link>
+                    {inv.escrow_address ? (
+                      <a
+                        href={`https://explorer.testnet.arc.io/address/${inv.escrow_address}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex size-9 items-center justify-center rounded-[10px] border border-white/[0.08] bg-white/[0.03] text-[#8d9a92] transition hover:text-[var(--accent)]"
+                        aria-label={`View escrow for ${inv.title || "invoice"} on Arc explorer`}
+                      >
+                        <ArrowUpRight className="size-4" aria-hidden />
+                      </a>
+                    ) : null}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </Card>
+    </ClientPageShell>
+  );
+}
+
+function Total({ label, totals, pick, highlight }: { label: string; totals: Totals; pick: "due" | "escrow" | "paid"; highlight?: boolean }) {
+  const rows = Object.entries(totals).filter(([, t]) => t[pick] > 0);
+  return (
+    <Card className="p-5">
+      <div className="text-[0.75rem] text-[#7d8a82]">{label}</div>
+      {rows.length === 0 ? (
+        <div className="num mt-2 text-[1.5rem] leading-none text-[#4c5951]">—</div>
+      ) : (
+        rows.map(([cur, t]) => (
+          <div key={cur} className={`num mt-2 text-[1.5rem] leading-none ${highlight ? "text-[var(--accent)]" : "text-[#f1f5ef]"}`}>
+            {formatMoney(t[pick])} <span className="text-[0.8rem] text-[#8d9a92]">{cur}</span>
+          </div>
+        ))
+      )}
+    </Card>
   );
 }

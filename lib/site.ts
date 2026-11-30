@@ -8,10 +8,10 @@ export const siteConfig = {
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   arc: {
     rpcUrl:
-      process.env.NEXT_PUBLIC_ARC_RPC_URL || "https://rpc.testnet.arc.network",
+      process.env.NEXT_PUBLIC_ARC_RPC_URL || "https://rpc.testnet.arc.io",
     chainId: Number(process.env.NEXT_PUBLIC_ARC_CHAIN_ID || 5042002),
     explorerUrl:
-      process.env.NEXT_PUBLIC_ARC_EXPLORER_URL || "https://testnet.arcscan.app",
+      process.env.NEXT_PUBLIC_ARC_EXPLORER_URL || "https://explorer.testnet.arc.io",
     gasToken: process.env.NEXT_PUBLIC_ARC_GAS_TOKEN || "USDC",
   },
   supabase: {

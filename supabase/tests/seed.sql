@@ -13,6 +13,7 @@ insert into public.clients (id, workspace_name, client_name, client_email) value
   ('11111111-0000-0000-0000-000000000001','Alice Studio','Acme','acme@example.com'),
   ('22222222-0000-0000-0000-000000000002','Bob Labs','Globex','globex@example.com'),
   ('33333333-0000-0000-0000-000000000003','Twin Co','Ambiguous','amb@example.com');
-insert into public.invoice_drafts (id, owner_id, title, client_name, amount, client_id, splits) values
-  ('a1a1a1a1-0000-0000-0000-000000000001','aaaaaaaa-0000-0000-0000-000000000001','Alice site','Acme',500,'11111111-0000-0000-0000-000000000001','[{"wallet":"0xsecret"}]'),
-  ('b2b2b2b2-0000-0000-0000-000000000002','bbbbbbbb-0000-0000-0000-000000000002','Bob app','Globex',900,'22222222-0000-0000-0000-000000000002','[]');
+insert into public.invoice_drafts (id, owner_id, title, client_name, amount, client_id, splits, status) values
+  ('a1a1a1a1-0000-0000-0000-000000000001','aaaaaaaa-0000-0000-0000-000000000001','Alice site','Acme',500,'11111111-0000-0000-0000-000000000001','[{"wallet":"0xsecret"}]','Sent'),
+  ('a3a3a3a3-0000-0000-0000-000000000003','aaaaaaaa-0000-0000-0000-000000000001','Alice draft','Acme',200,'11111111-0000-0000-0000-000000000001','[]','Draft'),
+  ('b2b2b2b2-0000-0000-0000-000000000002','bbbbbbbb-0000-0000-0000-000000000002','Bob app','Globex',900,'22222222-0000-0000-0000-000000000002','[]','Sent');

@@ -45,7 +45,7 @@ export function SavingsPot() {
 
   async function fetchBalance(address: string) {
     try {
-      const client = createPublicClient({ chain: arcTestnet, transport: http("https://rpc.testnet.arc.network") });
+      const client = createPublicClient({ chain: arcTestnet, transport: http("https://rpc.testnet.arc.io") });
       const raw = await client.readContract({
         address: USDC_ADDRESS, abi: USDC_ABI, functionName: "balanceOf",
         args: [address as `0x${string}`],

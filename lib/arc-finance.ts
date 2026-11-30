@@ -1,8 +1,8 @@
 export const arcTestnetFinance = {
   networkName: "Arc Testnet",
   chainId: 5042002,
-  rpcUrl: "https://rpc.testnet.arc.network",
-  explorerUrl: "https://testnet.arcscan.app",
+  rpcUrl: "https://rpc.testnet.arc.io",
+  explorerUrl: "https://explorer.testnet.arc.io",
   faucetUrl: "https://faucet.circle.com",
   gasToken: {
     symbol: "USDC",

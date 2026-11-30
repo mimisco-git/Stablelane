@@ -24,7 +24,7 @@ export function ArcFaucetGuide({ walletAddress, compact = false }: Props) {
     try {
       const client = createPublicClient({
         chain: arcTestnet,
-        transport: http("https://rpc.testnet.arc.network"),
+        transport: http("https://rpc.testnet.arc.io"),
       });
       const raw = await client.readContract({
         address: USDC_ADDRESS,
