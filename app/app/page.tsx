@@ -105,7 +105,7 @@ export default function AppOverviewPage() {
         <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {flow.map(({ title, detail, icon: Icon }, i) => (
             <li key={title} className="surface-inset relative flex items-center gap-3 p-4">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-[rgba(201,255,96,.18)] bg-[rgba(201,255,96,.06)]">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-[rgba(208,251,103,.18)] bg-[rgba(208,251,103,.06)]">
                 <Icon className="size-[18px] text-[var(--accent)]" strokeWidth={1.75} />
               </span>
               <span className="min-w-0">

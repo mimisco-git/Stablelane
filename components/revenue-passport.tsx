@@ -142,14 +142,14 @@ export function RevenuePassport() {
     <div className="grid gap-4">
       {/* Main passport card */}
       <div className="relative overflow-hidden rounded-[28px] border border-[var(--line)] bg-[linear-gradient(135deg,rgba(14,25,18,.96),rgba(10,18,13,.92))] p-8 shadow-[0_28px_90px_rgba(0,0,0,.5)]">
-        <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(201,255,96,.1),transparent_70%)]" />
-        <div className="pointer-events-none absolute -bottom-16 -left-16 h-48 w-48 rounded-full bg-[radial-gradient(circle,rgba(103,213,138,.08),transparent_70%)]" />
+        <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(208,251,103,.1),transparent_70%)]" />
+        <div className="pointer-events-none absolute -bottom-16 -left-16 h-48 w-48 rounded-full bg-[radial-gradient(circle,rgba(86,214,139,.08),transparent_70%)]" />
 
         <div className="relative">
           <div className="mb-8 flex flex-wrap items-start justify-between gap-4">
             <div>
               <div className="mb-2 flex items-center gap-3">
-                <span className="rounded-full border border-[var(--line)] bg-[rgba(201,255,96,.1)] px-3 py-1.5 text-[0.72rem] font-bold uppercase tracking-[0.1em] text-[var(--accent)]">Revenue Passport</span>
+                <span className="rounded-full border border-[var(--line)] bg-[rgba(208,251,103,.1)] px-3 py-1.5 text-[0.72rem] font-bold uppercase tracking-[0.1em] text-[var(--accent)]">Revenue Passport</span>
                 <span className="text-[0.72rem] text-[var(--muted-2)]">Arc testnet</span>
               </div>
               <h2 className="mb-1 font-[family-name:var(--font-cormorant)] text-[3rem] tracking-[-0.05em]">{data.workspaceName}</h2>

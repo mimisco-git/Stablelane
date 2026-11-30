@@ -58,7 +58,7 @@ export function ReleaseQueue() {
               <li key={item.id}>
                 <Link
                   href={`/app/invoices/${item.id}`}
-                  className="flex items-center justify-between gap-3 rounded-[12px] border border-[rgba(201,255,96,.14)] bg-[rgba(201,255,96,.035)] px-3.5 py-3 transition hover:bg-[rgba(201,255,96,.06)]"
+                  className="flex items-center justify-between gap-3 rounded-[12px] border border-[rgba(208,251,103,.14)] bg-[rgba(208,251,103,.035)] px-3.5 py-3 transition hover:bg-[rgba(208,251,103,.06)]"
                 >
                   <span className="min-w-0">
                     <span className="block truncate text-[0.86rem] font-medium text-[#eef3ee]">{item.title}</span>

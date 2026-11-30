@@ -72,7 +72,7 @@ export function AppEntryPanel() {
   return (
     <div className="mx-auto w-full max-w-[560px]">
       <Link href="/" className="mb-10 inline-flex items-center gap-2.5">
-<BrandLockup size={48} textClassName="text-[1.3rem]" />
+<BrandLockup size={28} />
       </Link>
 
       <h1 className="font-display text-[clamp(2.2rem,5vw,2.9rem)] leading-[1] tracking-[-0.04em] text-[#f1f5ef]">
@@ -145,7 +145,7 @@ function Choice({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="group flex w-full items-start gap-4 rounded-[16px] border border-white/[0.08] bg-white/[0.025] p-5 text-left transition hover:border-[rgba(201,255,96,.3)] hover:bg-white/[0.045] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(201,255,96,.5)] disabled:cursor-wait disabled:opacity-70"
+      className="group flex w-full items-start gap-4 rounded-[16px] border border-white/[0.08] bg-white/[0.025] p-5 text-left transition hover:border-[rgba(208,251,103,.3)] hover:bg-white/[0.045] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(208,251,103,.5)] disabled:cursor-wait disabled:opacity-70"
     >
       <span className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-[12px] border border-white/[0.08] bg-[#0c1610] text-[var(--accent)] [&_svg]:size-[18px]">
         {icon}
@@ -154,7 +154,7 @@ function Choice({
         <span className="flex flex-wrap items-center gap-2">
           <span className="text-[1rem] font-semibold text-[#f1f5ef]">{title}</span>
           {badge ? (
-            <span className="rounded-full bg-[rgba(201,255,96,.1)] px-2 py-0.5 text-[0.66rem] font-semibold uppercase tracking-[0.1em] text-[var(--accent)]">
+            <span className="rounded-full bg-[rgba(208,251,103,.1)] px-2 py-0.5 text-[0.66rem] font-semibold uppercase tracking-[0.1em] text-[var(--accent)]">
               {badge}
             </span>
           ) : null}

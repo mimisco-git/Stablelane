@@ -37,7 +37,7 @@ export function DashboardLiveStats() {
       className={
         primary
           ? "inline-flex h-8 shrink-0 items-center rounded-[10px] bg-[var(--accent)] px-3.5 text-[0.8rem] font-bold text-[#08100b] transition hover:-translate-y-px"
-          : "inline-flex h-8 shrink-0 items-center rounded-[10px] border border-[rgba(201,255,96,.22)] px-3.5 text-[0.8rem] font-semibold text-[var(--accent)] transition hover:bg-[rgba(201,255,96,.08)]"
+          : "inline-flex h-8 shrink-0 items-center rounded-[10px] border border-[rgba(208,251,103,.22)] px-3.5 text-[0.8rem] font-semibold text-[var(--accent)] transition hover:bg-[rgba(208,251,103,.08)]"
       }
     >
       {label}
@@ -49,7 +49,7 @@ export function DashboardLiveStats() {
       className={
         "flex flex-wrap items-center justify-between gap-3 rounded-[14px] border px-4 py-3 " +
         (highlight
-          ? "border-[rgba(201,255,96,.16)] bg-[rgba(201,255,96,.045)]"
+          ? "border-[rgba(208,251,103,.16)] bg-[rgba(208,251,103,.045)]"
           : "border-white/[0.07] bg-white/[0.02]")
       }
     >

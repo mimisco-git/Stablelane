@@ -118,7 +118,7 @@ export function OnboardingChecklist() {
             <div className="text-[0.72rem] font-bold uppercase tracking-[0.1em] text-[var(--accent)]">
               Getting started
             </div>
-            <div className="rounded-full bg-[rgba(201,255,96,.12)] px-2 py-0.5 text-[0.68rem] font-bold text-[var(--accent)]">
+            <div className="rounded-full bg-[rgba(208,251,103,.12)] px-2 py-0.5 text-[0.68rem] font-bold text-[var(--accent)]">
               {doneCount}/{steps.length}
             </div>
           </div>
@@ -155,12 +155,12 @@ export function OnboardingChecklist() {
             {/* Checkmark */}
             <div className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${
               step.done
-                ? "border-[var(--accent)] bg-[rgba(201,255,96,.15)]"
+                ? "border-[var(--accent)] bg-[rgba(208,251,103,.15)]"
                 : "border-white/15 bg-white/5"
             }`}>
               {step.done && (
                 <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
-                  <path d="M2 5l2.5 2.5L8 2.5" stroke="#c9ff60" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M2 5l2.5 2.5L8 2.5" stroke="#d0fb67" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               )}
             </div>

@@ -147,7 +147,7 @@ export function RecurringInvoices() {
           { label: "Due this week", value: dueCount, highlight: dueCount > 0 },
           { label: "Total generated", value: schedules.reduce((sum, s) => sum + s.generatedCount, 0) },
         ].map((s) => (
-          <div key={s.label} className={`rounded-[18px] border p-4 ${s.highlight ? "border-[var(--line)] bg-[rgba(201,255,96,.06)]" : "border-white/8 bg-white/3"}`}>
+          <div key={s.label} className={`rounded-[18px] border p-4 ${s.highlight ? "border-[var(--line)] bg-[rgba(208,251,103,.06)]" : "border-white/8 bg-white/3"}`}>
             <div className={`num font-medium leading-none text-[1.6rem] ${s.highlight ? "text-[var(--accent)]" : "text-[var(--text)]"}`}>{s.value}</div>
             <div className="text-[0.78rem] font-bold uppercase tracking-[0.08em] text-[var(--muted-2)]">{s.label}</div>
           </div>
@@ -161,13 +161,13 @@ export function RecurringInvoices() {
             const days = daysUntil(s.nextDue);
             const urgent = s.active && days <= 3;
             return (
-              <div key={s.id} className={`rounded-[20px] border p-5 ${urgent ? "border-[var(--line)] bg-[rgba(201,255,96,.04)]" : "border-white/8 bg-white/3"}`}>
+              <div key={s.id} className={`rounded-[20px] border p-5 ${urgent ? "border-[var(--line)] bg-[rgba(208,251,103,.04)]" : "border-white/8 bg-white/3"}`}>
                 <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="font-semibold">{s.name}</span>
                       {!s.active && <span className="rounded-full bg-white/5 px-2 py-0.5 text-[0.68rem] font-bold uppercase text-[var(--muted-2)]">Paused</span>}
-                      {urgent && <span className="rounded-full bg-[rgba(201,255,96,.12)] px-2 py-0.5 text-[0.68rem] font-bold uppercase text-[var(--accent)]">Due soon</span>}
+                      {urgent && <span className="rounded-full bg-[rgba(208,251,103,.12)] px-2 py-0.5 text-[0.68rem] font-bold uppercase text-[var(--accent)]">Due soon</span>}
                     </div>
                     <div className="text-[0.82rem] text-[var(--muted)]">
                       {s.clientName} · {cadenceLabel(s.cadence)} · {parseFloat(s.amount).toLocaleString()} {s.currency}
@@ -197,7 +197,7 @@ export function RecurringInvoices() {
 
       {/* Create form */}
       {creating ? (
-        <div className="rounded-[20px] border border-[var(--line)] bg-[rgba(201,255,96,.04)] p-5">
+        <div className="rounded-[20px] border border-[var(--line)] bg-[rgba(208,251,103,.04)] p-5">
           <h2 className="mb-4 text-base font-bold">New recurring schedule</h2>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="sm:col-span-2">
@@ -243,7 +243,7 @@ export function RecurringInvoices() {
       )}
 
       {message && (
-        <div className="rounded-2xl border border-[var(--line)] bg-[rgba(201,255,96,.08)] px-4 py-3 text-[0.84rem] font-semibold text-[var(--accent)]">{message}</div>
+        <div className="rounded-2xl border border-[var(--line)] bg-[rgba(208,251,103,.08)] px-4 py-3 text-[0.84rem] font-semibold text-[var(--accent)]">{message}</div>
       )}
     </div>
   );

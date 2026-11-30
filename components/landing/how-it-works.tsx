@@ -56,7 +56,7 @@ function InvoiceVisual() {
       <div className="mt-5 flex items-center gap-2 rounded-[14px] border border-white/[0.07] bg-black/20 px-3.5 py-3">
         <Link2 className="size-4 text-[#7d8a82]" />
         <span className={cn(mono, "flex-1 truncate text-[0.74rem] text-[#a9b4ad]")}>stablelane.vercel.app/pay/inv-2048</span>
-        <span className="flex items-center gap-1.5 rounded-full bg-[#c9ff60] px-3 py-1.5 text-[0.72rem] font-semibold text-[#08100b]">
+        <span className="flex items-center gap-1.5 rounded-full bg-[#d0fb67] px-3 py-1.5 text-[0.72rem] font-semibold text-[#08100b]">
           <Send className="size-3" /> Send
         </span>
       </div>
@@ -73,12 +73,12 @@ function EscrowVisual() {
           <div className={cn(mono, "mt-1 text-[0.82rem] text-[#cfd8cd]")}>0x91c2…4e0b</div>
         </div>
         <ArrowDown className="my-3 size-4 text-[#66726b]" />
-        <div className="w-full rounded-[18px] border border-[rgba(201,255,96,0.2)] bg-[rgba(201,255,96,0.05)] px-5 py-7">
-          <LockKeyhole className="mx-auto size-6 text-[#c9ff60]" strokeWidth={1.6} />
+        <div className="w-full rounded-[18px] border border-[rgba(208,251,103,0.2)] bg-[rgba(208,251,103,0.05)] px-5 py-7">
+          <LockKeyhole className="mx-auto size-6 text-[#d0fb67]" strokeWidth={1.6} />
           <div className={cn(mono, "mt-4 text-[2rem] font-medium tracking-[-0.03em] text-[#f3f7f1]")}>12,400.00</div>
           <div className="mt-1 text-[0.78rem] text-[#97a39c]">USDC locked in milestone escrow</div>
           <div className="mx-auto mt-5 flex w-fit items-center gap-2 rounded-full bg-black/30 px-3 py-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#5fd88a]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#56d68b]" />
             <span className={cn(mono, "text-[0.7rem] text-[#a9b4ad]")}>MilestoneEscrow · 0x7a3f…c91e</span>
           </div>
         </div>
@@ -95,8 +95,8 @@ function ReleaseVisual() {
   ];
   return (
     <div className={cn(panel, "p-6")}>
-      <div className="flex items-center gap-3 rounded-[16px] border border-[rgba(201,255,96,0.2)] bg-[rgba(201,255,96,0.05)] p-4">
-        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#c9ff60] text-[#08100b]">
+      <div className="flex items-center gap-3 rounded-[16px] border border-[rgba(208,251,103,0.2)] bg-[rgba(208,251,103,0.05)] p-4">
+        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#d0fb67] text-[#08100b]">
           <Check className="size-4" strokeWidth={2.6} />
         </span>
         <div className="flex-1">
@@ -112,7 +112,7 @@ function ReleaseVisual() {
               <span className="block text-[0.82rem] font-medium text-[#e4ebe2]">{r.role}</span>
               <span className={cn(mono, "block text-[0.7rem] text-[#6f7b74]")}>{r.wallet}</span>
             </span>
-            <span className={cn(mono, "text-[0.86rem] text-[#c9ff60]")}>+{r.amount}</span>
+            <span className={cn(mono, "text-[0.86rem] text-[#d0fb67]")}>+{r.amount}</span>
           </li>
         ))}
       </ul>
@@ -141,7 +141,7 @@ function PassportVisual() {
               cy="64"
               r={r}
               fill="none"
-              stroke="#c9ff60"
+              stroke="#d0fb67"
               strokeWidth="8"
               strokeLinecap="round"
               strokeDasharray={c}
@@ -157,7 +157,7 @@ function PassportVisual() {
         </div>
         <div>
           <div className="flex items-center gap-1.5 text-[0.95rem] font-semibold text-[#eef3ec]">
-            Revenue Passport <BadgeCheck className="size-4 text-[#c9ff60]" />
+            Revenue Passport <BadgeCheck className="size-4 text-[#d0fb67]" />
           </div>
           <div className="mt-1 text-[0.78rem] leading-6 text-[#8b978f]">
             42 settled invoices · 11 clients
@@ -175,7 +175,7 @@ function PassportVisual() {
             </div>
             <div className="h-1 overflow-hidden rounded-full bg-white/[0.06]">
               <motion.div
-                className="h-full rounded-full bg-[#c9ff60]/80"
+                className="h-full rounded-full bg-[#d0fb67]/80"
                 initial={{ width: 0 }}
                 animate={{ width: `${s.v}%` }}
                 transition={{ duration: 1, ease: EASE_OUT, delay: 0.15 }}
@@ -205,7 +205,7 @@ function Step({ index, active, onActive }: { index: number; active: boolean; onA
   return (
     <div ref={ref} className="py-10 lg:flex lg:min-h-[66vh] lg:items-center lg:py-0 lg:last:min-h-[56vh]">
       <div className={cn("transition-opacity duration-500", active ? "lg:opacity-100" : "lg:opacity-35")}>
-        <div className={cn(mono, "text-[0.8rem] text-[#c9ff60]")}>{step.n}</div>
+        <div className={cn(mono, "text-[0.8rem] text-[#d0fb67]")}>{step.n}</div>
         <h3 className="mt-3 font-display text-[clamp(2rem,3.4vw,2.9rem)] leading-[1] tracking-[-0.04em] text-[#f1f5ef]">
           {step.title}
         </h3>
@@ -242,14 +242,14 @@ export function HowItWorks() {
             <div className="relative w-full">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-12 -z-10 bg-[radial-gradient(55%_55%_at_50%_50%,rgba(201,255,96,0.1),transparent_70%)] blur-2xl"
+                className="pointer-events-none absolute -inset-12 -z-10 bg-[radial-gradient(55%_55%_at_50%_50%,rgba(208,251,103,0.1),transparent_70%)] blur-2xl"
               />
               {/* Progress */}
               <div className="mb-5 flex gap-1.5" aria-hidden="true">
                 {steps.map((s, i) => (
                   <span key={s.n} className="h-[3px] flex-1 overflow-hidden rounded-full bg-white/[0.07]">
                     <motion.span
-                      className="block h-full rounded-full bg-[#c9ff60]"
+                      className="block h-full rounded-full bg-[#d0fb67]"
                       initial={false}
                       animate={{ width: i <= active ? "100%" : "0%" }}
                       transition={{ duration: 0.5, ease: EASE_OUT }}

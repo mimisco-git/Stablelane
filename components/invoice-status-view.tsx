@@ -113,7 +113,7 @@ export function InvoiceStatusView({ invoiceId }: { invoiceId: string }) {
               {stages.map((s, i) => (
                 <li key={s.label} className="relative flex gap-3.5 pb-5 last:pb-0">
                   {i < stages.length - 1 ? (
-                    <span className={`absolute left-[11px] top-7 h-[calc(100%-1.5rem)] w-px ${s.done ? "bg-[rgba(201,255,96,.35)]" : "bg-white/[0.08]"}`} aria-hidden />
+                    <span className={`absolute left-[11px] top-7 h-[calc(100%-1.5rem)] w-px ${s.done ? "bg-[rgba(208,251,103,.35)]" : "bg-white/[0.08]"}`} aria-hidden />
                   ) : null}
                   <span
                     className={
@@ -121,7 +121,7 @@ export function InvoiceStatusView({ invoiceId }: { invoiceId: string }) {
                       (s.done
                         ? "border-transparent bg-[var(--accent)] text-[#08100b]"
                         : s.current
-                          ? "border-[rgba(201,255,96,.5)] bg-[#0c1610] text-[var(--accent)]"
+                          ? "border-[rgba(208,251,103,.5)] bg-[#0c1610] text-[var(--accent)]"
                           : "border-white/[0.1] bg-[#0c1610] text-[#6f7d74]")
                     }
                     aria-hidden
@@ -132,7 +132,7 @@ export function InvoiceStatusView({ invoiceId }: { invoiceId: string }) {
                     <div className={`flex flex-wrap items-center gap-2 text-[0.9rem] ${s.done || s.current ? "text-[#e4ebe4]" : "text-[#8d9a92]"}`}>
                       {s.label}
                       {s.current ? (
-                        <span className="rounded-full bg-[rgba(201,255,96,.1)] px-2 py-0.5 text-[0.66rem] font-semibold uppercase tracking-[0.1em] text-[var(--accent)]">
+                        <span className="rounded-full bg-[rgba(208,251,103,.1)] px-2 py-0.5 text-[0.66rem] font-semibold uppercase tracking-[0.1em] text-[var(--accent)]">
                           Now
                         </span>
                       ) : null}
@@ -147,7 +147,7 @@ export function InvoiceStatusView({ invoiceId }: { invoiceId: string }) {
             {!paid ? (
               <Link
                 href={`/pay/${invoiceId}`}
-                className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-[14px] bg-[var(--accent)] px-5 text-[0.95rem] font-semibold text-[#08100b] shadow-[0_8px_30px_rgba(201,255,96,.18)] transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(201,255,96,.6)]"
+                className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-[14px] bg-[var(--accent)] px-5 text-[0.95rem] font-semibold text-[#08100b] shadow-[0_8px_30px_rgba(208,251,103,.18)] transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(208,251,103,.6)]"
               >
                 Pay {formatMoney(invoice.amount || 0)} {invoice.currency || "USDC"}
               </Link>

@@ -350,17 +350,17 @@ export function AuthPanel() {
         }}
       >
         {/* Background glow */}
-        <div style={{ position: "absolute", top: "-80px", left: "-80px", width: "320px", height: "320px", borderRadius: "50%", background: "radial-gradient(circle, rgba(201,255,96,0.07), transparent 70%)", pointerEvents: "none" }} />
-        <div style={{ position: "absolute", bottom: "-60px", right: "-40px", width: "280px", height: "280px", borderRadius: "50%", background: "radial-gradient(circle, rgba(103,213,138,0.06), transparent 70%)", pointerEvents: "none" }} />
+        <div style={{ position: "absolute", top: "-80px", left: "-80px", width: "320px", height: "320px", borderRadius: "50%", background: "radial-gradient(circle, rgba(208,251,103,0.07), transparent 70%)", pointerEvents: "none" }} />
+        <div style={{ position: "absolute", bottom: "-60px", right: "-40px", width: "280px", height: "280px", borderRadius: "50%", background: "radial-gradient(circle, rgba(86,214,139,0.06), transparent 70%)", pointerEvents: "none" }} />
 
         {/* Logo */}
         <div style={{ position: "relative" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "3rem" }}>
-            <BrandLockup size={54} textClassName="text-[1.5rem]" />
+            <BrandLockup size={32} />
           </div>
 
           <p style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "clamp(2rem, 3.5vw, 3rem)", fontWeight: 300, lineHeight: 1.08, letterSpacing: "-0.04em", color: "#ecf4ec", maxWidth: "380px", marginBottom: "2rem" }}>
-            The revenue OS for<br /><em style={{ color: "#c9ff60", fontStyle: "italic" }}>internet-native</em><br />businesses.
+            The revenue OS for<br /><em style={{ color: "#d0fb67", fontStyle: "italic" }}>internet-native</em><br />businesses.
           </p>
 
           <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
@@ -371,7 +371,7 @@ export function AuthPanel() {
               "Build a revenue trail that unlocks credit",
             ].map((item) => (
               <div key={item} style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
-                <div style={{ width: 20, height: 20, borderRadius: "50%", background: "rgba(201,255,96,0.12)", border: "0.5px solid rgba(201,255,96,0.25)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, color: "#c9ff60" }}>
+                <div style={{ width: 20, height: 20, borderRadius: "50%", background: "rgba(208,251,103,0.12)", border: "0.5px solid rgba(208,251,103,0.25)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, color: "#d0fb67" }}>
                   <CheckIcon />
                 </div>
                 <span style={{ fontSize: "0.875rem", color: "#a5b4aa", lineHeight: 1.5 }}>{item}</span>
@@ -381,8 +381,8 @@ export function AuthPanel() {
         </div>
 
         {/* Bottom stat */}
-        <div style={{ position: "relative", padding: "1.25rem 1.5rem", borderRadius: "16px", border: "0.5px solid rgba(201,255,96,0.14)", background: "rgba(201,255,96,0.04)" }}>
-          <div style={{ fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#c9ff60", marginBottom: "0.4rem" }}>Built on Arc</div>
+        <div style={{ position: "relative", padding: "1.25rem 1.5rem", borderRadius: "16px", border: "0.5px solid rgba(208,251,103,0.14)", background: "rgba(208,251,103,0.04)" }}>
+          <div style={{ fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#d0fb67", marginBottom: "0.4rem" }}>Built on Arc</div>
           <p style={{ fontSize: "0.85rem", color: "#a5b4aa", lineHeight: 1.6 }}>
             Sub-second finality. ~$0.01 gas fees. USDC as native gas. Multichain settlement via Circle CCTP.
           </p>
@@ -405,15 +405,15 @@ export function AuthPanel() {
       >
         {/* Existing session card */}
         {currentAccess ? (
-          <div style={{ marginBottom: "1.5rem", padding: "1rem 1.25rem", borderRadius: "16px", border: "0.5px solid rgba(201,255,96,0.2)", background: "rgba(201,255,96,0.05)" }}>
-            <div style={{ fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#c9ff60", marginBottom: "0.3rem" }}>Active session</div>
+          <div style={{ marginBottom: "1.5rem", padding: "1rem 1.25rem", borderRadius: "16px", border: "0.5px solid rgba(208,251,103,0.2)", background: "rgba(208,251,103,0.05)" }}>
+            <div style={{ fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#d0fb67", marginBottom: "0.3rem" }}>Active session</div>
             <div style={{ fontSize: "0.95rem", fontWeight: 600, color: "#ecf4ec", marginBottom: "0.75rem" }}>
               {activeEmail || shortWallet(verifiedWallet || walletHint)}
             </div>
             <button
               type="button"
               onClick={continueExistingSession}
-              style={{ width: "100%", padding: "0.7rem 1rem", borderRadius: "10px", background: "#c9ff60", border: "none", color: "#08100b", fontSize: "0.875rem", fontWeight: 700, cursor: "pointer", letterSpacing: "0.01em" }}
+              style={{ width: "100%", padding: "0.7rem 1rem", borderRadius: "10px", background: "#d0fb67", border: "none", color: "#08100b", fontSize: "0.875rem", fontWeight: 700, cursor: "pointer", letterSpacing: "0.01em" }}
             >
               Continue to workspace
             </button>
@@ -443,9 +443,9 @@ export function AuthPanel() {
                 flex: 1,
                 padding: "0.55rem 0",
                 borderRadius: "9px",
-                border: mode === m ? "0.5px solid rgba(201,255,96,0.2)" : "none",
-                background: mode === m ? "rgba(201,255,96,0.08)" : "transparent",
-                color: mode === m ? "#c9ff60" : "#85938b",
+                border: mode === m ? "0.5px solid rgba(208,251,103,0.2)" : "none",
+                background: mode === m ? "rgba(208,251,103,0.08)" : "transparent",
+                color: mode === m ? "#d0fb67" : "#85938b",
                 fontSize: "0.85rem",
                 fontWeight: mode === m ? 700 : 500,
                 cursor: "pointer",
@@ -481,7 +481,7 @@ export function AuthPanel() {
               transition: "border-color 0.15s",
               boxSizing: "border-box",
             }}
-            onFocus={(e) => { e.target.style.borderColor = "rgba(201,255,96,0.35)"; }}
+            onFocus={(e) => { e.target.style.borderColor = "rgba(208,251,103,0.35)"; }}
             onBlur={(e) => { e.target.style.borderColor = "rgba(255,255,255,0.1)"; }}
           />
         </div>
@@ -493,7 +493,7 @@ export function AuthPanel() {
               Password
             </label>
             {mode === "signin" && (
-              <span style={{ fontSize: "0.78rem", color: "#c9ff60", cursor: "pointer", fontWeight: 500 }}>
+              <span style={{ fontSize: "0.78rem", color: "#d0fb67", cursor: "pointer", fontWeight: 500 }}>
                 Forgot password?
               </span>
             )}
@@ -527,7 +527,7 @@ export function AuthPanel() {
             style={{
               width: 18, height: 18, borderRadius: 5,
               border: rememberMe ? "none" : "1.5px solid rgba(255,255,255,0.2)",
-              background: rememberMe ? "#c9ff60" : "rgba(255,255,255,0.04)",
+              background: rememberMe ? "#d0fb67" : "rgba(255,255,255,0.04)",
               display: "flex", alignItems: "center", justifyContent: "center",
               cursor: "pointer", flexShrink: 0, transition: "all 0.15s",
             }}
@@ -547,7 +547,7 @@ export function AuthPanel() {
             padding: "0.9rem",
             borderRadius: "12px",
             border: "none",
-            background: loading === "password" ? "rgba(201,255,96,0.7)" : "#c9ff60",
+            background: loading === "password" ? "rgba(208,251,103,0.7)" : "#d0fb67",
             color: "#08100b",
             fontSize: "0.95rem",
             fontWeight: 700,
@@ -697,9 +697,9 @@ export function AuthPanel() {
           <div style={{
             padding: "0.75rem 1rem",
             borderRadius: "10px",
-            border: `0.5px solid ${messageType === "success" ? "rgba(201,255,96,0.2)" : "rgba(255,120,120,0.2)"}`,
-            background: messageType === "success" ? "rgba(201,255,96,0.06)" : "rgba(255,80,80,0.06)",
-            color: messageType === "success" ? "#c9ff60" : "#ff8b8b",
+            border: `0.5px solid ${messageType === "success" ? "rgba(208,251,103,0.2)" : "rgba(255,120,120,0.2)"}`,
+            background: messageType === "success" ? "rgba(208,251,103,0.06)" : "rgba(255,80,80,0.06)",
+            color: messageType === "success" ? "#d0fb67" : "#ff8b8b",
             fontSize: "0.84rem",
             lineHeight: 1.6,
             marginBottom: "1rem",

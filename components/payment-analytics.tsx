@@ -118,7 +118,7 @@ export function PaymentAnalytics() {
           { label: "Total value", value: `$${(totalValue / 1000).toFixed(1)}k`, note: `${rows[0]?.currency || "USDC"}` },
           { label: "Settled on-chain", value: `$${(paidValue / 1000).toFixed(1)}k`, note: "Completed invoices", highlight: paidValue > 0 },
         ].map(card => (
-          <div key={card.label} className={`rounded-[18px] border p-4 ${card.highlight ? "border-[var(--line)] bg-[rgba(201,255,96,.06)]" : "border-white/8 bg-white/3"}`}>
+          <div key={card.label} className={`rounded-[18px] border p-4 ${card.highlight ? "border-[var(--line)] bg-[rgba(208,251,103,.06)]" : "border-white/8 bg-white/3"}`}>
             <div className="mb-1 text-[0.7rem] font-bold uppercase tracking-[0.1em] text-[var(--muted-2)]">{card.label}</div>
             <div className={`num font-medium leading-none text-[1.6rem] ${card.highlight ? "text-[var(--accent)]" : "text-[var(--text)]"}`}>{card.value}</div>
             <div className="text-[0.75rem] text-[var(--muted)]">{card.note}</div>
@@ -192,7 +192,7 @@ export function PaymentAnalytics() {
                   <span className="text-[0.86rem] font-semibold">{Number(r.amount || 0).toLocaleString()} {r.currency}</span>
                   {isCompleted && <span className="text-[0.75rem] text-[var(--muted)]">{days}d</span>}
                   <span className={`rounded-full px-2.5 py-1 text-[0.68rem] font-bold uppercase tracking-[0.06em] ${
-                    isCompleted ? "bg-[rgba(201,255,96,.12)] text-[var(--accent)]"
+                    isCompleted ? "bg-[rgba(208,251,103,.12)] text-[var(--accent)]"
                     : r.status === "In escrow" ? "bg-[rgba(216,196,139,.12)] text-[var(--accent-3)]"
                     : "bg-white/5 text-[var(--muted-2)]"
                   }`}>{r.status}</span>

@@ -16,7 +16,7 @@ function AuthPageFallback() {
         }}
       >
         <div style={{ textAlign: "center" }}>
-          <div style={{ width: 8, height: 8, borderRadius: "50%", background: "#c9ff60", margin: "0 auto 1rem", animation: "pulse 1.5s infinite" }} />
+          <div style={{ width: 8, height: 8, borderRadius: "50%", background: "#d0fb67", margin: "0 auto 1rem", animation: "pulse 1.5s infinite" }} />
           <p style={{ fontSize: "0.9rem", color: "#a5b4aa" }}>Loading secure access...</p>
         </div>
       </div>

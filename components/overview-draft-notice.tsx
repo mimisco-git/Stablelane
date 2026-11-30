@@ -41,7 +41,7 @@ export function OverviewDraftNotice() {
   if (!total) return null;
 
   return (
-    <div className="rounded-[20px] border border-[var(--line)] bg-[rgba(201,255,96,.08)] p-4 text-[0.84rem] leading-6 text-[var(--accent)]">
+    <div className="rounded-[20px] border border-[var(--line)] bg-[rgba(208,251,103,.08)] p-4 text-[0.84rem] leading-6 text-[var(--accent)]">
       You have {total} unsaved invoice {total === 1 ? "draft" : "drafts"}.{" "}
       <a href="/app/invoices" className="font-bold underline underline-offset-2">
         Open invoices to continue.

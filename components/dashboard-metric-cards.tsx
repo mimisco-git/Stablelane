@@ -99,7 +99,7 @@ export function DashboardMetricCards() {
             )}
           >
             {m.emphasis ? (
-              <span className="absolute inset-x-5 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(201,255,96,.6),transparent)]" />
+              <span className="absolute inset-x-5 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(208,251,103,.6),transparent)]" />
             ) : null}
             <div className="flex items-center gap-2 text-[0.76rem] font-medium text-[#8d9a92]">
               <Icon className={cn("size-[15px]", m.emphasis ? "text-[var(--accent)]" : "text-[#5f6d64]")} strokeWidth={1.75} />

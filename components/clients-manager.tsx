@@ -114,7 +114,7 @@ export function ClientsManager() {
           </button>
         </div>
         {message ? (
-          <div className="mt-4 rounded-2xl border border-[var(--line)] bg-[rgba(201,255,96,.08)] px-4 py-3 text-[0.84rem] text-[var(--accent)]">
+          <div className="mt-4 rounded-2xl border border-[var(--line)] bg-[rgba(208,251,103,.08)] px-4 py-3 text-[0.84rem] text-[var(--accent)]">
             {message}
           </div>
         ) : null}
@@ -144,7 +144,7 @@ export function ClientsManager() {
                         navigator.clipboard?.writeText(url);
                         toast("Client portal link copied to clipboard.");
                       }}
-                      className="rounded-full border border-[var(--line)] bg-[rgba(201,255,96,.06)] px-3 py-2 text-[0.78rem] font-semibold text-[var(--accent)] transition hover:bg-[rgba(201,255,96,.1)]"
+                      className="rounded-full border border-[var(--line)] bg-[rgba(208,251,103,.06)] px-3 py-2 text-[0.78rem] font-semibold text-[var(--accent)] transition hover:bg-[rgba(208,251,103,.1)]"
                     >
                       Portal ↗
                     </button>

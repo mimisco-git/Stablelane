@@ -134,7 +134,7 @@ export default function ClientsPage() {
                         </Link>
                         <button
                           onClick={() => { navigator.clipboard?.writeText(`${window.location.origin}/client/${client.id}`); }}
-                          className="rounded-xl border border-[var(--line)] bg-[rgba(201,255,96,.06)] px-3 py-1.5 text-[0.78rem] font-semibold text-[var(--accent)] transition hover:bg-[rgba(201,255,96,.1)]"
+                          className="rounded-xl border border-[var(--line)] bg-[rgba(208,251,103,.06)] px-3 py-1.5 text-[0.78rem] font-semibold text-[var(--accent)] transition hover:bg-[rgba(208,251,103,.1)]"
                         >
                           Portal ↗
                         </button>

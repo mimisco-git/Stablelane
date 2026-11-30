@@ -8,7 +8,7 @@ function Frame({ children }: { children: React.ReactNode }) {
   return (
     <main id="main" tabIndex={-1} className="mx-auto w-full max-w-[640px] px-4 py-12 sm:px-6 sm:py-16">
       <Link href="/" className="mb-10 inline-flex items-center gap-2.5">
-<BrandLockup size={48} textClassName="text-[1.3rem]" />
+<BrandLockup size={28} />
       </Link>
       <h1 className="font-display text-[clamp(2.2rem,5vw,2.9rem)] leading-[1] tracking-[-0.04em] text-[#f1f5ef]">
         Workspace invitation

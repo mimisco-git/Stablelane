@@ -244,8 +244,8 @@ export function WorkspaceAnalytics() {
                 </div>
                 <div className={`rounded-full px-3 py-1.5 text-[0.7rem] font-bold ${
                   insight.avgDaysToEscrow === null ? "bg-white/5 text-[var(--muted-2)]"
-                  : insight.avgDaysToEscrow <= 1 ? "bg-[rgba(103,213,138,.12)] text-[var(--accent-2)]"
-                  : insight.avgDaysToEscrow <= 3 ? "bg-[rgba(201,255,96,.12)] text-[var(--accent)]"
+                  : insight.avgDaysToEscrow <= 1 ? "bg-[rgba(86,214,139,.12)] text-[var(--accent-2)]"
+                  : insight.avgDaysToEscrow <= 3 ? "bg-[rgba(208,251,103,.12)] text-[var(--accent)]"
                   : "bg-[rgba(216,196,139,.12)] text-[var(--accent-3)]"
                 }`}>
                   {insight.avgDaysToEscrow === null ? "Pending"

@@ -79,7 +79,7 @@ export function SavingsPot() {
     <div className="grid gap-4">
       {/* Overview card */}
       <div className="relative overflow-hidden rounded-[24px] border border-[var(--line)] bg-[linear-gradient(135deg,rgba(14,25,18,.96),rgba(10,18,13,.92))] p-6">
-        <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[radial-gradient(circle,rgba(201,255,96,.1),transparent_70%)]" />
+        <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[radial-gradient(circle,rgba(208,251,103,.1),transparent_70%)]" />
         <div className="relative flex flex-wrap items-start justify-between gap-4">
           <div>
             <div className="mb-1 text-[0.72rem] font-bold uppercase tracking-[0.1em] text-[var(--accent)]">Arc Savings Pot</div>
@@ -89,7 +89,7 @@ export function SavingsPot() {
             <div className="text-[0.88rem] text-[var(--muted)]">USDC saved from payouts</div>
           </div>
           <div className="text-right">
-            <div className={`rounded-full px-3 py-1.5 text-[0.72rem] font-bold uppercase tracking-[0.08em] ${config.enabled ? "bg-[rgba(201,255,96,.12)] text-[var(--accent)]" : "bg-white/5 text-[var(--muted-2)]"}`}>
+            <div className={`rounded-full px-3 py-1.5 text-[0.72rem] font-bold uppercase tracking-[0.08em] ${config.enabled ? "bg-[rgba(208,251,103,.12)] text-[var(--accent)]" : "bg-white/5 text-[var(--muted-2)]"}`}>
               {config.enabled ? `${config.percent}% active` : "Disabled"}
             </div>
             {balance !== null && config.savingsWallet && (
@@ -173,7 +173,7 @@ export function SavingsPot() {
             { step: "4", title: "Watch your pot grow", detail: "Every settled invoice builds your on-chain savings. Check the live balance anytime." },
           ].map((s) => (
             <div key={s.step} className="flex gap-4 surface-inset p-4">
-              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[rgba(201,255,96,.12)] text-[0.78rem] font-bold text-[var(--accent)]">{s.step}</div>
+              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[rgba(208,251,103,.12)] text-[0.78rem] font-bold text-[var(--accent)]">{s.step}</div>
               <div>
                 <div className="text-[0.88rem] font-semibold">{s.title}</div>
                 <div className="text-[0.78rem] text-[var(--muted)]">{s.detail}</div>
@@ -202,7 +202,7 @@ export function SavingsPot() {
       )}
 
       {message && (
-        <div className="rounded-2xl border border-[var(--line)] bg-[rgba(201,255,96,.08)] px-4 py-3 text-[0.84rem] font-semibold text-[var(--accent)]">{message}</div>
+        <div className="rounded-2xl border border-[var(--line)] bg-[rgba(208,251,103,.08)] px-4 py-3 text-[0.84rem] font-semibold text-[var(--accent)]">{message}</div>
       )}
     </div>
   );

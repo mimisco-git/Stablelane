@@ -59,7 +59,7 @@ export function ArcFaucetGuide({ walletAddress, compact = false }: Props) {
           </span>
           {checking && <span className="text-[0.72rem] text-[var(--muted)]">Checking balance...</span>}
           {hasBalance && !checking && (
-            <span className="rounded-full bg-[rgba(103,213,138,.12)] px-2 py-0.5 text-[0.68rem] font-bold text-[var(--accent-2)]">
+            <span className="rounded-full bg-[rgba(86,214,139,.12)] px-2 py-0.5 text-[0.68rem] font-bold text-[var(--accent-2)]">
               {balance} USDC ready
             </span>
           )}
@@ -134,7 +134,7 @@ export function ArcFaucetGuide({ walletAddress, compact = false }: Props) {
             action: walletAddress ? (
               <button
                 onClick={copyAddress}
-                className="shrink-0 rounded-xl bg-[rgba(201,255,96,.1)] px-3 py-2 text-[0.78rem] font-bold text-[var(--accent)]"
+                className="shrink-0 rounded-xl bg-[rgba(208,251,103,.1)] px-3 py-2 text-[0.78rem] font-bold text-[var(--accent)]"
               >
                 {copied ? "Copied!" : "Copy"}
               </button>
@@ -179,7 +179,7 @@ export function ArcFaucetGuide({ walletAddress, compact = false }: Props) {
           },
         ].map((item) => (
           <div key={item.step} className="flex items-center gap-3 surface-inset px-4 py-3">
-            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[rgba(201,255,96,.12)] text-[0.78rem] font-bold text-[var(--accent)]">
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[rgba(208,251,103,.12)] text-[0.78rem] font-bold text-[var(--accent)]">
               {item.step}
             </div>
             <div className="flex-1 min-w-0">
@@ -192,7 +192,7 @@ export function ArcFaucetGuide({ walletAddress, compact = false }: Props) {
       </div>
 
       {hasBalance && (
-        <div className="rounded-xl border border-[var(--line)] bg-[rgba(201,255,96,.06)] px-4 py-3 text-[0.84rem] font-semibold text-[var(--accent)]">
+        <div className="rounded-xl border border-[var(--line)] bg-[rgba(208,251,103,.06)] px-4 py-3 text-[0.84rem] font-semibold text-[var(--accent)]">
           ✓ Your wallet has {balance} USDC. You are ready to fund escrow.
         </div>
       )}

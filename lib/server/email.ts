@@ -51,12 +51,11 @@ function layout(badge: string, body: string, footer: string) {
 <body style="margin:0;padding:0;background:#0a120d;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
   <div style="max-width:560px;margin:40px auto;padding:0 20px;">
     <div style="margin-bottom:28px;">
-      <img src="${siteUrl()}/brand/stablelane-mark.png" width="36" height="36" alt="" style="vertical-align:middle;margin-right:4px;border:0;">
-      <span style="vertical-align:middle;font-size:22px;font-weight:700;color:#eaf2ff;letter-spacing:-0.035em;">Stable<span style="color:#00c8e4;">lane</span></span>
+      <img src="${siteUrl()}/brand/stablelane-email-logo.png" width="161" height="25" alt="Stablelane" style="display:block;border:0;">
     </div>
     <div style="background:linear-gradient(180deg,rgba(14,25,18,.96),rgba(10,18,13,.92));border:1px solid rgba(255,255,255,0.08);border-radius:24px;padding:32px;">
-      <div style="display:inline-block;background:rgba(201,255,96,.12);border-radius:999px;padding:4px 14px;margin-bottom:16px;">
-        <span style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#c9ff60;">${badge}</span>
+      <div style="display:inline-block;background:rgba(208,251,103,.12);border-radius:999px;padding:4px 14px;margin-bottom:16px;">
+        <span style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#d0fb67;">${badge}</span>
       </div>
       ${body}
     </div>
@@ -69,7 +68,7 @@ function layout(badge: string, body: string, footer: string) {
 function amountBox(label: string, amountText: string) {
   return `<div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:20px;margin-bottom:24px;">
         <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#5f6e66;margin-bottom:6px;">${label}</div>
-        <div style="font-size:28px;font-weight:700;color:#c9ff60;letter-spacing:-0.04em;">${amountText}</div>
+        <div style="font-size:28px;font-weight:700;color:#d0fb67;letter-spacing:-0.04em;">${amountText}</div>
       </div>`;
 }
 
@@ -101,7 +100,7 @@ export function ownerFundedEmail(inv: FundedInvoice) {
         <strong style="color:#ecf4ec;">${title}</strong>. Each milestone is released when the client approves it, or automatically 7 days after you mark it delivered.
       </p>
       ${amountBox("Amount locked", amountText)}
-      <a href="${siteUrl()}/app/invoices/${encodeURIComponent(inv.id)}" style="display:block;background:#c9ff60;color:#08100b;text-align:center;padding:14px 24px;border-radius:999px;font-size:15px;font-weight:700;text-decoration:none;margin-bottom:16px;">Review invoice and milestones</a>
+      <a href="${siteUrl()}/app/invoices/${encodeURIComponent(inv.id)}" style="display:block;background:#d0fb67;color:#08100b;text-align:center;padding:14px 24px;border-radius:999px;font-size:15px;font-weight:700;text-decoration:none;margin-bottom:16px;">Review invoice and milestones</a>
       ${escrowBlock(inv.escrowAddress)}`;
   return {
     subject: `${inv.clientName} funded your escrow: ${inv.amount} ${inv.currency} locked`,
@@ -138,7 +137,7 @@ export function welcomeEmail(displayName: string) {
     .map(
       ([n, t, d]) => `
       <div style="display:flex;gap:16px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:16px;margin-bottom:12px;">
-        <div style="flex-shrink:0;width:28px;height:28px;border-radius:50%;background:rgba(201,255,96,.12);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#c9ff60;">${n}</div>
+        <div style="flex-shrink:0;width:28px;height:28px;border-radius:50%;background:rgba(208,251,103,.12);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#d0fb67;">${n}</div>
         <div>
           <div style="font-size:14px;font-weight:600;color:#ecf4ec;margin-bottom:4px;">${t}</div>
           <div style="font-size:13px;color:#85938b;line-height:1.6;">${d}</div>
@@ -150,7 +149,7 @@ export function welcomeEmail(displayName: string) {
       <h1 style="margin:0 0 12px;font-size:28px;font-weight:600;color:#ecf4ec;letter-spacing:-0.04em;line-height:1.2;">Your revenue lane is ready, ${name}.</h1>
       <p style="margin:0 0 24px;font-size:15px;line-height:1.8;color:#85938b;">Stablelane is your stablecoin revenue OS on Arc. Get started in the next 5 minutes.</p>
       ${stepHtml}
-      <a href="${siteUrl()}/app" style="display:block;background:#c9ff60;color:#08100b;text-align:center;padding:14px 24px;border-radius:999px;font-size:15px;font-weight:700;text-decoration:none;margin-top:24px;">Open your workspace</a>`;
+      <a href="${siteUrl()}/app" style="display:block;background:#d0fb67;color:#08100b;text-align:center;padding:14px 24px;border-radius:999px;font-size:15px;font-weight:700;text-decoration:none;margin-top:24px;">Open your workspace</a>`;
   return {
     subject: "Welcome to Stablelane",
     html: layout("Welcome to Stablelane", body, "Built on Arc &middot; USDC settlement &middot; Zero platform fees"),
@@ -185,7 +184,7 @@ export function ownerConcernEmail(c: Concern) {
       <p style="margin:0 0 24px;font-size:14px;line-height:1.7;color:#85938b;">
         ${reply} The milestone still releases automatically on <strong style="color:#ecf4ec;">${when}</strong> unless the client approves it sooner.
       </p>
-      <a href="${siteUrl()}/app/invoices/${encodeURIComponent(c.invoiceId)}" style="display:block;background:#c9ff60;color:#08100b;text-align:center;padding:14px 24px;border-radius:999px;font-size:15px;font-weight:700;text-decoration:none;">Open the invoice</a>`;
+      <a href="${siteUrl()}/app/invoices/${encodeURIComponent(c.invoiceId)}" style="display:block;background:#d0fb67;color:#08100b;text-align:center;padding:14px 24px;border-radius:999px;font-size:15px;font-weight:700;text-decoration:none;">Open the invoice</a>`;
   return {
     subject: `${c.clientName || "Your client"} raised a concern about ${c.milestoneTitle}`,
     html: layout("Client concern", body, "Stablelane &middot; Stablecoin revenue OS on Arc"),

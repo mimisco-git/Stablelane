@@ -43,7 +43,7 @@ export function ContractPathPanel() {
         </div>
         <div className={`rounded-full px-3 py-2 text-[0.72rem] font-extrabold uppercase tracking-[0.08em] ${
           allReady
-            ? "border border-[var(--line)] bg-[rgba(201,255,96,.08)] text-[var(--accent)]"
+            ? "border border-[var(--line)] bg-[rgba(208,251,103,.08)] text-[var(--accent)]"
             : "border border-white/8 bg-white/3 text-[var(--muted)]"
         }`}>
           {allReady ? "Live on Arc" : "Not configured"}

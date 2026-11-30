@@ -107,8 +107,8 @@ function buildInvoiceHtml({
       --panel-2: #0d1711;
       --text: #e7efe9;
       --muted: #9caf9f;
-      --line: rgba(201,255,96,.24);
-      --accent: #c9ff60;
+      --line: rgba(208,251,103,.24);
+      --accent: #d0fb67;
     }
     * { box-sizing: border-box; }
     body {
@@ -129,7 +129,7 @@ function buildInvoiceHtml({
     .pill {
       display: inline-block;
       border: 1px solid var(--line);
-      background: rgba(201,255,96,.08);
+      background: rgba(208,251,103,.08);
       color: var(--accent);
       padding: 8px 14px;
       border-radius: 999px;
@@ -246,8 +246,8 @@ function buildReceiptHtml({
       --panel: #101a14;
       --text: #e7efe9;
       --muted: #9caf9f;
-      --line: rgba(201,255,96,.24);
-      --accent: #c9ff60;
+      --line: rgba(208,251,103,.24);
+      --accent: #d0fb67;
     }
     body {
       margin: 0;
@@ -267,7 +267,7 @@ function buildReceiptHtml({
     .pill {
       display: inline-block;
       border: 1px solid var(--line);
-      background: rgba(201,255,96,.08);
+      background: rgba(208,251,103,.08);
       color: var(--accent);
       padding: 8px 14px;
       border-radius: 999px;

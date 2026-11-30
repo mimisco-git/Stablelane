@@ -411,7 +411,7 @@ export function EscrowTransactionPanel({
                   onClick={() => setSelectedMilestone(i)}
                   className={`flex items-center justify-between rounded-xl border px-4 py-3 text-left text-[0.86rem] transition ${
                     selectedMilestone === i
-                      ? "border-[var(--accent)] bg-[rgba(201,255,96,.08)] text-[var(--accent)]"
+                      ? "border-[var(--accent)] bg-[rgba(208,251,103,.08)] text-[var(--accent)]"
                       : "border-white/8 bg-white/3 text-[var(--text)]"
                   }`}
                 >
@@ -424,7 +424,7 @@ export function EscrowTransactionPanel({
               type="button"
               onClick={() => approveSpecificMilestone(selectedMilestone)}
               disabled={busy}
-              className="w-full rounded-full border border-[var(--line)] bg-[rgba(201,255,96,.1)] px-4 py-3 text-center text-[0.88rem] font-bold text-[var(--accent)] disabled:opacity-50"
+              className="w-full rounded-full border border-[var(--line)] bg-[rgba(208,251,103,.1)] px-4 py-3 text-center text-[0.88rem] font-bold text-[var(--accent)] disabled:opacity-50"
             >
               {busy ? "Releasing on Arc..." : `Release Milestone ${selectedMilestone + 1} on-chain`}
             </button>
@@ -436,7 +436,7 @@ export function EscrowTransactionPanel({
             type="button"
             onClick={() => approveSpecificMilestone(0)}
             disabled={busy}
-            className="rounded-full border border-[var(--line)] bg-[rgba(201,255,96,.1)] px-4 py-3 text-center text-[0.88rem] font-bold text-[var(--accent)] disabled:opacity-50"
+            className="rounded-full border border-[var(--line)] bg-[rgba(208,251,103,.1)] px-4 py-3 text-center text-[0.88rem] font-bold text-[var(--accent)] disabled:opacity-50"
           >
             {busy ? "Releasing on Arc..." : "Approve full release on-chain"}
           </button>
