@@ -281,7 +281,7 @@ export function EscrowWorkbench({
                   </button>
                   <Link
                     href={state.fundingTxHash ? `${network.explorerUrl || siteConfig.arc.explorerUrl}/tx/${state.fundingTxHash}` : network.explorerUrl || siteConfig.arc.explorerUrl}
-                    target="_blank"
+                    target="_blank" rel="noopener noreferrer"
                     className="rounded-full border border-white/8 bg-white/3 px-4 py-3 text-left text-[0.92rem] font-bold text-[var(--text)]"
                   >
                     Open Arcscan

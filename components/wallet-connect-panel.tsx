@@ -188,7 +188,7 @@ export function WalletConnectPanel() {
         <div className="border-t border-white/[0.06] px-4 py-3 sm:border-l sm:border-t-0">
           <dt className="text-[0.72rem] text-[#6f7d74]">Explorer</dt>
           <dd className="mt-1 text-[0.86rem]">
-            <Link href={network.explorerUrl || siteConfig.arc.explorerUrl} target="_blank" className="font-medium text-[var(--accent)] hover:underline">
+            <Link href={network.explorerUrl || siteConfig.arc.explorerUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-[var(--accent)] hover:underline">
               Open explorer ↗
             </Link>
           </dd>
@@ -221,7 +221,7 @@ export function WalletConnectPanel() {
         {!installed ? (
           <Link
             href="https://metamask.io/download/"
-            target="_blank"
+            target="_blank" rel="noopener noreferrer"
             className="inline-flex h-9 items-center rounded-[10px] border border-white/[0.08] bg-white/[0.03] px-4 text-[0.84rem] font-semibold text-[#e4ebe4] transition hover:bg-white/[0.06]"
           >
             Install a wallet

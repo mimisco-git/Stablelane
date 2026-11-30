@@ -75,7 +75,7 @@ export function SettlementReceiptsPanel({
             <p className="mb-3 text-[0.82rem] leading-6 text-[var(--muted)]">{receipt.note}</p>
             <Link
               href={`${network.explorerUrl}/tx/${receipt.txHash}`}
-              target="_blank"
+              target="_blank" rel="noopener noreferrer"
               className="text-[0.82rem] font-semibold text-[var(--accent)]"
             >
               Open receipt on explorer
