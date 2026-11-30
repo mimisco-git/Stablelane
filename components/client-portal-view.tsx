@@ -40,24 +40,13 @@ export function ClientPortalView({ clientId }: { clientId: string }) {
     const supabase = getSupabaseBrowserClient();
     if (!supabase) { setLoading(false); return; }
 
-    // Fetch client by ID (public read)
-    const { data: clientData } = await supabase
-      .from("clients")
-      .select("*")
-      .eq("id", clientId)
-      .maybeSingle();
+    // Public, read-only lookup of one client and their invoices (limited fields).
+    const { data } = await supabase.rpc("get_client_portal", { p_client_id: clientId });
+    const portal = data as { client: ClientInfo; invoices: RemoteInvoiceDraftRow[] } | null;
 
-    if (!clientData) { setNotFound(true); setLoading(false); return; }
-    setClient(clientData as ClientInfo);
-
-    // Fetch all invoices for this client
-    const { data: invoiceData } = await supabase
-      .from("invoice_drafts")
-      .select("*")
-      .eq("client_id", clientId)
-      .order("created_at", { ascending: false });
-
-    setInvoices((invoiceData || []) as RemoteInvoiceDraftRow[]);
+    if (!portal?.client) { setNotFound(true); setLoading(false); return; }
+    setClient(portal.client);
+    setInvoices(portal.invoices || []);
     setLoading(false);
   }
 

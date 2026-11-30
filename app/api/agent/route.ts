@@ -127,7 +127,7 @@ const tools: Anthropic.Beta.BetaTool[] = [
       type: "object",
       properties: {
         invoiceId: { type: "string", description: "Invoice ID" },
-        status: { type: "string", description: "New status: Draft, Sent, In escrow, Completed" }
+        status: { type: "string", description: "New status: Draft or Sent" }
       },
       required: ["invoiceId", "status"]
     }
@@ -310,7 +310,8 @@ async function executeTool(
       await supabase
         .from("invoice_drafts")
         .update({ status: "Sent" })
-        .eq("id", data.id);
+        .eq("id", data.id)
+        .eq("owner_id", userId);
 
       const paymentLink = `${siteUrl}/pay/${data.id}`;
       return JSON.stringify({
@@ -325,6 +326,11 @@ async function executeTool(
     }
 
     case "update_invoice_status": {
+      // Escrow-backed statuses ("In escrow", "Completed") are set only by verified on-chain events.
+      const allowed = ["Draft", "Sent"];
+      if (!allowed.includes(String(input.status))) {
+        return `Status "${input.status}" can't be set by the agent. Only ${allowed.join(" or ")} are allowed; escrow statuses update automatically from the chain.`;
+      }
       const { error } = await supabase
         .from("invoice_drafts")
         .update({ status: input.status })

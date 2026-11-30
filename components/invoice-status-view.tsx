@@ -58,11 +58,8 @@ export function InvoiceStatusView({ invoiceId }: { invoiceId: string }) {
     async function load() {
       const supabase = getSupabaseBrowserClient();
       if (!supabase) { setLoading(false); return; }
-      const { data } = await supabase
-        .from("invoice_drafts")
-        .select("*")
-        .eq("id", invoiceId)
-        .maybeSingle();
+      // Public, read-only lookup of one invoice (limited fields).
+      const { data } = await supabase.rpc("get_public_invoice", { p_invoice_id: invoiceId });
       setInvoice(data as RemoteInvoiceDraftRow | null);
       setLoading(false);
     }
