@@ -474,9 +474,11 @@ alter table public.workspace_profiles
 drop policy if exists "Public can view invoices by id" on public.invoice_drafts;
 drop policy if exists "Public can update escrow status" on public.invoice_drafts;
 
--- Column the app already writes but schema.sql never declared.
+-- Columns the app already reads and writes but schema.sql never declared.
 alter table public.invoice_drafts
   add column if not exists freelancer_wallet text;
+alter table public.workspace_profiles
+  add column if not exists contact_email text;
 
 -- ── 2. Give clients an owner and scope every policy to it ───────────────────────
 alter table public.clients
@@ -588,7 +590,7 @@ as $$
   where c.id = p_client_id and c.owner_id is not null;
 $$;
 
-revoke all on function public.public_invoice_fields(public.invoice_drafts) from public;
+revoke all on function public.public_invoice_fields(public.invoice_drafts) from public, anon, authenticated;
 revoke all on function public.get_public_invoice(uuid) from public;
 revoke all on function public.get_client_portal(uuid) from public;
 grant execute on function public.get_public_invoice(uuid) to anon, authenticated;

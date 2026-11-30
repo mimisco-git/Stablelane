@@ -106,7 +106,12 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
         .select("contact_email")
         .eq("user_id", invoice.owner_id)
         .maybeSingle();
-      const ownerEmail = (profile as { contact_email?: string } | null)?.contact_email;
+      let ownerEmail = (profile as { contact_email?: string } | null)?.contact_email?.trim();
+      if (!ownerEmail) {
+        // No contact email saved in settings: fall back to the address the owner signs in with.
+        const { data: owner } = await supabase.auth.admin.getUserById(invoice.owner_id);
+        ownerEmail = owner?.user?.email ?? undefined;
+      }
       if (ownerEmail) await sendEmail({ to: ownerEmail, ...ownerFundedEmail(emailData) });
       if (invoice.client_email) await sendEmail({ to: invoice.client_email, ...clientFundedEmail(emailData) });
     } catch (e) {
