@@ -28,7 +28,7 @@ function stagesFor(invoice: RemoteInvoiceDraftRow): Stage[] {
     { label: "Invoice sent", detail: "The payment link was shared with the client.", done: true, current: false },
     { label: "Awaiting payment", detail: "The client reviews the invoice and pays from their wallet.", done: funded, current: !funded },
     { label: "Funds in escrow", detail: "Payment is held in an escrow contract on Arc.", done: funded, current: false },
-    { label: "Milestones released", detail: "Each milestone is released to the sender as it's approved.", done: settled, current: funded && !settled },
+    { label: "Milestones released", detail: "Each milestone is released once approved, or after its 7-day dispute window.", done: settled, current: funded && !settled },
     { label: "Settled", detail: "Every milestone has been paid out.", done: settled, current: false },
   ];
 }

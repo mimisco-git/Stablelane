@@ -245,7 +245,7 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
                 <span className="num text-[0.85rem] text-[#8d9a92]">{currency}</span>
               </div>
               <p className="mt-2 text-[0.86rem] leading-6 text-[#8d9a92]">
-                Paid in {currency} on Arc testnet into an escrow contract. The sender only receives each milestone after you approve it.
+                Paid in {currency} on Arc testnet into an escrow contract. The sender requests each milestone as it's delivered. It's released when you approve it, or automatically if you don't dispute it within 7 days.
               </p>
 
               <ol className="mt-5 grid gap-2.5" aria-label="Payment steps">
