@@ -5,6 +5,8 @@ import { useState, useEffect, useMemo, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { navLinks } from "@/lib/site";
 import { getSupabaseBrowserClient } from "@/lib/supabase-client";
+import { AnimatePresence, motion } from "framer-motion";
+import { Menu, X } from "lucide-react";
 
 export function SiteNav() {
   const [open, setOpen] = useState(false);
@@ -15,6 +17,8 @@ export function SiteNav() {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const navRef = useRef<HTMLDivElement>(null);
+  // Section links ("#products") only resolve on the home page; elsewhere, send them home first.
+  const sectionHref = (href: string) => (isHome || !href.startsWith("#") ? href : `/${href}`);
 
   useEffect(() => {
     if (!supabase) return;
@@ -74,7 +78,7 @@ export function SiteNav() {
           {navLinks.map((item) => (
             <li key={item.href} className="list-none">
               <Link
-                href={isHome ? item.href : `/${item.href}`}
+                href={sectionHref(item.href)}
                 className="rounded-[10px] px-4 py-2 text-[0.83rem] font-medium tracking-[0.005em] text-[var(--muted)] transition hover:bg-white/5 hover:text-[var(--text)]"
               >
                 {item.label}
@@ -118,26 +122,27 @@ export function SiteNav() {
           {/* Mobile menu button */}
           <button type="button" onClick={() => setOpen(v => !v)}
             className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-white/8 bg-white/3 text-[var(--muted)] transition hover:text-[var(--text)] lg:hidden"
-            aria-label="Toggle menu">
-            {open ? (
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-              </svg>
-            ) : (
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-              </svg>
-            )}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="site-mobile-menu">
+            {open ? <X className="size-4" strokeWidth={1.7} /> : <Menu className="size-4" strokeWidth={1.7} />}
           </button>
         </div>
       </nav>
 
       {/* ── Mobile menu ── */}
+      <AnimatePresence>
       {open && (
-        <div className="mt-2 overflow-hidden rounded-[20px] border border-white/10 bg-[rgba(5,10,7,0.97)] p-3 shadow-[0_24px_80px_rgba(0,0,0,.6)] backdrop-blur-2xl lg:hidden">
+        <motion.div
+          id="site-mobile-menu"
+          initial={{ opacity: 0, y: -8, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: -8, scale: 0.98 }}
+          transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-2 origin-top overflow-hidden rounded-[20px] border border-white/10 bg-[rgba(5,10,7,0.97)] p-3 shadow-[0_24px_80px_rgba(0,0,0,.6)] backdrop-blur-2xl lg:hidden">
           <div className="grid gap-1 mb-3">
             {navLinks.map((item) => (
-              <Link key={item.href} href={item.href} onClick={() => setOpen(false)}
+              <Link key={item.href} href={sectionHref(item.href)} onClick={() => setOpen(false)}
                 className="rounded-[12px] px-4 py-3 text-[0.88rem] font-medium text-[var(--muted)] transition hover:bg-white/5 hover:text-[var(--text)]">
                 {item.label}
               </Link>
@@ -162,8 +167,9 @@ export function SiteNav() {
               </>
             )}
           </div>
-        </div>
+        </motion.div>
       )}
+      </AnimatePresence>
     </div>
   );
 }

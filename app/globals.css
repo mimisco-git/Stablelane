@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
 :root {
   --bg: #060e09;
@@ -18,8 +19,33 @@
   --font-size-base: 16px;
 }
 
+
+/* shadcn/ui tokens, mapped onto the Stablelane palette above.
+   Kept separate from --accent so existing var(--accent) usages are untouched. */
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--text);
+  --color-primary: var(--accent);
+  --color-primary-foreground: #08100b;
+  --color-secondary: var(--accent-2);
+  --color-secondary-foreground: #08100b;
+  --color-muted: var(--surface-2);
+  --color-muted-foreground: var(--muted);
+  --color-destructive: var(--danger);
+  --color-border: var(--line-soft);
+  --color-input: var(--line-soft);
+  --color-ring: rgba(201, 255, 96, 0.5);
+  --font-display: var(--font-cormorant);
+}
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+html.lenis, html.lenis body { height: auto; }
+html.lenis { scroll-behavior: auto; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
 
 body {
   min-height: 100vh;
@@ -93,3 +119,19 @@ body > * { position: relative; z-index: 1; }
 
 /* Smooth hover transitions on interactive elements */
 button, a { transition-property: color, background-color, border-color, transform, box-shadow, opacity; transition-duration: 180ms; transition-timing-function: cubic-bezier(0.4,0,0.2,1); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-\[ticker_50s_linear_infinite\], .animate-ticker { animation: none !important; }
+}
+.animate-ticker { animation: ticker 50s linear infinite; }
+.animate-ticker:hover { animation-play-state: paused; }
+
+/* Landing hero entrance: CSS-only so it plays on first paint, without waiting for JS. */
+@keyframes heroRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes heroWord { from { transform: translateY(110%); } to { transform: none; } }
+.hero-rise { animation: heroRise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.hero-word { animation: heroWord 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise, .hero-word { animation: none; }
+}
