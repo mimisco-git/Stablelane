@@ -10,13 +10,13 @@
   --bg-3: #0f1d14;
   --surface: rgba(12, 22, 15, 0.85);
   --surface-2: rgba(255, 255, 255, 0.04);
-  --line: rgba(201, 255, 96, 0.12);
+  --line: rgba(208, 251, 103, 0.12);
   --line-soft: rgba(255, 255, 255, 0.07);
   --text: #eaf3ea;
   --muted: #9aab9f;
   --muted-2: #748278;
-  --accent: #c9ff60;
-  --accent-2: #5fd88a;
+  --accent: #d0fb67;
+  --accent-2: #56d68b;
   --accent-3: #d8c48b;
   --danger: #ff8b8b;
   --font-size-base: 16px;
@@ -39,7 +39,7 @@
   --color-destructive: var(--danger);
   --color-border: var(--line-soft);
   --color-input: var(--line-soft);
-  --color-ring: rgba(201, 255, 96, 0.5);
+  --color-ring: rgba(208, 251, 103, 0.5);
   --font-display: var(--font-cormorant);
 }
 
@@ -53,8 +53,8 @@ html.lenis { scroll-behavior: auto; }
 body {
   min-height: 100vh;
   background:
-    radial-gradient(ellipse 120% 60% at 15% 0%, rgba(103,213,138,0.09) 0%, transparent 60%),
-    radial-gradient(ellipse 80% 50% at 85% 5%, rgba(201,255,96,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 120% 60% at 15% 0%, rgba(86,214,139,0.09) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 50% at 85% 5%, rgba(208,251,103,0.06) 0%, transparent 50%),
     radial-gradient(ellipse 60% 80% at 50% 100%, rgba(6,12,8,0.8) 0%, transparent 60%),
     linear-gradient(180deg, #060e09 0%, #080f0b 40%, #050b07 100%);
   color: var(--text);
@@ -92,7 +92,7 @@ body::after {
 
 body > * { position: relative; z-index: 1; }
 
-::selection { background: rgba(201,255,96,0.2); }
+::selection { background: rgba(208,251,103,0.2); }
 
 /* Ticker */
 @keyframes ticker {
@@ -116,7 +116,7 @@ html { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.1) transparent
 
 /* Premium focus styles */
 *:focus-visible {
-  outline: 1.5px solid rgba(201,255,96,0.5);
+  outline: 1.5px solid rgba(208,251,103,0.5);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -194,8 +194,8 @@ body:has(.app-scope)::before { opacity: 0.45; }
   transition: border-color 160ms, background-color 160ms, box-shadow 160ms;
 }
 .app-scope :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea):focus {
-  border-color: rgba(201, 255, 96, 0.35);
-  box-shadow: 0 0 0 3px rgba(201, 255, 96, 0.08);
+  border-color: rgba(208, 251, 103, 0.35);
+  box-shadow: 0 0 0 3px rgba(208, 251, 103, 0.08);
   outline: none;
 }
 .app-nav-scroll { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.08) transparent; }
@@ -267,7 +267,7 @@ html {
   inset: 0;
   border-radius: inherit;
   padding: 1px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05) 35%, rgba(255, 255, 255, 0.02) 70%, rgba(201, 255, 96, 0.08));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05) 35%, rgba(255, 255, 255, 0.02) 70%, rgba(208, 251, 103, 0.08));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);

@@ -158,7 +158,7 @@ export function WorkspaceSettingsForm() {
       </div>
 
       {message && (
-        <div className="rounded-2xl border border-[var(--line)] bg-[rgba(201,255,96,.08)] px-4 py-3 text-[0.84rem] text-[var(--accent)]">
+        <div className="rounded-2xl border border-[var(--line)] bg-[rgba(208,251,103,.08)] px-4 py-3 text-[0.84rem] text-[var(--accent)]">
           {message}
         </div>
       )}

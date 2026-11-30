@@ -224,7 +224,7 @@ export function InvoiceTemplates() {
         )}
 
         {creating && (
-          <div className="rounded-[20px] border border-[var(--line)] bg-[rgba(201,255,96,.04)] p-5">
+          <div className="rounded-[20px] border border-[var(--line)] bg-[rgba(208,251,103,.04)] p-5">
             <div className="mb-3 font-semibold text-[var(--accent)]">New template</div>
             <div className="grid gap-3">
               <input
@@ -250,7 +250,7 @@ export function InvoiceTemplates() {
       </div>
 
       {message && (
-        <div className="rounded-2xl border border-[var(--line)] bg-[rgba(201,255,96,.08)] px-4 py-3 text-[0.84rem] font-semibold text-[var(--accent)]">
+        <div className="rounded-2xl border border-[var(--line)] bg-[rgba(208,251,103,.08)] px-4 py-3 text-[0.84rem] font-semibold text-[var(--accent)]">
           {message}
         </div>
       )}

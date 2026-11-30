@@ -188,9 +188,9 @@ export function EscrowMini() {
   }
 
   const statusColor = (s: EscrowRecord["status"]) => {
-    if (s === "funded") return "bg-[rgba(201,255,96,.12)] text-[var(--accent)]";
+    if (s === "funded") return "bg-[rgba(208,251,103,.12)] text-[var(--accent)]";
     if (s === "pending_release") return "bg-[rgba(216,196,139,.12)] text-[var(--accent-3)]";
-    return "bg-[rgba(103,213,138,.12)] text-[var(--accent-2)]";
+    return "bg-[rgba(86,214,139,.12)] text-[var(--accent-2)]";
   };
 
   const statusLabel = (s: EscrowRecord["status"]) => {
@@ -283,7 +283,7 @@ export function EscrowMini() {
                   {r.releaseTx && <div className="flex justify-between"><span>Release tx</span><a href={`https://explorer.testnet.arc.io/tx/${r.releaseTx}`} target="_blank" rel="noopener noreferrer" className="font-mono text-[var(--accent)]">{shortHash(r.releaseTx)} ↗</a></div>}
                 </div>
                 {r.status === "funded" && (
-                  <button onClick={() => releaseEscrow(r)} disabled={loading} className="w-full rounded-xl border border-[var(--line)] bg-[rgba(201,255,96,.08)] px-4 py-3 text-[0.88rem] font-bold text-[var(--accent)] transition hover:bg-[rgba(201,255,96,.12)] disabled:opacity-50">
+                  <button onClick={() => releaseEscrow(r)} disabled={loading} className="w-full rounded-xl border border-[var(--line)] bg-[rgba(208,251,103,.08)] px-4 py-3 text-[0.88rem] font-bold text-[var(--accent)] transition hover:bg-[rgba(208,251,103,.12)] disabled:opacity-50">
                     {loading ? "Releasing..." : "Release to recipient"}
                   </button>
                 )}
@@ -301,7 +301,7 @@ export function EscrowMini() {
       {message && (
         <div className={`rounded-2xl px-4 py-3 text-[0.84rem] font-semibold ${
           msgType === "ok"
-            ? "border border-[var(--line)] bg-[rgba(201,255,96,.08)] text-[var(--accent)]"
+            ? "border border-[var(--line)] bg-[rgba(208,251,103,.08)] text-[var(--accent)]"
             : "border border-white/8 bg-white/3 text-red-400"
         }`}>
           {message}

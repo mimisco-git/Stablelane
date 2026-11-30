@@ -37,10 +37,10 @@ export function ClientPageShell({ children, wide = false }: { children: ReactNod
       <div className={cn("mx-auto w-full", wide ? "max-w-[960px]" : "max-w-[1040px]")}>
         <header className="mb-8 flex items-center justify-between gap-4 sm:mb-10">
           <Link href="/" className="inline-flex items-center gap-2.5" aria-label="Stablelane home">
-<BrandLockup size={44} textClassName="text-[1.2rem]" />
+<BrandLockup size={24} />
           </Link>
           <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 text-[0.75rem] text-[#a9b8ad]">
-            <span className="size-1.5 rounded-full bg-[#67d58a]" aria-hidden />
+            <span className="size-1.5 rounded-full bg-[#56d68b]" aria-hidden />
             Arc testnet
           </span>
         </header>
@@ -74,8 +74,8 @@ export function Eyebrow({ children }: { children: ReactNode }) {
 }
 
 const pillTones = {
-  success: "border-[rgba(103,213,138,.25)] bg-[rgba(103,213,138,.08)] text-[#8fe3a8]",
-  info: "border-[rgba(201,255,96,.25)] bg-[rgba(201,255,96,.07)] text-[var(--accent)]",
+  success: "border-[rgba(86,214,139,.25)] bg-[rgba(86,214,139,.08)] text-[#8fe3a8]",
+  info: "border-[rgba(208,251,103,.25)] bg-[rgba(208,251,103,.07)] text-[var(--accent)]",
   neutral: "border-white/[0.08] bg-white/[0.03] text-[#a9b8ad]",
 };
 

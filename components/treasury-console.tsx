@@ -252,7 +252,7 @@ export function TreasuryConsole() {
     <div className="grid gap-4">
 
       {/* Connected wallet card */}
-      <div className="rounded-[20px] border border-[var(--line)] bg-[rgba(201,255,96,.05)] p-5">
+      <div className="rounded-[20px] border border-[var(--line)] bg-[rgba(208,251,103,.05)] p-5">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
           <div>
             <div className="mb-1 text-[0.72rem] font-bold uppercase tracking-[0.1em] text-[var(--accent)]">Connected wallet</div>
@@ -444,7 +444,7 @@ export function TreasuryConsole() {
       {message && (
         <div className={`rounded-2xl px-4 py-3 text-[0.84rem] font-semibold ${
           messageType === "ok"
-            ? "border border-[var(--line)] bg-[rgba(201,255,96,.08)] text-[var(--accent)]"
+            ? "border border-[var(--line)] bg-[rgba(208,251,103,.08)] text-[var(--accent)]"
             : "border border-white/8 bg-white/3 text-red-400"
         }`}>
           {message}

@@ -172,10 +172,10 @@ export function OnboardingFlow() {
         <div className="w-full max-w-lg">
           {/* Logo */}
           <div className="mb-8 text-center">
-            <BrandLockup size={54} textClassName="text-[1.5rem]" />
+            <BrandLockup size={32} />
           </div>
           <div className="relative overflow-hidden rounded-[28px] border border-white/8 bg-[linear-gradient(180deg,rgba(14,25,18,.96),rgba(10,18,13,.92))] p-8 shadow-[0_28px_90px_rgba(0,0,0,.5)]">
-            <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[radial-gradient(circle,rgba(201,255,96,.08),transparent_70%)]" />
+            <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[radial-gradient(circle,rgba(208,251,103,.08),transparent_70%)]" />
             <div className="relative">{children}</div>
           </div>
         </div>
@@ -186,7 +186,7 @@ export function OnboardingFlow() {
   // WELCOME
   if (step === "welcome") return (
     <Card>
-      <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[rgba(201,255,96,.08)] px-3 py-1.5 text-[0.72rem] font-bold uppercase tracking-[0.1em] text-[var(--accent)]">
+      <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[rgba(208,251,103,.08)] px-3 py-1.5 text-[0.72rem] font-bold uppercase tracking-[0.1em] text-[var(--accent)]">
         <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
         Welcome to Stablelane
       </div>
@@ -266,7 +266,7 @@ export function OnboardingFlow() {
                 onClick={() => setRoleType(r)}
                 className={`rounded-2xl border py-3.5 text-[0.92rem] font-bold transition ${
                   roleType === r
-                    ? "border-[var(--accent)] bg-[rgba(201,255,96,.12)] text-[var(--accent)]"
+                    ? "border-[var(--accent)] bg-[rgba(208,251,103,.12)] text-[var(--accent)]"
                     : "border-white/8 bg-white/3 text-[var(--muted)] hover:bg-white/5"
                 }`}
               >

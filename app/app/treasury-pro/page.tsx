@@ -111,7 +111,7 @@ export default function TreasuryProPage() {
 
         <div className="mb-6 grid gap-3 grid-cols-2 lg:grid-cols-4 lg:gap-4">
           {statCards.map((s, i) => (
-            <div key={i} className={`rounded-[20px] border p-5 ${s.accent ? "border-[rgba(201,255,96,.25)] bg-[rgba(201,255,96,.06)]" : "border-[var(--line)] bg-[var(--surface)]"}`}>
+            <div key={i} className={`rounded-[20px] border p-5 ${s.accent ? "border-[rgba(208,251,103,.25)] bg-[rgba(208,251,103,.06)]" : "border-[var(--line)] bg-[var(--surface)]"}`}>
               <div className="mb-1 text-[0.72rem] font-bold uppercase tracking-[0.08em] text-[var(--muted)]">{s.label}</div>
               <div className={`num font-medium leading-none text-[1.6rem] ${s.accent ? "text-[var(--accent)]" : "text-[var(--text)]"}`}>{s.value}</div>
               <div className="text-[0.74rem] text-[var(--muted)]">{s.sub}</div>
@@ -165,7 +165,7 @@ export default function TreasuryProPage() {
                 <div className="grid gap-2">
                   <div className="flex items-center justify-between rounded-[14px] bg-white/3 px-3 py-2.5">
                     <span className="text-[0.82rem] text-[var(--muted)]">Milestone releases</span>
-                    <span className="rounded-full bg-[rgba(201,255,96,.15)] px-2 py-0.5 text-[0.72rem] font-bold text-[var(--accent)]">{data.pendingReleases}</span>
+                    <span className="rounded-full bg-[rgba(208,251,103,.15)] px-2 py-0.5 text-[0.72rem] font-bold text-[var(--accent)]">{data.pendingReleases}</span>
                   </div>
                   <div className="flex items-center justify-between rounded-[14px] bg-white/3 px-3 py-2.5">
                     <span className="text-[0.82rem] text-[var(--muted)]">Overdue invoices</span>
@@ -176,7 +176,7 @@ export default function TreasuryProPage() {
               <div className="rounded-[24px] border border-[var(--line)] bg-[var(--surface)] p-5">
                 <h3 className="mb-3 text-[0.88rem] font-bold">Quick actions</h3>
                 <div className="grid gap-2">
-                  <button onClick={() => setTab("yield")} className="w-full rounded-[14px] bg-[rgba(201,255,96,.1)] px-4 py-3 text-[0.84rem] font-semibold text-[var(--accent)] transition hover:bg-[rgba(201,255,96,.15)]">Earn yield with USYC →</button>
+                  <button onClick={() => setTab("yield")} className="w-full rounded-[14px] bg-[rgba(208,251,103,.1)] px-4 py-3 text-[0.84rem] font-semibold text-[var(--accent)] transition hover:bg-[rgba(208,251,103,.15)]">Earn yield with USYC →</button>
                   <button onClick={() => setTab("multichain")} className="w-full surface-inset px-4 py-3 text-[0.84rem] font-semibold text-[var(--text)] transition hover:bg-white/6">Bridge from other chains →</button>
                 </div>
               </div>
@@ -241,7 +241,7 @@ export default function TreasuryProPage() {
                 <h3 className="text-base font-bold">Cross-chain USDC funding via CCTP</h3>
                 <p className="text-[0.82rem] text-[var(--muted)]">Fund Arc escrows from USDC held on any supported chain. Client never needs to manually bridge.</p>
               </div>
-              <div className="rounded-full border border-[var(--line)] bg-[rgba(201,255,96,.06)] px-3 py-1 text-[0.72rem] font-bold text-[var(--accent)]">CCTP V2</div>
+              <div className="rounded-full border border-[var(--line)] bg-[rgba(208,251,103,.06)] px-3 py-1 text-[0.72rem] font-bold text-[var(--accent)]">CCTP V2</div>
             </div>
             <div className="mb-5 grid gap-3 lg:grid-cols-3">
               {[
@@ -252,13 +252,13 @@ export default function TreasuryProPage() {
                 <div key={i} className="surface p-4">
                   <div className="mb-2 flex items-center justify-between">
                     <span className="font-semibold text-[0.86rem]">{chain.chain}</span>
-                    <span className="rounded-full bg-[rgba(201,255,96,.12)] px-2 py-0.5 text-[0.68rem] font-bold text-[var(--accent)]">{chain.status}</span>
+                    <span className="rounded-full bg-[rgba(208,251,103,.12)] px-2 py-0.5 text-[0.68rem] font-bold text-[var(--accent)]">{chain.status}</span>
                   </div>
                   <div className="text-[0.72rem] text-[var(--muted)]">CCTP Domain: {chain.domain}</div>
                 </div>
               ))}
             </div>
-            <div className="rounded-[18px] border border-[rgba(201,255,96,.2)] bg-[rgba(201,255,96,.04)] p-5">
+            <div className="rounded-[18px] border border-[rgba(208,251,103,.2)] bg-[rgba(208,251,103,.04)] p-5">
               <div className="mb-3 text-[0.82rem] font-bold text-[var(--accent)]">Flow: client funds Stablelane escrow from any chain</div>
               <div className="grid gap-2">
                 {[
@@ -270,7 +270,7 @@ export default function TreasuryProPage() {
                   "Escrow funded. Freelancer starts work. One flow.",
                 ].map((step, i) => (
                   <div key={i} className="flex items-start gap-3 text-[0.82rem]">
-                    <span className="shrink-0 flex h-5 w-5 items-center justify-center rounded-full bg-[rgba(201,255,96,.15)] text-[0.68rem] font-bold text-[var(--accent)]">{i + 1}</span>
+                    <span className="shrink-0 flex h-5 w-5 items-center justify-center rounded-full bg-[rgba(208,251,103,.15)] text-[0.68rem] font-bold text-[var(--accent)]">{i + 1}</span>
                     <span className="text-[var(--muted)]">{step}</span>
                   </div>
                 ))}

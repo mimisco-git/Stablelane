@@ -67,7 +67,7 @@ export default function PayoutsPage() {
             ) : (
               <div className="grid gap-3">
                 {/* Total summary */}
-                <div className="flex items-center justify-between rounded-2xl border border-[var(--line)] bg-[rgba(201,255,96,.04)] px-4 py-3">
+                <div className="flex items-center justify-between rounded-2xl border border-[var(--line)] bg-[rgba(208,251,103,.04)] px-4 py-3">
                   <span className="text-[0.8rem] font-bold uppercase tracking-[0.08em] text-[var(--muted-2)]">Total payable</span>
                   <span className="num font-medium leading-none text-[1.3rem] text-[var(--accent)]">
                     {Object.values(splitTotals).reduce((sum, d) => sum + d.total, 0).toFixed(2)} {Object.values(splitTotals)[0]?.currency || "USDC"}

@@ -44,7 +44,7 @@ export function InlineNotice({
 }) {
   const styles =
     tone === "success"
-      ? "border-[rgba(201,255,96,.16)] bg-[rgba(201,255,96,.05)] [&_strong]:text-[var(--accent)]"
+      ? "border-[rgba(208,251,103,.16)] bg-[rgba(208,251,103,.05)] [&_strong]:text-[var(--accent)]"
       : tone === "warning"
         ? "border-[rgba(216,196,139,.18)] bg-[rgba(216,196,139,.05)] [&_strong]:text-[var(--accent-3)]"
         : "border-white/[0.07] bg-white/[0.02] [&_strong]:text-[#e4ebe4]";

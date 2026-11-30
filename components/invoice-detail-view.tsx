@@ -148,7 +148,7 @@ export function InvoiceDetailView({ invoiceId }: InvoiceDetailViewProps) {
 
   return (
     <div className="grid gap-4">
-      <div className="rounded-[20px] border border-[var(--line)] bg-[rgba(201,255,96,.08)] p-4 text-[0.84rem] leading-6 text-[var(--accent)]">
+      <div className="rounded-[20px] border border-[var(--line)] bg-[rgba(208,251,103,.08)] p-4 text-[0.84rem] leading-6 text-[var(--accent)]">
         This invoice is loaded from <strong>{source === "workspace" ? "your workspace records" : "your browser drafts"}</strong>.
       </div>
 

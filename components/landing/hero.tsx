@@ -35,7 +35,7 @@ export function Hero() {
               href="/app"
               className="group inline-flex items-center gap-2.5 rounded-full border border-white/[0.09] bg-white/[0.03] py-1.5 pl-1.5 pr-3.5 text-[0.78rem] text-[#a9b4ad] transition-colors hover:border-white/[0.16] hover:text-[#eef3ec]"
             >
-              <span className="rounded-full bg-[rgba(201,255,96,0.12)] px-2.5 py-0.5 text-[0.7rem] font-semibold text-[#c9ff60]">
+              <span className="rounded-full bg-[rgba(208,251,103,0.12)] px-2.5 py-0.5 text-[0.7rem] font-semibold text-[#d0fb67]">
                 Live
               </span>
               Running on Arc testnet
@@ -47,7 +47,7 @@ export function Hero() {
             {headline.map((word, i) => (
               <span key={i} className="-mb-[0.16em] inline-block overflow-hidden pb-[0.16em] align-bottom">
                 <span
-                  className={`hero-word inline-block ${word.accent ? "italic text-[#c9ff60]" : ""}`}
+                  className={`hero-word inline-block ${word.accent ? "italic text-[#d0fb67]" : ""}`}
                   style={{ animationDelay: `${0.06 + i * 0.05}s` }}
                 >
                   {word.text}
@@ -122,7 +122,7 @@ export function Hero() {
                 href="https://explorer.testnet.arc.io"
                 target="_blank"
                 rel="noreferrer"
-                className="hit-area inline-flex items-center gap-1 text-[0.78rem] text-[#66726b] transition-colors hover:text-[#c9ff60]"
+                className="hit-area inline-flex items-center gap-1 text-[0.78rem] text-[#66726b] transition-colors hover:text-[#d0fb67]"
               >
                 Arcscan <ArrowUpRight className="size-3" />
               </a>

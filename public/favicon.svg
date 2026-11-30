@@ -1,10 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="412 50 700 700" fill="none">
-  <!-- Stablelane favicon: the bright lane from the Stablelane mark, simplified for 16-48px. -->
-  <defs>
-    <linearGradient id="g" x1="458" y1="0" x2="1067" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#0099D8"/><stop offset="1" stop-color="#00E8ED"/>
-    </linearGradient>
-  </defs>
-  <rect x="412" y="50" width="700" height="700" rx="158" fill="#030817"/>
-  <g transform="translate(762 400) scale(1.02) translate(-762 -400)"><path d="M806 305 L1059 305 Q1067 305 1061 311 L1013 357 Q1009 361 1002 361 L886 361 Q852 361 828 385 L742 471 Q718 495 684 495 L466 495 Q458 495 464 489 L512 443 Q516 439 523 439 L614 439 Q648 439 672 415 L758 329 Q782 305 806 305Z" fill="url(#g)"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="148 196 430 430" fill="none">
+  <!-- Stablelane favicon: the two-lane mark on the brand's deep green tile. -->
+  <rect x="148" y="196" width="430" height="430" rx="96" fill="#04140B"/>
+  <path d="M395.0 310.5 L381.1 312.5 L368.2 316.5 L354.3 323.5 L347.4 328.5 L232.5 437.5 L291.9 437.5 L300.7 434.5 L311.6 427.5 L320.5 419.5 L369.0 372.5 L379.0 365.5 L393.9 359.5 L397.9 358.5 L415.0 357.5 L506.9 356.5 L509.9 355.5 L514.7 352.5 L553.7 313.5 L555.7 310.5Z" fill="#D0FB67"/>
+  <path d="M431.0 383.5 L422.2 384.5 L410.3 387.5 L392.5 396.5 L384.5 402.5 L374.5 412.5 L339.2 450.5 L333.1 455.5 L324.0 460.5 L310.0 464.5 L219.2 465.5 L215.3 467.5 L172.1 510.5 L234.0 511.5 L308.0 511.5 L325.9 510.5 L340.8 506.5 L356.5 498.5 L368.5 489.5 L407.6 448.5 L420.9 437.5 L431.9 432.5 L444.0 429.5 L507.6 428.5 L551.8 383.5Z" fill="#56D68B"/>
 </svg>

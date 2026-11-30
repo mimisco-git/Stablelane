@@ -46,7 +46,7 @@ export function SettlementCard() {
       {/* Glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-10 -z-10 rounded-[48px] bg-[radial-gradient(60%_60%_at_60%_35%,rgba(201,255,96,0.16),transparent_70%)] blur-2xl"
+        className="pointer-events-none absolute -inset-10 -z-10 rounded-[48px] bg-[radial-gradient(60%_60%_at_60%_35%,rgba(208,251,103,0.16),transparent_70%)] blur-2xl"
       />
 
       {/* Invoice */}
@@ -75,7 +75,7 @@ export function SettlementCard() {
           </div>
           <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
             <motion.div
-              className="h-full rounded-full bg-[linear-gradient(90deg,#9be15d,#c9ff60)]"
+              className="h-full rounded-full bg-[linear-gradient(90deg,#9be15d,#d0fb67)]"
               initial={false}
               animate={{ width: `${(releasedTotal / 12400) * 100}%` }}
               transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
@@ -94,14 +94,14 @@ export function SettlementCard() {
                 className={cn(
                   "relative flex items-center gap-3 overflow-hidden rounded-[14px] border px-3.5 py-3 transition-colors duration-500",
                   state === "released"
-                    ? "border-[rgba(201,255,96,0.16)] bg-[rgba(201,255,96,0.05)]"
+                    ? "border-[rgba(208,251,103,0.16)] bg-[rgba(208,251,103,0.05)]"
                     : "border-white/[0.06] bg-white/[0.02]",
                 )}
               >
                 {state === "releasing" && (
                   <motion.span
                     aria-hidden="true"
-                    className="absolute inset-y-0 left-0 bg-[rgba(201,255,96,0.09)]"
+                    className="absolute inset-y-0 left-0 bg-[rgba(208,251,103,0.09)]"
                     initial={{ width: "0%" }}
                     animate={{ width: "100%" }}
                     transition={{ duration: PHASE_MS[1] / 1000, ease: "easeInOut" }}
@@ -111,14 +111,14 @@ export function SettlementCard() {
                   className={cn(
                     "relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-colors duration-500",
                     state === "released"
-                      ? "border-[rgba(201,255,96,0.35)] bg-[rgba(201,255,96,0.12)] text-[#c9ff60]"
+                      ? "border-[rgba(208,251,103,0.35)] bg-[rgba(208,251,103,0.12)] text-[#d0fb67]"
                       : "border-white/10 text-[#6f7b74]",
                   )}
                 >
                   {state === "released" ? (
                     <Check className="size-3.5" strokeWidth={2.4} />
                   ) : state === "releasing" ? (
-                    <span className="h-2 w-2 animate-pulse rounded-full bg-[#c9ff60]" />
+                    <span className="h-2 w-2 animate-pulse rounded-full bg-[#d0fb67]" />
                   ) : (
                     <Lock className="size-3" strokeWidth={2} />
                   )}
@@ -137,7 +137,7 @@ export function SettlementCard() {
 
         {/* Footer */}
         <div className="mt-5 flex items-center justify-end gap-2 border-t border-white/[0.06] pt-4">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#5fd88a]" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#56d68b]" />
           <span className={cn(mono, "text-[0.7rem] text-[#6f7b74]")}>Arc · escrow 0x7a3f…c91e</span>
         </div>
       </div>
@@ -158,13 +158,13 @@ export function SettlementCard() {
             <li key={s.role}>
               <div className="mb-1 flex justify-between text-[0.7rem]">
                 <span className="text-[#8b978f]">{s.role}</span>
-                <span className={cn(mono, released ? "text-[#c9ff60]" : "text-[#6f7b74]")}>
+                <span className={cn(mono, released ? "text-[#d0fb67]" : "text-[#6f7b74]")}>
                   {released ? `+${usd((6400 * s.pct) / 100)}` : `${s.pct}%`}
                 </span>
               </div>
               <div className="h-1 overflow-hidden rounded-full bg-white/[0.06]">
                 <motion.div
-                  className="h-full rounded-full bg-[#c9ff60]/80"
+                  className="h-full rounded-full bg-[#d0fb67]/80"
                   initial={false}
                   animate={{ width: released ? `${s.pct}%` : "0%" }}
                   transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
@@ -186,7 +186,7 @@ export function SettlementCard() {
               transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
               className={cn(panel, "flex items-center gap-3 bg-[rgba(14,22,17,0.94)] px-4 py-3")}
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#c9ff60] text-[#08100b]">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#d0fb67] text-[#08100b]">
                 <Zap className="size-4" strokeWidth={2.2} />
               </span>
               <span>
@@ -205,7 +205,7 @@ export function SettlementCard() {
           key={released ? "86" : "82"}
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
-          className={cn(mono, "text-[0.9rem] font-medium", released ? "text-[#c9ff60]" : "text-[#eef3ec]")}
+          className={cn(mono, "text-[0.9rem] font-medium", released ? "text-[#d0fb67]" : "text-[#eef3ec]")}
         >
           {released ? "86" : "82"}
         </motion.span>

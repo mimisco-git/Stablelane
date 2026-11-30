@@ -4,8 +4,8 @@ type StatusPillProps = {
 };
 
 const tones = {
-  done: { wrap: "border-[rgba(201,255,96,.18)] bg-[rgba(201,255,96,.07)] text-[#d6ff8a]", dot: "bg-[var(--accent)]" },
-  live: { wrap: "border-[rgba(95,216,138,.2)] bg-[rgba(95,216,138,.08)] text-[#8fe8ad]", dot: "bg-[var(--accent-2)]" },
+  done: { wrap: "border-[rgba(208,251,103,.18)] bg-[rgba(208,251,103,.07)] text-[#d6ff8a]", dot: "bg-[var(--accent)]" },
+  live: { wrap: "border-[rgba(86,214,139,.2)] bg-[rgba(86,214,139,.08)] text-[#8fe8ad]", dot: "bg-[var(--accent-2)]" },
   lock: { wrap: "border-[rgba(216,196,139,.2)] bg-[rgba(216,196,139,.07)] text-[#e3d3a5]", dot: "bg-[var(--accent-3)]" },
   neutral: { wrap: "border-white/[0.08] bg-white/[0.03] text-[#a3b0a8]", dot: "bg-[#6f7d74]" },
 } as const;

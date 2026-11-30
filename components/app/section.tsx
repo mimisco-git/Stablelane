@@ -52,7 +52,7 @@ export function PrimaryLink({ href, children, className }: { href: string; child
     <Link
       href={href}
       className={cn(
-        "inline-flex h-10 items-center gap-2 rounded-[12px] bg-[var(--accent)] px-4 text-[0.86rem] font-bold text-[#08100b] shadow-[0_8px_30px_-10px_rgba(201,255,96,.5)] transition hover:-translate-y-px [&_svg]:size-4",
+        "inline-flex h-10 items-center gap-2 rounded-[12px] bg-[var(--accent)] px-4 text-[0.86rem] font-bold text-[#08100b] shadow-[0_8px_30px_-10px_rgba(208,251,103,.5)] transition hover:-translate-y-px [&_svg]:size-4",
         className,
       )}
     >

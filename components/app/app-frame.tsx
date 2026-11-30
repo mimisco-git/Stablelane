@@ -48,7 +48,7 @@ function unreadCount(): number {
 function Brand() {
   return (
     <Link href="/app" className="flex items-center gap-2.5 px-2">
-<BrandLockup size={44} textClassName="text-[1.2rem]" />
+<BrandLockup size={24} />
     </Link>
   );
 }
@@ -95,7 +95,7 @@ function Sidebar({ onNavigate, hideBrand = false }: { onNavigate?: () => void; h
         <Link
           href="/app/invoices/new"
           onClick={onNavigate}
-          className="flex h-10 w-full items-center justify-center gap-2 rounded-[12px] bg-[var(--accent)] text-[0.86rem] font-bold text-[#08100b] shadow-[0_8px_30px_-8px_rgba(201,255,96,.45)] transition hover:-translate-y-px hover:shadow-[0_12px_36px_-8px_rgba(201,255,96,.6)]"
+          className="flex h-10 w-full items-center justify-center gap-2 rounded-[12px] bg-[var(--accent)] text-[0.86rem] font-bold text-[#08100b] shadow-[0_8px_30px_-8px_rgba(208,251,103,.45)] transition hover:-translate-y-px hover:shadow-[0_12px_36px_-8px_rgba(208,251,103,.6)]"
         >
           <Plus className="size-4" strokeWidth={2.5} />
           New invoice
@@ -134,7 +134,7 @@ function Sidebar({ onNavigate, hideBrand = false }: { onNavigate?: () => void; h
                       />
                       {item.label}
                       {item.label === "Agent" ? (
-                        <span className="ml-auto rounded-full border border-[rgba(201,255,96,.2)] px-1.5 py-px text-[0.58rem] font-semibold uppercase tracking-[0.08em] text-[var(--accent)]">
+                        <span className="ml-auto rounded-full border border-[rgba(208,251,103,.2)] px-1.5 py-px text-[0.58rem] font-semibold uppercase tracking-[0.08em] text-[var(--accent)]">
                           AI
                         </span>
                       ) : null}
@@ -149,7 +149,7 @@ function Sidebar({ onNavigate, hideBrand = false }: { onNavigate?: () => void; h
 
       <div className="shrink-0 border-t border-white/[0.06] p-3">
         <div className="flex items-center gap-2.5 rounded-[14px] px-1.5 py-1.5">
-          <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#c9ff60,#5fd88a)] text-[0.7rem] font-bold text-[#08100b]">
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#d0fb67,#56d68b)] text-[0.7rem] font-bold text-[#08100b]">
             {initials}
           </span>
           <div className="min-w-0 flex-1">
@@ -240,7 +240,7 @@ function SessionStrip() {
   const { supabase, email, wallet, ready } = useSession();
   if (!ready || email || wallet) return null;
   return (
-    <div className="border-b border-[rgba(201,255,96,.1)] bg-[rgba(201,255,96,.045)]">
+    <div className="border-b border-[rgba(208,251,103,.1)] bg-[rgba(208,251,103,.045)]">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2.5 text-[0.8rem] sm:px-6 lg:px-8">
         <span className="flex items-center gap-2 text-[#cfe9a0]">
           <span className="size-1.5 rounded-full bg-[var(--accent)]" />

@@ -43,7 +43,7 @@ function ToolResultCard({ result }: { result: ToolResult }) {
   };
 
   return (
-    <div className="rounded-[14px] border border-[rgba(201,255,96,.2)] bg-[rgba(201,255,96,.04)] p-3 text-[0.78rem]">
+    <div className="rounded-[14px] border border-[rgba(208,251,103,.2)] bg-[rgba(208,251,103,.04)] p-3 text-[0.78rem]">
       <div className="mb-2 flex items-center gap-2">
         <Zap className="size-3.5 text-[var(--accent)]" aria-hidden />
         <span className="font-bold text-[var(--accent)]">{toolLabel[result.tool] || result.tool}</span>
@@ -180,7 +180,7 @@ export default function AgentPage() {
             <div ref={listRef} className="flex-1 overflow-y-auto p-6 space-y-5">
               {messages.map((msg, i) => (
                 <div key={i} className={`flex gap-3 ${msg.role === "user" ? "flex-row-reverse" : ""}`}>
-                  <div className={`h-8 w-8 shrink-0 rounded-full flex items-center justify-center text-[0.7rem] font-bold ${msg.role === "agent" ? "bg-[rgba(201,255,96,.15)] text-[var(--accent)]" : "bg-white/8 text-[var(--muted)]"}`}>
+                  <div className={`h-8 w-8 shrink-0 rounded-full flex items-center justify-center text-[0.7rem] font-bold ${msg.role === "agent" ? "bg-[rgba(208,251,103,.15)] text-[var(--accent)]" : "bg-white/8 text-[var(--muted)]"}`}>
                     {msg.role === "agent" ? "AI" : "You"}
                   </div>
                   <div className={`max-w-[82%] flex flex-col gap-2 ${msg.role === "user" ? "items-end" : "items-start"}`}>
@@ -200,7 +200,7 @@ export default function AgentPage() {
               ))}
               {loading && (
                 <div className="flex gap-3">
-                  <div className="h-8 w-8 shrink-0 rounded-full bg-[rgba(201,255,96,.15)] flex items-center justify-center text-[0.7rem] font-bold text-[var(--accent)]">AI</div>
+                  <div className="h-8 w-8 shrink-0 rounded-full bg-[rgba(208,251,103,.15)] flex items-center justify-center text-[0.7rem] font-bold text-[var(--accent)]">AI</div>
                   <div className="rounded-[18px] bg-white/5 border border-white/8 px-4 py-3">
                     <div className="flex gap-1">
                       {[0,1,2].map(i => <div key={i} className="h-2 w-2 rounded-full bg-[var(--accent)] animate-bounce" style={{ animationDelay: `${i * 0.15}s` }} />)}

@@ -172,7 +172,7 @@ export function InvoicesBoard() {
               onClick={() => setStatusFilter(item)}
               className={`rounded-full px-4 py-2 text-[0.84rem] ${
                 statusFilter === item
-                  ? "border border-[var(--line)] bg-[rgba(201,255,96,.08)] text-[var(--accent)]"
+                  ? "border border-[var(--line)] bg-[rgba(208,251,103,.08)] text-[var(--accent)]"
                   : "border border-white/8 bg-white/3 text-[var(--muted)]"
               }`}
             >
@@ -206,11 +206,11 @@ export function InvoicesBoard() {
       </div>
 
       {sessionEmail ? (
-        <div className="rounded-2xl border border-[var(--line)] bg-[rgba(201,255,96,.08)] px-4 py-3 text-[0.84rem] leading-6 text-[var(--accent)]">
+        <div className="rounded-2xl border border-[var(--line)] bg-[rgba(208,251,103,.08)] px-4 py-3 text-[0.84rem] leading-6 text-[var(--accent)]">
           Signed in as {sessionEmail}. Invoice filtering is now client-scoped, so you can isolate one client relationship or find unlinked drafts that still need cleanup.
         </div>
       ) : localDrafts.length ? (
-        <div className="rounded-2xl border border-[var(--line)] bg-[rgba(201,255,96,.08)] px-4 py-3 text-[0.84rem] leading-6 text-[var(--accent)]">
+        <div className="rounded-2xl border border-[var(--line)] bg-[rgba(208,251,103,.08)] px-4 py-3 text-[0.84rem] leading-6 text-[var(--accent)]">
           Browser drafts are only visible on this device. Sign in to save the next ones to your workspace.
         </div>
       ) : null}

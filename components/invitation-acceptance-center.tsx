@@ -120,7 +120,7 @@ export function InvitationAcceptanceCenter() {
             <div
               key={item.id}
               className={`rounded-2xl border p-4 ${
-                highlighted ? "border-[var(--line)] bg-[rgba(201,255,96,.06)]" : "border-white/8 bg-white/3"
+                highlighted ? "border-[var(--line)] bg-[rgba(208,251,103,.06)]" : "border-white/8 bg-white/3"
               }`}
             >
               <div className="mb-2 flex flex-wrap items-center justify-between gap-3">

@@ -569,7 +569,7 @@ export function InvoiceBuilder({ draftId }: InvoiceBuilderProps) {
             </div>
 
             {message ? (
-              <div className="rounded-2xl border border-[var(--line)] bg-[rgba(201,255,96,.08)] px-4 py-3 text-[0.84rem] text-[var(--accent)]">
+              <div className="rounded-2xl border border-[var(--line)] bg-[rgba(208,251,103,.08)] px-4 py-3 text-[0.84rem] text-[var(--accent)]">
                 {message}
               </div>
             ) : null}
@@ -652,7 +652,7 @@ export function InvoiceBuilder({ draftId }: InvoiceBuilderProps) {
                   navigator.clipboard?.writeText(link);
                   toast("Payment link copied. Share it with your client to pay directly."); setMessage("");
                 }}
-                className="flex items-center justify-between rounded-2xl border border-[var(--line)] bg-[rgba(201,255,96,.06)] px-4 py-3 text-left text-[0.88rem] font-semibold text-[var(--accent)] hover:bg-[rgba(201,255,96,.1)] transition"
+                className="flex items-center justify-between rounded-2xl border border-[var(--line)] bg-[rgba(208,251,103,.06)] px-4 py-3 text-left text-[0.88rem] font-semibold text-[var(--accent)] hover:bg-[rgba(208,251,103,.1)] transition"
               >
                 <span>Copy client payment link</span>
                 <span className="text-[0.8rem] opacity-60">↗</span>

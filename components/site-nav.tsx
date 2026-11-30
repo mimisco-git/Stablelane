@@ -124,8 +124,8 @@ export function SiteNav() {
             : "border-transparent bg-transparent",
         )}
       >
-        <Link href="/" className="flex shrink-0 items-center gap-2.5 rounded-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(201,255,96,.5)]" aria-label="Stablelane home">
-<BrandLockup size={48} textClassName="text-[1.3rem]" />
+        <Link href="/" className="flex shrink-0 items-center gap-2.5 rounded-[12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(208,251,103,.5)]" aria-label="Stablelane home">
+<BrandLockup size={26} />
         </Link>
 
         <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-0.5 lg:flex">
@@ -145,7 +145,7 @@ export function SiteNav() {
                   href={sectionHref(item.href)}
                   aria-current={isActive ? "location" : undefined}
                   className={cn(
-                    "relative block rounded-[10px] px-3.5 py-2 text-[0.84rem] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(201,255,96,.5)]",
+                    "relative block rounded-[10px] px-3.5 py-2 text-[0.84rem] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(208,251,103,.5)]",
                     isActive ? "text-[#f1f5ef]" : "text-[#93a198] hover:text-[#f1f5ef]",
                   )}
                 >
@@ -172,7 +172,7 @@ export function SiteNav() {
             <>
               <Link
                 href="/auth"
-                className="hidden h-10 items-center rounded-[12px] px-3.5 text-[0.86rem] font-medium text-[#c3cec6] transition hover:text-[#f1f5ef] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(201,255,96,.5)] sm:inline-flex"
+                className="hidden h-10 items-center rounded-[12px] px-3.5 text-[0.86rem] font-medium text-[#c3cec6] transition hover:text-[#f1f5ef] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(208,251,103,.5)] sm:inline-flex"
               >
                 Sign in
               </Link>
@@ -188,7 +188,7 @@ export function SiteNav() {
             ref={menuButton}
             type="button"
             onClick={() => (open ? close() : setOpen(true))}
-            className="flex size-11 items-center justify-center rounded-[12px] text-[#c3cec6] transition hover:bg-white/[0.06] hover:text-[#f1f5ef] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(201,255,96,.5)] lg:hidden"
+            className="flex size-11 items-center justify-center rounded-[12px] text-[#c3cec6] transition hover:bg-white/[0.06] hover:text-[#f1f5ef] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(208,251,103,.5)] lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="site-menu"

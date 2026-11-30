@@ -162,7 +162,7 @@ export function EscrowReview({
               key={m.index}
               className={
                 "rounded-[14px] border px-4 py-3.5 " +
-                (requested ? "border-[rgba(201,255,96,.28)] bg-[rgba(201,255,96,.04)]" : "border-white/[0.06] bg-white/[0.02]")
+                (requested ? "border-[rgba(208,251,103,.28)] bg-[rgba(208,251,103,.04)]" : "border-white/[0.06] bg-white/[0.02]")
               }
             >
               <div className="flex items-start justify-between gap-3">
@@ -173,7 +173,7 @@ export function EscrowReview({
                       (released
                         ? "border-transparent bg-[var(--accent)] text-[#08100b]"
                         : requested
-                          ? "border-[rgba(201,255,96,.5)] text-[var(--accent)]"
+                          ? "border-[rgba(208,251,103,.5)] text-[var(--accent)]"
                           : "border-white/[0.1] text-[#6f7d74]")
                     }
                     aria-hidden
@@ -290,7 +290,7 @@ export function EscrowReview({
             "mt-4 rounded-[12px] border px-4 py-3 text-[0.84rem] leading-6 " +
             (notice.tone === "error"
               ? "border-[rgba(255,120,120,.22)] bg-[rgba(255,120,120,.06)] text-[#f3c2c2]"
-              : "border-[rgba(103,213,138,.25)] bg-[rgba(103,213,138,.06)] text-[#bfeccd]")
+              : "border-[rgba(86,214,139,.25)] bg-[rgba(86,214,139,.06)] text-[#bfeccd]")
           }
         >
           {notice.text}{" "}
@@ -383,7 +383,7 @@ function ConcernForm({
 
   if (state === "sent") {
     return (
-      <div role="status" className="mt-3 rounded-[12px] border border-[rgba(103,213,138,.25)] bg-[rgba(103,213,138,.06)] px-4 py-3 text-[0.84rem] leading-6 text-[#bfeccd]">
+      <div role="status" className="mt-3 rounded-[12px] border border-[rgba(86,214,139,.25)] bg-[rgba(86,214,139,.06)] px-4 py-3 text-[0.84rem] leading-6 text-[#bfeccd]">
         <p className="font-medium text-[#d9f5e2]">Concern sent to {sender}.</p>
         <p className="mt-1 text-[#a9c9b4]">
           {emailed ? "They've been emailed and can reply to you directly." : "They'll see it on the invoice in their workspace."} This milestone still
@@ -409,7 +409,7 @@ function ConcernForm({
           aria-invalid={state === "error" && message.trim().length < 10}
           aria-describedby={`${fieldId}-hint`}
           placeholder="Be specific so it can be fixed quickly."
-          className="w-full min-w-0 resize-y rounded-[10px] border border-white/[0.08] bg-white/[0.03] px-3 py-2.5 text-[0.88rem] leading-6 text-[#e4ebe4] placeholder:text-[#6f7d74] focus:border-[rgba(201,255,96,.35)] focus:outline-none"
+          className="w-full min-w-0 resize-y rounded-[10px] border border-white/[0.08] bg-white/[0.03] px-3 py-2.5 text-[0.88rem] leading-6 text-[#e4ebe4] placeholder:text-[#6f7d74] focus:border-[rgba(208,251,103,.35)] focus:outline-none"
         />
         <p id={`${fieldId}-hint`} className="text-[0.76rem] leading-5 text-[#7d8a82]">
           {sender} is notified right away. This doesn't stop the automatic release on {autoReleaseLabel}; only approving it early or agreeing a fix with {sender} changes the outcome.
@@ -426,7 +426,7 @@ function ConcernForm({
           autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="w-full min-w-0 rounded-[10px] border border-white/[0.08] bg-white/[0.03] px-3 py-2.5 text-[0.88rem] text-[#e4ebe4] placeholder:text-[#6f7d74] focus:border-[rgba(201,255,96,.35)] focus:outline-none"
+          className="w-full min-w-0 rounded-[10px] border border-white/[0.08] bg-white/[0.03] px-3 py-2.5 text-[0.88rem] text-[#e4ebe4] placeholder:text-[#6f7d74] focus:border-[rgba(208,251,103,.35)] focus:outline-none"
           placeholder="you@company.com"
         />
       </div>

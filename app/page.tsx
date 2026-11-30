@@ -107,7 +107,7 @@ export default function HomePage() {
                 <Reveal>
                   <div className={eyebrow}>The problem</div>
                   <h2 id="problem-title" className={cn(sectionTitle, "mt-4")}>
-                    60 million workers. <span className="italic text-[#c9ff60]">No financial rails.</span>
+                    60 million workers. <span className="italic text-[#d0fb67]">No financial rails.</span>
                   </h2>
                   <p className={cn(body, "mt-6 max-w-[28rem]")}>
                     Freelancers do real-time work and wait days to be paid, lose a slice of every invoice to fees, and
@@ -120,7 +120,7 @@ export default function HomePage() {
                     <div className="grid grid-cols-[1fr_1fr] bg-white/[0.03] text-[0.7rem] uppercase tracking-[0.16em] sm:grid-cols-[0.9fr_1fr_1fr]">
                       <span className="hidden px-5 py-4 text-[#66726b] sm:block" />
                       <span className="px-5 py-4 text-[#66726b]">Traditional rails</span>
-                      <span className="border-l border-white/[0.06] bg-[rgba(201,255,96,0.04)] px-5 py-4 text-[#c9ff60]">Stablelane on Arc</span>
+                      <span className="border-l border-white/[0.06] bg-[rgba(208,251,103,0.04)] px-5 py-4 text-[#d0fb67]">Stablelane on Arc</span>
                     </div>
                     {comparison.map((row) => (
                       <div key={row.label} className="grid grid-cols-[1fr_1fr] border-t border-white/[0.06] sm:grid-cols-[0.9fr_1fr_1fr]">
@@ -129,8 +129,8 @@ export default function HomePage() {
                           <X className="mt-1 size-3.5 shrink-0 text-[#6f7b74]" />
                           {row.old}
                         </span>
-                        <span className="flex gap-2.5 border-l border-white/[0.06] bg-[rgba(201,255,96,0.03)] px-5 py-4 text-[0.82rem] leading-6 text-[#dfe7dd] sm:py-5">
-                          <Check className="mt-1 size-3.5 shrink-0 text-[#c9ff60]" strokeWidth={2.4} />
+                        <span className="flex gap-2.5 border-l border-white/[0.06] bg-[rgba(208,251,103,0.03)] px-5 py-4 text-[0.82rem] leading-6 text-[#dfe7dd] sm:py-5">
+                          <Check className="mt-1 size-3.5 shrink-0 text-[#d0fb67]" strokeWidth={2.4} />
                           {row.next}
                         </span>
                       </div>
@@ -179,7 +179,7 @@ export default function HomePage() {
                       i % 2 === 1 && "sm:border-l",
                     )}
                   >
-                    <div className={cn(mono, "text-[0.86rem] text-[#c9ff60]")}>{item.name}</div>
+                    <div className={cn(mono, "text-[0.86rem] text-[#d0fb67]")}>{item.name}</div>
                     <p className="mt-2 text-[0.88rem] leading-[1.7] text-[#8b978f]">{item.desc}</p>
                   </StaggerItem>
                 ))}
@@ -204,7 +204,7 @@ export default function HomePage() {
                         aria-hidden="true"
                         className={cn(
                           "relative z-10 block h-[15px] w-[15px] rounded-full border-2",
-                          active ? "border-[#c9ff60] bg-[#c9ff60] shadow-[0_0_24px_rgba(201,255,96,0.6)]" : "border-white/20 bg-[#070c09]",
+                          active ? "border-[#d0fb67] bg-[#d0fb67] shadow-[0_0_24px_rgba(208,251,103,0.6)]" : "border-white/20 bg-[#070c09]",
                         )}
                       />
                       <div className="mt-7 flex items-center gap-3">
@@ -212,7 +212,7 @@ export default function HomePage() {
                         <span
                           className={cn(
                             "rounded-full px-2 py-0.5 text-[0.64rem] font-semibold uppercase tracking-[0.1em]",
-                            active ? "bg-[rgba(201,255,96,0.12)] text-[#c9ff60]" : "border border-white/10 text-[#7d8a82]",
+                            active ? "bg-[rgba(208,251,103,0.12)] text-[#d0fb67]" : "border border-white/10 text-[#7d8a82]",
                           )}
                         >
                           {m.status}
@@ -222,7 +222,7 @@ export default function HomePage() {
                       <ul className="mt-6 grid gap-3">
                         {m.items.map((item) => (
                           <li key={item} className="flex gap-3 text-[0.88rem] leading-6 text-[#8b978f]">
-                            <span className={cn("mt-[0.6rem] h-1 w-1 shrink-0 rounded-full", active ? "bg-[#c9ff60]" : "bg-white/25")} />
+                            <span className={cn("mt-[0.6rem] h-1 w-1 shrink-0 rounded-full", active ? "bg-[#d0fb67]" : "bg-white/25")} />
                             {item}
                           </li>
                         ))}
@@ -248,7 +248,7 @@ export default function HomePage() {
                 />
                 <div className="relative">
                   <h2 className="mx-auto max-w-[14ch] font-display text-[clamp(2.8rem,7vw,6rem)] leading-[0.92] tracking-[-0.05em] text-[#f3f7f1]">
-                    Get paid the moment work is <span className="italic text-[#c9ff60]">approved.</span>
+                    Get paid the moment work is <span className="italic text-[#d0fb67]">approved.</span>
                   </h2>
                   <p className={cn(body, "mx-auto mt-6 max-w-[30rem]")}>
                     Create a workspace and run your first invoice through Arc escrow in under five minutes. Testnet, so no
@@ -279,7 +279,7 @@ export default function HomePage() {
         <footer className="border-t border-white/[0.06]">
           <div className={cn(wrap, "grid grid-cols-2 gap-x-8 gap-y-12 py-16 md:grid-cols-[1.4fr_repeat(3,1fr)]")}>
             <div className="col-span-2 md:col-span-1">
-              <BrandLockup size={52} textClassName="text-[1.45rem]" />
+              <BrandLockup size={30} />
               <p className="mt-3 max-w-[18rem] text-[0.84rem] leading-6 text-[#7d8a82]">
                 The settlement infrastructure for the global freelance economy.
               </p>

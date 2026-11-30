@@ -372,7 +372,7 @@ function StepRow({ n, label, state }: { n: number; label: string; state: "todo" 
           (state === "done"
             ? "border-transparent bg-[var(--accent)] text-[#08100b]"
             : state === "active"
-              ? "border-[rgba(201,255,96,.5)] text-[var(--accent)]"
+              ? "border-[rgba(208,251,103,.5)] text-[var(--accent)]"
               : "border-white/[0.1] text-[#6f7d74]")
         }
         aria-hidden
@@ -391,7 +391,7 @@ function PrimaryButton({ children, onClick, disabled }: { children: React.ReactN
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-[14px] bg-[var(--accent)] px-5 text-[0.95rem] font-semibold text-[#08100b] shadow-[0_8px_30px_rgba(201,255,96,.18)] transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(201,255,96,.6)] focus-visible:ring-offset-2 focus-visible:ring-offset-[#08100b] disabled:cursor-wait disabled:opacity-70"
+      className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-[14px] bg-[var(--accent)] px-5 text-[0.95rem] font-semibold text-[#08100b] shadow-[0_8px_30px_rgba(208,251,103,.18)] transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(208,251,103,.6)] focus-visible:ring-offset-2 focus-visible:ring-offset-[#08100b] disabled:cursor-wait disabled:opacity-70"
     >
       {children}
     </button>
@@ -414,7 +414,7 @@ function SettledCard({
   const completed = invoice.status === "Completed";
   return (
     <Card className="p-6">
-      <span className="flex size-11 items-center justify-center rounded-full bg-[rgba(201,255,96,.12)] text-[var(--accent)]">
+      <span className="flex size-11 items-center justify-center rounded-full bg-[rgba(208,251,103,.12)] text-[var(--accent)]">
         <Check className="size-5" strokeWidth={2.5} aria-hidden />
       </span>
       <h2 className="mt-4 font-display text-[1.9rem] leading-[1.05] tracking-[-0.03em] text-[#f1f5ef]">
