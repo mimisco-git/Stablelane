@@ -94,7 +94,7 @@ export function ArcBalanceReader() {
   }
 
   return (
-    <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+    <section className="surface p-5">
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="mb-1 text-base font-bold tracking-normal">Arc balance reader</h2>
@@ -109,15 +109,15 @@ export function ArcBalanceReader() {
       </div>
 
       <div className="grid gap-3 md:grid-cols-3">
-        <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+        <div className="surface-inset p-4">
           <div className="mb-1 text-[0.76rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Wallet</div>
           <div className="break-all text-[0.86rem] font-semibold">{walletAddress || "Not connected"}</div>
         </div>
-        <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+        <div className="surface-inset p-4">
           <div className="mb-1 text-[0.76rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Native balance</div>
           <div className="font-semibold">{balanceText} USDC</div>
         </div>
-        <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+        <div className="surface-inset p-4">
           <div className="mb-1 text-[0.76rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Fee language</div>
           <div className="font-semibold">Show fees in USDC</div>
         </div>

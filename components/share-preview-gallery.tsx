@@ -40,7 +40,7 @@ export function SharePreviewGallery() {
         {items.map((item) => (
           <article
             key={item.title}
-            className="overflow-hidden rounded-[24px] border border-white/8 bg-[linear-gradient(180deg,rgba(14,25,18,.84),rgba(10,18,13,.8))] shadow-[0_18px_60px_rgba(0,0,0,.26)]"
+            className="overflow-hidden surface"
           >
             <div className="relative aspect-[1200/630] w-full">
               <Image src={item.src} alt={item.title} fill className="object-cover" />

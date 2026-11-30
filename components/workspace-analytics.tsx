@@ -170,9 +170,9 @@ export function WorkspaceAnalytics() {
           { label: "Clients", value: String(analytics.totalClients), note: "Unique client records" },
           { label: "Fastest payer", value: fastestPayer ? `${fastestPayer.avgDaysToEscrow}d` : "—", note: fastestPayer ? fastestPayer.clientName : "No payment data yet" },
         ].map((card) => (
-          <div key={card.label} className="rounded-[18px] border border-white/8 bg-white/3 p-4">
+          <div key={card.label} className="surface p-4">
             <div className="mb-1 text-[0.72rem] font-bold uppercase tracking-[0.1em] text-[var(--muted-2)]">{card.label}</div>
-            <div className="mb-1 font-[family-name:var(--font-cormorant)] text-[1.8rem] tracking-[-0.04em]">{card.value}</div>
+            <div className="mb-1 num font-medium leading-none text-[1.6rem]">{card.value}</div>
             <div className="text-[0.78rem] text-[var(--muted)]">{card.note}</div>
           </div>
         ))}
@@ -180,7 +180,7 @@ export function WorkspaceAnalytics() {
 
       <div className="grid gap-4 xl:grid-cols-2">
         {/* Revenue by client */}
-        <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+        <section className="surface p-5">
           <h2 className="mb-1 text-base font-bold tracking-normal">Revenue by client</h2>
           <p className="mb-4 text-[0.82rem] text-[var(--muted)]">Total invoice value per client.</p>
           {clientChartData.length > 0 ? (
@@ -191,7 +191,7 @@ export function WorkspaceAnalytics() {
         </section>
 
         {/* Invoice status breakdown */}
-        <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+        <section className="surface p-5">
           <h2 className="mb-1 text-base font-bold tracking-normal">Invoice status</h2>
           <p className="mb-4 text-[0.82rem] text-[var(--muted)]">Breakdown by workflow stage.</p>
           {statusChartData.length > 0 ? (
@@ -219,12 +219,12 @@ export function WorkspaceAnalytics() {
 
       {/* Payment intelligence */}
       {insights.length > 0 && (
-        <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+        <section className="surface p-5">
           <h2 className="mb-1 text-base font-bold tracking-normal">Payment intelligence</h2>
           <p className="mb-4 text-[0.82rem] text-[var(--muted)]">How quickly each client moves from invoice to funded escrow.</p>
           <div className="grid gap-2">
             {insights.map((insight) => (
-              <div key={insight.clientName} className="flex flex-wrap items-center gap-4 rounded-xl border border-white/8 bg-white/3 px-4 py-3">
+              <div key={insight.clientName} className="flex flex-wrap items-center gap-4 surface-inset px-4 py-3">
                 <div className="flex-1">
                   <div className="text-[0.88rem] font-semibold">{insight.clientName}</div>
                   <div className="text-[0.75rem] text-[var(--muted)]">
@@ -261,12 +261,12 @@ export function WorkspaceAnalytics() {
 
       {/* Escrow breakdown */}
       {Object.keys(analytics.escrowTotals).length > 0 && (
-        <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+        <section className="surface p-5">
           <h2 className="mb-1 text-base font-bold tracking-normal">Escrow breakdown</h2>
           <p className="mb-4 text-[0.82rem] text-[var(--muted)]">On-chain escrow status across your invoices.</p>
           <div className="grid gap-2 sm:grid-cols-3">
             {Object.entries(analytics.escrowTotals).map(([status, count]) => (
-              <div key={status} className="flex items-center justify-between rounded-2xl border border-white/8 bg-white/3 px-4 py-3">
+              <div key={status} className="flex items-center justify-between surface-inset px-4 py-3">
                 <span className="text-[0.88rem] font-semibold capitalize">{status.replace(/_/g, " ")}</span>
                 <span className="text-[0.88rem] font-bold text-[var(--accent)]">{count}</span>
               </div>
@@ -276,7 +276,7 @@ export function WorkspaceAnalytics() {
       )}
 
       {/* Recent invoices */}
-      <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+      <section className="surface p-5">
         <div className="mb-4 flex items-center justify-between gap-3">
           <h2 className="text-base font-bold tracking-normal">Recent invoices</h2>
           <Link href="/app/invoices" className="text-[0.82rem] font-semibold text-[var(--accent)]">View all</Link>
@@ -289,7 +289,7 @@ export function WorkspaceAnalytics() {
               <Link
                 key={invoice.id}
                 href={`/app/invoices/${invoice.id}`}
-                className="grid items-center gap-3 rounded-2xl border border-white/8 bg-white/3 p-3 transition hover:border-white/12 md:grid-cols-[1fr_auto_auto]"
+                className="grid items-center gap-3 surface-inset p-3 transition hover:border-white/12 md:grid-cols-[1fr_auto_auto]"
               >
                 <div>
                   <div className="font-semibold">{invoice.client_name}</div>

@@ -39,7 +39,7 @@ export function InvoiceHistoryPanel({ invoiceId }: { invoiceId: string }) {
   }
 
   return (
-    <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+    <section className="surface p-5">
       <div className="mb-4">
         <h2 className="mb-1 text-base font-bold tracking-normal">Invoice history</h2>
         <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
@@ -49,7 +49,7 @@ export function InvoiceHistoryPanel({ invoiceId }: { invoiceId: string }) {
 
       <div className="grid gap-3">
         {rows.map((row) => (
-          <div key={row.id} className="rounded-2xl border border-white/8 bg-white/3 p-4">
+          <div key={row.id} className="surface-inset p-4">
             <div className="mb-2 flex items-center justify-between gap-3">
               <strong className="text-[0.9rem] text-[var(--text)]">{row.event_type.replace(/_/g, " ")}</strong>
               <span className="text-[0.78rem] text-[var(--muted)]">

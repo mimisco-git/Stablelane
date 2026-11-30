@@ -61,7 +61,7 @@ export function PaymentAnalytics() {
 
   if (loading) return <div className="py-12 text-center text-[0.9rem] text-[var(--muted)]">Loading analytics...</div>;
   if (!rows.length) return (
-    <div className="rounded-[20px] border border-white/8 bg-white/3 p-10 text-center">
+    <div className="surface p-10 text-center">
       <div className="mb-2 text-3xl opacity-20">◌</div>
       <p className="mb-3 text-[0.88rem] text-[var(--muted)]">No invoice data yet.</p>
       <Link href="/app/invoices/new" className="rounded-full bg-[var(--accent)] px-4 py-2 text-[0.85rem] font-bold text-[#08100b]">Create first invoice</Link>
@@ -120,14 +120,14 @@ export function PaymentAnalytics() {
         ].map(card => (
           <div key={card.label} className={`rounded-[18px] border p-4 ${card.highlight ? "border-[var(--line)] bg-[rgba(201,255,96,.06)]" : "border-white/8 bg-white/3"}`}>
             <div className="mb-1 text-[0.7rem] font-bold uppercase tracking-[0.1em] text-[var(--muted-2)]">{card.label}</div>
-            <div className={`font-[family-name:var(--font-cormorant)] text-[2rem] tracking-[-0.04em] ${card.highlight ? "text-[var(--accent)]" : "text-[var(--text)]"}`}>{card.value}</div>
+            <div className={`num font-medium leading-none text-[1.6rem] ${card.highlight ? "text-[var(--accent)]" : "text-[var(--text)]"}`}>{card.value}</div>
             <div className="text-[0.75rem] text-[var(--muted)]">{card.note}</div>
           </div>
         ))}
       </div>
 
       {/* Invoice status funnel */}
-      <div className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+      <div className="surface p-5">
         <h2 className="mb-1 text-base font-bold">Invoice funnel</h2>
         <p className="mb-4 text-[0.82rem] text-[var(--muted)]">How your invoices move through the workflow.</p>
         <div className="grid gap-3">
@@ -149,7 +149,7 @@ export function PaymentAnalytics() {
       </div>
 
       {/* Client performance */}
-      <div className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+      <div className="surface p-5">
         <h2 className="mb-1 text-base font-bold">Client performance</h2>
         <p className="mb-4 text-[0.82rem] text-[var(--muted)]">Revenue and payment speed per client.</p>
         {clientStats.length === 0 ? (
@@ -157,7 +157,7 @@ export function PaymentAnalytics() {
         ) : (
           <div className="grid gap-3">
             {clientStats.map(c => (
-              <div key={c.name} className="rounded-2xl border border-white/8 bg-white/3 p-4">
+              <div key={c.name} className="surface-inset p-4">
                 <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <div className="font-semibold">{c.name}</div>
@@ -176,14 +176,14 @@ export function PaymentAnalytics() {
       </div>
 
       {/* Recent activity table */}
-      <div className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+      <div className="surface p-5">
         <h2 className="mb-4 text-base font-bold">Recent invoices</h2>
         <div className="grid gap-2">
           {rows.slice(0, 8).map(r => {
             const days = daysBetween(r.created_at, r.updated_at);
             const isCompleted = r.status === "Completed";
             return (
-              <Link key={r.id} href={`/app/invoices/${r.id}`} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/8 bg-white/3 px-4 py-3 transition hover:border-white/12">
+              <Link key={r.id} href={`/app/invoices/${r.id}`} className="flex flex-wrap items-center justify-between gap-3 surface-inset px-4 py-3 transition hover:border-white/12">
                 <div>
                   <div className="text-[0.86rem] font-semibold">{r.client_name}</div>
                   <div className="text-[0.75rem] text-[var(--muted)]">{r.title}</div>

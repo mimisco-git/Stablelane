@@ -208,7 +208,7 @@ export function OnboardingFlow() {
           { icon: "◌", label: "Add your first client", done: false },
           { icon: "◈", label: "Create your first invoice", done: false },
         ].map((item, i) => (
-          <div key={i} className="flex items-center gap-3 rounded-xl border border-white/8 bg-white/3 px-4 py-3">
+          <div key={i} className="flex items-center gap-3 surface-inset px-4 py-3">
             <span className="text-[var(--accent)] opacity-60">{item.icon}</span>
             <span className="text-[0.88rem] text-[var(--muted)]">{item.label}</span>
           </div>
@@ -253,7 +253,7 @@ export function OnboardingFlow() {
             onChange={(e) => setWorkspaceName(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && saveWorkspace()}
             placeholder="e.g. Studio Mia, Acme Agency"
-            className="w-full rounded-2xl border border-white/8 bg-white/3 px-4 py-3.5 text-[0.95rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]"
+            className="w-full surface-inset px-4 py-3.5 text-[0.95rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]"
           />
         </div>
 
@@ -279,7 +279,7 @@ export function OnboardingFlow() {
       </div>
 
       <div className="mt-6 flex gap-3">
-        <button onClick={() => setStep("welcome")} className="rounded-2xl border border-white/8 bg-white/3 px-5 py-3.5 text-[0.88rem] font-semibold text-[var(--muted)]">
+        <button onClick={() => setStep("welcome")} className="surface-inset px-5 py-3.5 text-[0.88rem] font-semibold text-[var(--muted)]">
           Back
         </button>
         <button
@@ -317,14 +317,14 @@ export function OnboardingFlow() {
             value={walletAddress}
             onChange={(e) => setWalletAddress(e.target.value)}
             placeholder="0x..."
-            className="w-full rounded-2xl border border-white/8 bg-white/3 px-4 py-3.5 font-mono text-[0.88rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]"
+            className="w-full surface-inset px-4 py-3.5 font-mono text-[0.88rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]"
           />
           <p className="mt-1.5 text-[0.75rem] text-[var(--muted)]">You can add this later in Settings if you do not have it now.</p>
         </div>
       </div>
 
       <div className="mt-6 flex gap-3">
-        <button onClick={() => setStep("workspace")} className="rounded-2xl border border-white/8 bg-white/3 px-5 py-3.5 text-[0.88rem] font-semibold text-[var(--muted)]">
+        <button onClick={() => setStep("workspace")} className="surface-inset px-5 py-3.5 text-[0.88rem] font-semibold text-[var(--muted)]">
           Back
         </button>
         <button
@@ -360,7 +360,7 @@ export function OnboardingFlow() {
             value={clientName}
             onChange={(e) => setClientName(e.target.value)}
             placeholder="e.g. Acme Corp"
-            className="w-full rounded-2xl border border-white/8 bg-white/3 px-4 py-3.5 text-[0.95rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]"
+            className="w-full surface-inset px-4 py-3.5 text-[0.95rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]"
           />
         </div>
         <div>
@@ -370,14 +370,14 @@ export function OnboardingFlow() {
             value={clientEmail}
             onChange={(e) => setClientEmail(e.target.value)}
             placeholder="client@company.com"
-            className="w-full rounded-2xl border border-white/8 bg-white/3 px-4 py-3.5 text-[0.95rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]"
+            className="w-full surface-inset px-4 py-3.5 text-[0.95rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]"
           />
           <p className="mt-1.5 text-[0.75rem] text-[var(--muted)]">Used for payment reminders and their client portal.</p>
         </div>
       </div>
 
       <div className="mt-6 flex gap-3">
-        <button onClick={() => setStep("wallet")} className="rounded-2xl border border-white/8 bg-white/3 px-5 py-3.5 text-[0.88rem] font-semibold text-[var(--muted)]">
+        <button onClick={() => setStep("wallet")} className="surface-inset px-5 py-3.5 text-[0.88rem] font-semibold text-[var(--muted)]">
           Back
         </button>
         <button
@@ -412,7 +412,7 @@ export function OnboardingFlow() {
           { icon: "◎", title: "Client locks USDC", detail: "Funds sit in escrow until you approve." },
           { icon: "◌", title: "Approve and get paid", detail: "Release milestones on-chain. Settles in under 1 second." },
         ].map((item) => (
-          <div key={item.title} className="flex items-start gap-3 rounded-xl border border-white/8 bg-white/3 px-4 py-3">
+          <div key={item.title} className="flex items-start gap-3 surface-inset px-4 py-3">
             <span className="mt-0.5 text-[var(--accent)]">{item.icon}</span>
             <div>
               <div className="text-[0.86rem] font-semibold">{item.title}</div>

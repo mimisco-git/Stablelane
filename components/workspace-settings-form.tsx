@@ -83,7 +83,7 @@ export function WorkspaceSettingsForm() {
 
   if (loading) {
     return (
-      <div className="rounded-[20px] border border-white/8 bg-white/3 p-5 text-[0.9rem] text-[var(--muted)]">
+      <div className="surface p-5 text-[0.9rem] text-[var(--muted)]">
         Loading workspace settings...
       </div>
     );
@@ -97,7 +97,7 @@ export function WorkspaceSettingsForm() {
           <input
             value={form.workspace_name}
             onChange={(e) => setForm((prev) => ({ ...prev, workspace_name: e.target.value }))}
-            className="rounded-2xl border border-white/8 bg-white/3 px-4 py-3 text-[var(--text)] outline-none focus:border-[var(--line)]"
+            className="surface-inset px-4 py-3 text-[var(--text)] outline-none focus:border-[var(--line)]"
           />
         </label>
 
@@ -106,7 +106,7 @@ export function WorkspaceSettingsForm() {
           <select
             value={form.role_type}
             onChange={(e) => setForm((prev) => ({ ...prev, role_type: e.target.value as "Freelancer" | "Agency" }))}
-            className="rounded-2xl border border-white/8 bg-white/3 px-4 py-3 text-[var(--text)]"
+            className="surface-inset px-4 py-3 text-[var(--text)]"
           >
             <option>Freelancer</option>
             <option>Agency</option>
@@ -118,7 +118,7 @@ export function WorkspaceSettingsForm() {
           <select
             value={form.default_currency}
             onChange={(e) => setForm((prev) => ({ ...prev, default_currency: e.target.value as "USDC" | "EURC" }))}
-            className="rounded-2xl border border-white/8 bg-white/3 px-4 py-3 text-[var(--text)]"
+            className="surface-inset px-4 py-3 text-[var(--text)]"
           >
             <option>USDC</option>
             <option>EURC</option>
@@ -131,7 +131,7 @@ export function WorkspaceSettingsForm() {
             value={form.wallet_address}
             onChange={(e) => setForm((prev) => ({ ...prev, wallet_address: e.target.value }))}
             placeholder="0x..."
-            className="rounded-2xl border border-white/8 bg-white/3 px-4 py-3 font-mono text-[0.88rem] text-[var(--text)] outline-none focus:border-[var(--line)]"
+            className="surface-inset px-4 py-3 font-mono text-[0.88rem] text-[var(--text)] outline-none focus:border-[var(--line)]"
           />
         </label>
 
@@ -142,7 +142,7 @@ export function WorkspaceSettingsForm() {
             value={form.contact_email}
             onChange={(e) => setForm((prev) => ({ ...prev, contact_email: e.target.value }))}
             placeholder="you@example.com"
-            className="rounded-2xl border border-white/8 bg-white/3 px-4 py-3 text-[var(--text)] outline-none focus:border-[var(--line)]"
+            className="surface-inset px-4 py-3 text-[var(--text)] outline-none focus:border-[var(--line)]"
           />
         </label>
       </div>

@@ -30,7 +30,7 @@ export function ContractPathPanel() {
   const allReady = contracts.every((c) => Boolean(c.address));
 
   return (
-    <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+    <section className="surface p-5">
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
           <div className="mb-1 text-[0.74rem] font-extrabold uppercase tracking-[0.12em] text-[var(--accent)]">
@@ -52,7 +52,7 @@ export function ContractPathPanel() {
 
       <div className="grid gap-3">
         {contracts.map(({ label, address, note }) => (
-          <div key={label} className="rounded-2xl border border-white/8 bg-white/3 p-4">
+          <div key={label} className="surface-inset p-4">
             <div className="mb-1 flex items-center justify-between gap-3">
               <div className="text-[0.78rem] font-bold uppercase tracking-[0.08em] text-[var(--muted-2)]">{label}</div>
               {address && (

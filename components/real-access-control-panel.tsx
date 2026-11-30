@@ -71,7 +71,7 @@ export function RealAccessControlPanel() {
 
   return (
     <div className="grid gap-4">
-      <section className="rounded-[24px] border border-white/8 bg-[linear-gradient(180deg,rgba(16,27,20,.92),rgba(10,18,13,.86))] p-6 shadow-[0_24px_80px_rgba(0,0,0,.24)]">
+      <section className="surface p-6 shadow-[0_24px_80px_rgba(0,0,0,.24)]">
         <div className="mb-2 text-[0.74rem] font-extrabold uppercase tracking-[0.12em] text-[var(--accent)]">
           Access control
         </div>
@@ -84,7 +84,7 @@ export function RealAccessControlPanel() {
       </section>
 
       <div className="grid gap-4 xl:grid-cols-[1.02fr_.98fr]">
-        <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+        <section className="surface p-5">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="mb-1 text-base font-bold tracking-normal">Resolved access</h2>
@@ -99,19 +99,19 @@ export function RealAccessControlPanel() {
           </div>
 
           <div className="grid gap-3 md:grid-cols-2">
-            <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+            <div className="surface-inset p-4">
               <div className="mb-1 text-[0.76rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Signed-in email</div>
               <div className="font-semibold text-[var(--text)]">{access.email || "No signed-in email"}</div>
             </div>
-            <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+            <div className="surface-inset p-4">
               <div className="mb-1 text-[0.76rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Access source</div>
               <div className="font-semibold text-[var(--text)]">{labelForAccessSource(access.source)}</div>
             </div>
-            <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+            <div className="surface-inset p-4">
               <div className="mb-1 text-[0.76rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Workspace</div>
               <div className="font-semibold text-[var(--text)]">{access.workspaceName || "No database workspace yet"}</div>
             </div>
-            <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+            <div className="surface-inset p-4">
               <div className="mb-1 text-[0.76rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Pending invitations</div>
               <div className="font-semibold text-[var(--text)]">{pendingInvitations.length}</div>
             </div>
@@ -128,7 +128,7 @@ export function RealAccessControlPanel() {
           ) : null}
         </section>
 
-        <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+        <section className="surface p-5">
           <div className="mb-4">
             <h2 className="mb-1 text-base font-bold tracking-normal">Permission matrix</h2>
             <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
@@ -138,7 +138,7 @@ export function RealAccessControlPanel() {
 
           <div className="grid gap-3">
             {permissionRows.map((item) => (
-              <div key={item.label} className="rounded-2xl border border-white/8 bg-white/3 p-4">
+              <div key={item.label} className="surface-inset p-4">
                 <div className="mb-2 flex items-center justify-between gap-3">
                   <strong>{item.label}</strong>
                   <StatusPill label={item.value ? "allowed" : "blocked"} tone={item.value ? "done" : "lock"} />
@@ -150,7 +150,7 @@ export function RealAccessControlPanel() {
       </div>
 
       <div className="grid gap-4 xl:grid-cols-[1.02fr_.98fr]">
-        <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+        <section className="surface p-5">
           <div className="mb-4">
             <h2 className="mb-1 text-base font-bold tracking-normal">Memberships assigned to this email</h2>
             <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
@@ -161,7 +161,7 @@ export function RealAccessControlPanel() {
           {access.memberships.length ? (
             <div className="grid gap-3">
               {access.memberships.map((item) => (
-                <div key={item.id} className="rounded-2xl border border-white/8 bg-white/3 p-4">
+                <div key={item.id} className="surface-inset p-4">
                   <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
                     <div>
                       <div className="font-semibold">{item.workspace_name}</div>
@@ -181,7 +181,7 @@ export function RealAccessControlPanel() {
           )}
         </section>
 
-        <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+        <section className="surface p-5">
           <div className="mb-4">
             <h2 className="mb-1 text-base font-bold tracking-normal">Next access actions</h2>
             <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
@@ -190,15 +190,15 @@ export function RealAccessControlPanel() {
           </div>
 
           <div className="grid gap-3">
-            <Link href="/accept-invite" className="rounded-2xl border border-white/8 bg-white/3 p-4 transition hover:bg-white/5">
+            <Link href="/accept-invite" className="surface-inset p-4 transition hover:bg-white/5">
               <div className="mb-1 font-semibold text-[var(--text)]">Accept invitations</div>
               <div className="text-[0.82rem] leading-6 text-[var(--muted)]">Turn a pending invitation into a real member record.</div>
             </Link>
-            <Link href="/app/my-approvals" className="rounded-2xl border border-white/8 bg-white/3 p-4 transition hover:bg-white/5">
+            <Link href="/app/my-approvals" className="surface-inset p-4 transition hover:bg-white/5">
               <div className="mb-1 font-semibold text-[var(--text)]">Open my approvals</div>
               <div className="text-[0.82rem] leading-6 text-[var(--muted)]">Respond as the assigned approver using the signed-in email.</div>
             </Link>
-            <Link href="/app/team" className="rounded-2xl border border-white/8 bg-white/3 p-4 transition hover:bg-white/5">
+            <Link href="/app/team" className="surface-inset p-4 transition hover:bg-white/5">
               <div className="mb-1 font-semibold text-[var(--text)]">Review team</div>
               <div className="text-[0.82rem] leading-6 text-[var(--muted)]">Check the current workspace members and roles.</div>
             </Link>

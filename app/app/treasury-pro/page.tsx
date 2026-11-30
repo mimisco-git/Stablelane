@@ -1,7 +1,7 @@
 "use client";
 
+import { DashboardShell } from "@/components/dashboard-shell";
 import { useState, useEffect } from "react";
-import { AppHeader } from "@/components/app-header";
 import { fetchDashboardStatsDetailed } from "@/lib/supabase-data";
 import { createPublicClient, http } from "viem";
 
@@ -101,33 +101,25 @@ export default function TreasuryProPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[var(--bg)]">
-      <AppHeader />
-      <div className="mx-auto w-[min(calc(100%-36px),1280px)] py-8">
-        <div className="mb-6 flex items-center justify-between">
-          <div>
-            <div className="mb-1 flex items-center gap-3">
-              <h1 className="font-[family-name:var(--font-cormorant)] text-[1.8rem] tracking-[-0.04em]">Treasury</h1>
-              <div className="rounded-full border border-[var(--line)] bg-[rgba(201,255,96,.08)] px-2.5 py-1 text-[0.68rem] font-bold uppercase tracking-[0.08em] text-[var(--accent)]">Arc testnet</div>
-            </div>
-            <p className="text-[0.84rem] text-[var(--muted)]">Live USDC, EURC, and USYC balances. Earn yield on idle funds. Bridge from any chain via CCTP.</p>
-          </div>
-          <button onClick={loadData} className="rounded-full border border-white/8 bg-white/3 px-4 py-2 text-[0.8rem] font-semibold text-[var(--muted)] transition hover:text-[var(--text)]">
-            Refresh
-          </button>
-        </div>
+    <DashboardShell
+      badge="Arc testnet"
+      title="Treasury"
+      description="Live USDC, EURC, and USYC balances. Earn yield on idle funds. Bridge from any chain via CCTP."
+      actions={<button type="button" onClick={loadData} className="inline-flex h-10 items-center gap-2 rounded-[12px] border border-white/[0.08] bg-white/[0.03] px-4 text-[0.86rem] font-semibold text-[#e4ebe4] transition hover:border-white/[0.14] hover:bg-white/[0.06]">Refresh</button>}
+    >
+      <div className="min-w-0">
 
-        <div className="mb-6 grid gap-4 grid-cols-2 lg:grid-cols-4">
+        <div className="mb-6 grid gap-3 grid-cols-2 lg:grid-cols-4 lg:gap-4">
           {statCards.map((s, i) => (
             <div key={i} className={`rounded-[20px] border p-5 ${s.accent ? "border-[rgba(201,255,96,.25)] bg-[rgba(201,255,96,.06)]" : "border-[var(--line)] bg-[var(--surface)]"}`}>
               <div className="mb-1 text-[0.72rem] font-bold uppercase tracking-[0.08em] text-[var(--muted)]">{s.label}</div>
-              <div className={`font-[family-name:var(--font-cormorant)] text-[2rem] tracking-[-0.04em] ${s.accent ? "text-[var(--accent)]" : "text-[var(--text)]"}`}>{s.value}</div>
+              <div className={`num font-medium leading-none text-[1.6rem] ${s.accent ? "text-[var(--accent)]" : "text-[var(--text)]"}`}>{s.value}</div>
               <div className="text-[0.74rem] text-[var(--muted)]">{s.sub}</div>
             </div>
           ))}
         </div>
 
-        <div className="mb-5 flex gap-1 rounded-[16px] border border-[var(--line)] bg-[var(--surface)] p-1 w-fit">
+        <div className="mb-5 flex max-w-full gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden rounded-[16px] border border-[var(--line)] bg-[var(--surface)] p-1 w-fit">
           {(["overview", "yield", "multichain", "approvals"] as TreasuryTab[]).map(t => (
             <button key={t} onClick={() => setTab(t)}
               className={`rounded-[12px] px-4 py-2 text-[0.82rem] font-semibold capitalize transition ${tab === t ? "bg-[var(--accent)] text-[#08100b]" : "text-[var(--muted)] hover:text-[var(--text)]"}`}>
@@ -151,7 +143,7 @@ export default function TreasuryProPage() {
                   { token: "EURC", address: EURC_ADDRESS, balance: loading ? "..." : data.eurcBalance, note: "Euro stablecoin · Circle issued", color: "#60a5fa" },
                   { token: "USYC", address: USYC_ADDRESS, balance: loading ? "..." : data.usycBalance, note: "Yield-bearing · tokenized money market fund", color: "#a78bfa" },
                 ].map((tok, i) => (
-                  <div key={i} className="flex items-center justify-between rounded-[16px] border border-white/8 bg-white/3 px-4 py-3">
+                  <div key={i} className="flex items-center justify-between surface-inset px-4 py-3">
                     <div className="flex items-center gap-3">
                       <div className="flex h-9 w-9 items-center justify-center rounded-full border border-white/8 bg-white/5 text-[0.72rem] font-bold" style={{ color: tok.color }}>{tok.token[0]}</div>
                       <div>
@@ -185,7 +177,7 @@ export default function TreasuryProPage() {
                 <h3 className="mb-3 text-[0.88rem] font-bold">Quick actions</h3>
                 <div className="grid gap-2">
                   <button onClick={() => setTab("yield")} className="w-full rounded-[14px] bg-[rgba(201,255,96,.1)] px-4 py-3 text-[0.84rem] font-semibold text-[var(--accent)] transition hover:bg-[rgba(201,255,96,.15)]">Earn yield with USYC →</button>
-                  <button onClick={() => setTab("multichain")} className="w-full rounded-[14px] border border-white/8 bg-white/3 px-4 py-3 text-[0.84rem] font-semibold text-[var(--text)] transition hover:bg-white/6">Bridge from other chains →</button>
+                  <button onClick={() => setTab("multichain")} className="w-full surface-inset px-4 py-3 text-[0.84rem] font-semibold text-[var(--text)] transition hover:bg-white/6">Bridge from other chains →</button>
                 </div>
               </div>
             </div>
@@ -229,7 +221,7 @@ export default function TreasuryProPage() {
                   { step: "3", title: "USYC accrues value", detail: "USYC price increases as the underlying T-bill fund earns yield." },
                   { step: "4", title: "Redeem anytime", detail: "Exchange USYC back for USDC + yield via the Teller contract." },
                 ].map((s, i) => (
-                  <div key={i} className="flex gap-4 rounded-[16px] border border-white/8 bg-white/3 px-4 py-3">
+                  <div key={i} className="flex gap-4 surface-inset px-4 py-3">
                     <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[rgba(167,139,250,.15)] text-[0.76rem] font-bold text-purple-400">{s.step}</div>
                     <div>
                       <div className="text-[0.86rem] font-semibold">{s.title}</div>
@@ -257,7 +249,7 @@ export default function TreasuryProPage() {
                 { chain: "Base Sepolia", status: "Supported", domain: "6" },
                 { chain: "Avalanche Fuji", status: "Supported", domain: "1" },
               ].map((chain, i) => (
-                <div key={i} className="rounded-[18px] border border-white/8 bg-white/3 p-4">
+                <div key={i} className="surface p-4">
                   <div className="mb-2 flex items-center justify-between">
                     <span className="font-semibold text-[0.86rem]">{chain.chain}</span>
                     <span className="rounded-full bg-[rgba(201,255,96,.12)] px-2 py-0.5 text-[0.68rem] font-bold text-[var(--accent)]">{chain.status}</span>
@@ -286,7 +278,7 @@ export default function TreasuryProPage() {
             </div>
             <div className="mt-4 flex gap-3">
               <a href="https://developers.circle.com/stablecoins/cctp-getting-started" target="_blank" rel="noreferrer" className="rounded-[14px] bg-[var(--accent)] px-5 py-3 text-[0.88rem] font-bold text-[#08100b] transition hover:-translate-y-px">CCTP docs ↗</a>
-              <a href="https://faucet.circle.com" target="_blank" rel="noreferrer" className="rounded-[14px] border border-white/8 bg-white/3 px-5 py-3 text-[0.88rem] font-semibold text-[var(--text)] transition hover:bg-white/6">Get testnet USDC</a>
+              <a href="https://faucet.circle.com" target="_blank" rel="noreferrer" className="surface-inset px-5 py-3 text-[0.88rem] font-semibold text-[var(--text)] transition hover:bg-white/6">Get testnet USDC</a>
             </div>
           </div>
         )}
@@ -301,11 +293,11 @@ export default function TreasuryProPage() {
               <div className="mb-3 text-[2rem]">✓</div>
               <div className="text-[0.88rem] font-semibold">No pending approvals</div>
               <div className="text-[0.78rem] text-[var(--muted)]">Releases requiring approval will appear here.</div>
-              <a href="/app/escrows" className="mt-4 rounded-[14px] border border-white/8 bg-white/3 px-4 py-2.5 text-[0.82rem] font-semibold text-[var(--text)] transition hover:bg-white/6">View all escrows →</a>
+              <a href="/app/escrows" className="mt-4 surface-inset px-4 py-2.5 text-[0.82rem] font-semibold text-[var(--text)] transition hover:bg-white/6">View all escrows →</a>
             </div>
           </div>
         )}
       </div>
-    </div>
+    </DashboardShell>
   );
 }

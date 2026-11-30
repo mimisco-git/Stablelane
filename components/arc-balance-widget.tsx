@@ -72,7 +72,7 @@ export function ArcBalanceWidget() {
         </div>
         <div className="flex items-center gap-4">
           <div className="text-right">
-            <div className="font-[family-name:var(--font-cormorant)] text-[1.8rem] tracking-[-0.04em] text-[var(--accent)]">
+            <div className="num font-medium leading-none text-[1.6rem] text-[var(--accent)]">
               {balance !== null ? `${balance} USDC` : "—"}
             </div>
             <div className="text-[0.72rem] text-[var(--muted)]">Live balance</div>

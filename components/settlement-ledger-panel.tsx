@@ -80,16 +80,16 @@ export function SettlementLedgerPanel() {
           { label: "Settled", value: `${totalSettled.toLocaleString()} USDC`, note: "Completed on-chain" },
           { label: "In escrow", value: `${totalEscrow.toLocaleString()} USDC`, note: "Locked, pending release" },
         ].map((s) => (
-          <div key={s.label} className="rounded-[18px] border border-white/8 bg-white/3 p-4">
+          <div key={s.label} className="surface p-4">
             <div className="mb-1 text-[0.72rem] font-bold uppercase tracking-[0.1em] text-[var(--muted-2)]">{s.label}</div>
-            <div className="font-[family-name:var(--font-cormorant)] text-[1.8rem] tracking-[-0.04em] text-[var(--accent)]">{s.value}</div>
+            <div className="num font-medium leading-none text-[1.6rem] text-[var(--accent)]">{s.value}</div>
             <div className="text-[0.75rem] text-[var(--muted)]">{s.note}</div>
           </div>
         ))}
       </div>
 
       {/* Filter tabs */}
-      <div className="flex flex-wrap gap-2 rounded-[16px] border border-white/8 bg-white/3 p-2">
+      <div className="flex flex-wrap gap-2 surface-inset p-2">
         {(["all", "settled", "escrow", "pending"] as const).map((t) => (
           <button key={t} className={tabClass(t)} onClick={() => setFilter(t)}>
             {t === "all" ? `All (${rows.length})` : t === "settled" ? "Settled" : t === "escrow" ? "In escrow" : "Pending"}
@@ -101,7 +101,7 @@ export function SettlementLedgerPanel() {
       {loading ? (
         <div className="py-10 text-center text-[0.9rem] text-[var(--muted)]">Loading ledger...</div>
       ) : filtered.length === 0 ? (
-        <div className="rounded-[20px] border border-white/8 bg-white/3 p-10 text-center">
+        <div className="surface p-10 text-center">
           <div className="mb-2 text-3xl opacity-20">◌</div>
           <p className="text-[0.88rem] text-[var(--muted)]">No entries yet. Send invoices to start building your revenue ledger.</p>
         </div>
@@ -111,7 +111,7 @@ export function SettlementLedgerPanel() {
             <Link
               key={row.id}
               href={`/app/invoices/${row.id}`}
-              className="grid items-center gap-3 rounded-2xl border border-white/8 bg-white/3 p-4 transition hover:border-white/12 md:grid-cols-[1fr_auto_auto_auto]"
+              className="grid items-center gap-3 surface-inset p-4 transition hover:border-white/12 md:grid-cols-[1fr_auto_auto_auto]"
             >
               <div>
                 <div className="font-semibold">{row.title}</div>

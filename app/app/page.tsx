@@ -1,160 +1,127 @@
 import Link from "next/link";
+import {
+  ArrowRight,
+  BadgeCheck,
+  FileText,
+  Landmark,
+  LockKeyhole,
+  Plus,
+  Send,
+  ShieldCheck,
+  Split,
+  Zap,
+} from "lucide-react";
 import { DashboardShell } from "@/components/dashboard-shell";
-import { StatusPill } from "@/components/status-pill";
 import { OverviewDraftNotice } from "@/components/overview-draft-notice";
 import { OnboardingChecklist } from "@/components/onboarding-checklist";
 import { OverdueBanner } from "@/components/overdue-banner";
-import { ArcBalanceWidget } from "@/components/arc-balance-widget";
 import { DashboardLiveStats } from "@/components/dashboard-live-stats";
 import { DashboardMetricCards } from "@/components/dashboard-metric-cards";
 import { RecentInvoicesLive } from "@/components/recent-invoices-live";
 import { WalletConnectPanel } from "@/components/wallet-connect-panel";
 import { ReleaseQueue } from "@/components/release-queue";
+import { PrimaryLink, Section, SecondaryLink } from "@/components/app/section";
+
+const quickActions = [
+  { label: "Escrow Mini", sub: "One-off escrow in a minute", href: "/app/escrow-mini", icon: Zap },
+  { label: "Treasury", sub: "Balances across wallets", href: "/app/treasury-pro", icon: Landmark },
+  { label: "Payout splits", sub: "Route revenue to collaborators", href: "/app/payouts", icon: Split },
+  { label: "Revenue Passport", sub: "Your on-chain track record", href: "/app/passport", icon: BadgeCheck },
+];
+
+const flow = [
+  { title: "Invoice", detail: "Milestones and USDC amount", icon: FileText },
+  { title: "Send link", detail: "Client opens /pay/ link", icon: Send },
+  { title: "Escrow funded", detail: "USDC locked on Arc", icon: LockKeyhole },
+  { title: "Release", detail: "Approve, settles in <1s", icon: ShieldCheck },
+];
 
 export default function AppOverviewPage() {
   return (
     <DashboardShell
-      currentPath="/app"
       title="Overview"
-      description="Your revenue command center. Everything from invoice to settled USDC in one view."
-      badge="Workspace overview"
+      description="Everything from invoice to settled USDC, in one view."
+      badge="Revenue command center"
+      actions={
+        <>
+          <SecondaryLink href="/app/escrows">
+            <ShieldCheck />
+            Escrows
+          </SecondaryLink>
+          <PrimaryLink href="/app/invoices/new">
+            <Plus strokeWidth={2.5} />
+            New invoice
+          </PrimaryLink>
+        </>
+      }
     >
-      <div className="grid gap-4">
+      <div className="grid gap-3 empty:hidden">
         <OverviewDraftNotice />
         <OverdueBanner />
-        <OnboardingChecklist />
         <DashboardLiveStats />
-        <WalletConnectPanel />
-        <DashboardMetricCards />
-        <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
-          <h2 className="mb-1 text-base font-bold tracking-normal">Quick actions</h2>
-          <p className="mb-4 text-[0.82rem] text-[var(--muted)]">Jump to the tools you use most.</p>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { label: "New invoice", sub: "Create and send", href: "/app/invoices/new", accent: true },
-              { label: "Treasury", sub: "Wallet balances", href: "/app/treasury", accent: false },
-              { label: "Escrow Mini", sub: "Quick escrow", href: "/app/escrow-mini", accent: false },
-              { label: "Revenue Passport", sub: "Your score", href: "/app/passport", accent: false },
-            ].map((action) => (
-              <Link
-                key={action.href}
-                href={action.href}
-                className={`rounded-2xl border px-4 py-4 transition hover:-translate-y-px ${
-                  action.accent
-                    ? "border-[var(--line)] bg-[rgba(201,255,96,.08)] hover:bg-[rgba(201,255,96,.12)]"
-                    : "border-white/8 bg-white/3 hover:bg-white/5"
-                }`}
-              >
-                <div className={`text-[0.92rem] font-bold ${action.accent ? "text-[var(--accent)]" : "text-[var(--text)]"}`}>{action.label}</div>
-                <div className="text-[0.78rem] text-[var(--muted)]">{action.sub}</div>
-              </Link>
-            ))}
-          </div>
-        </section>
-
-        <div className="grid gap-3 xl:grid-cols-[1.05fr_.95fr]">
-          <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
-            <div className="mb-4 flex items-center justify-between gap-3">
-              <div>
-                <h2 className="mb-1 text-base font-bold tracking-normal">How it works</h2>
-                <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
-                  The four steps from invoice to settled revenue on Arc testnet.
-                </p>
-              </div>
-              <Link href="/app/settings" className="rounded-full border border-[var(--line)] bg-[rgba(201,255,96,.08)] px-3 py-2 text-[0.72rem] font-extrabold uppercase tracking-[0.08em] text-[var(--accent)]">
-                Open settings
-              </Link>
-            </div>
-            <div className="grid gap-3">
-              {[
-                { title: "Create invoice", detail: "Add milestones, set amount, save to workspace.", done: true },
-                { title: "Send payment link", detail: "Copy the /pay/ link and share it with your client.", done: true },
-                { title: "Client funds escrow", detail: "Client connects wallet and locks USDC on Arc testnet.", done: true },
-                { title: "Approve milestone on-chain", detail: "Review work, release funds on Arc. Settles in under 1 second.", done: true },
-              ].map((item) => (
-                <div key={item.title} className="rounded-2xl border border-white/8 bg-white/3 p-4">
-                  <div className="mb-2 flex items-center justify-between gap-3">
-                    <strong>{item.title}</strong>
-                    <StatusPill label={item.done ? "Ready" : "Next"} tone={item.done ? "done" : "lock"} />
-                  </div>
-                  <p className="text-[0.84rem] leading-6 text-[var(--muted)]">{item.detail}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <ReleaseQueue />
-        </div>
-
-        <div className="grid gap-3 lg:grid-cols-[1.1fr_.9fr]">
-          <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
-            <div className="mb-4 flex items-center justify-between gap-3">
-              <div>
-                <h2 className="mb-1 text-base font-bold tracking-normal">Recent invoices</h2>
-                <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
-                  Invoice state, funding status, and release readiness at a glance.
-                </p>
-              </div>
-              <Link href="/app/invoices" className="rounded-full border border-[var(--line)] bg-[rgba(201,255,96,.08)] px-3 py-2 text-[0.72rem] font-extrabold uppercase tracking-[0.08em] text-[var(--accent)]">
-                Open invoices
-              </Link>
-            </div>
-            <div className="grid gap-2.5">
-              <RecentInvoicesLive />
-            </div>
-          </section>
-
-          <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
-            <div className="mb-4 flex items-center justify-between gap-3">
-              <div>
-                <h2 className="mb-1 text-base font-bold tracking-normal">Payout routing</h2>
-                <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
-                  Current payout splits across your active collaborators.
-                </p>
-              </div>
-              <Link href="/app/payouts" className="rounded-full border border-[var(--line)] bg-[rgba(201,255,96,.08)] px-3 py-2 text-[0.72rem] font-extrabold uppercase tracking-[0.08em] text-[var(--accent)]">
-                Open payouts
-              </Link>
-            </div>
-            <div className="rounded-2xl border border-white/8 bg-white/3 p-5 text-center">
-              <p className="mb-3 text-[0.88rem] text-[var(--muted)]">Payout splits from your saved invoices appear here. Configure splits when creating invoices.</p>
-              <Link href="/app/payouts" className="rounded-full bg-[var(--accent)] px-4 py-2 text-[0.82rem] font-bold text-[#08100b]">
-                Open payouts
-              </Link>
-            </div>
-          </section>
-        </div>
-
-        <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
-          <div className="mb-4 flex items-center justify-between gap-3">
-            <div>
-              <h2 className="mb-1 text-base font-bold tracking-normal">Activity timeline</h2>
-              <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
-                Recent business events across your workspace.
-              </p>
-            </div>
-          </div>
-          <div className="grid gap-3 md:grid-cols-2">
-            {[
-              { title: "Invoice created", time: "Create", tone: "done", meta: "Create an invoice with milestones and USDC amount." },
-              { title: "Payment link sent", time: "Send", tone: "done", meta: "Share the /pay/ link with your client." },
-              { title: "Escrow funded", time: "Lock", tone: "live", meta: "Client connects wallet and locks USDC on Arc testnet." },
-              { title: "Milestone released", time: "Settle", tone: "lock", meta: "Approve work and funds release on-chain instantly." },
-            ].map((item) => (
-              <div key={`${item.title}-${item.time}`} className="rounded-2xl border border-white/8 bg-white/3 p-4">
-                <div className="mb-2 flex items-center justify-between gap-3">
-                  <strong>{item.title}</strong>
-                  <StatusPill
-                    label={item.time}
-                    tone={item.tone === "done" ? "done" : item.tone === "live" ? "live" : item.tone === "lock" ? "lock" : "neutral"}
-                  />
-                </div>
-                <p className="text-[0.84rem] leading-6 text-[var(--muted)]">{item.meta}</p>
-              </div>
-            ))}
-          </div>
-        </section>
       </div>
+
+      <DashboardMetricCards />
+
+      <div className="grid gap-5 xl:grid-cols-[minmax(0,1.65fr)_minmax(320px,1fr)]">
+        <Section
+          title="Recent invoices"
+          note="Funding status and release readiness at a glance."
+          href="/app/invoices"
+        >
+          <RecentInvoicesLive />
+        </Section>
+
+        <div className="grid content-start gap-5">
+          <ReleaseQueue />
+
+          <Section title="Shortcuts" bodyClassName="px-2 pb-2">
+            <ul className="grid">
+              {quickActions.map(({ label, sub, href, icon: Icon }) => (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    className="group flex items-center gap-3 rounded-[12px] px-3 py-2.5 transition hover:bg-white/[0.035]"
+                  >
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-[10px] border border-white/[0.07] bg-white/[0.03]">
+                      <Icon className="size-4 text-[#9aab9f] transition group-hover:text-[var(--accent)]" strokeWidth={1.75} />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[0.86rem] font-medium text-[#eef3ee]">{label}</span>
+                      <span className="block truncate text-[0.76rem] text-[#7d8a82]">{sub}</span>
+                    </span>
+                    <ArrowRight className="size-4 text-[#4c5951] transition group-hover:translate-x-0.5 group-hover:text-[#9aab9f]" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Section>
+        </div>
+      </div>
+
+      <OnboardingChecklist />
+
+      <Section title="How money moves" note="Every invoice follows the same four steps on Arc.">
+        <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {flow.map(({ title, detail, icon: Icon }, i) => (
+            <li key={title} className="surface-inset relative flex items-center gap-3 p-4">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-[rgba(201,255,96,.18)] bg-[rgba(201,255,96,.06)]">
+                <Icon className="size-[18px] text-[var(--accent)]" strokeWidth={1.75} />
+              </span>
+              <span className="min-w-0">
+                <span className="num block text-[0.66rem] text-[#5f6d64]">0{i + 1}</span>
+                <span className="block text-[0.88rem] font-medium text-[#eef3ee]">{title}</span>
+                <span className="block text-[0.76rem] text-[#7d8a82]">{detail}</span>
+              </span>
+              {i < flow.length - 1 ? (
+                <ArrowRight className="absolute -right-[13px] top-1/2 z-10 hidden size-4 -translate-y-1/2 rounded-full bg-[#0a120d] text-[#4c5951] lg:block" />
+              ) : null}
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <WalletConnectPanel />
     </DashboardShell>
   );
 }

@@ -111,7 +111,7 @@ export function IdentityLinkingCenter() {
 
   return (
     <div className="grid gap-4">
-      <section className="rounded-[24px] border border-white/8 bg-[linear-gradient(180deg,rgba(16,27,20,.92),rgba(10,18,13,.86))] p-6 shadow-[0_24px_80px_rgba(0,0,0,.24)]">
+      <section className="surface p-6 shadow-[0_24px_80px_rgba(0,0,0,.24)]">
         <div className="mb-2 text-[0.74rem] font-extrabold uppercase tracking-[0.12em] text-[var(--accent)]">
           Identity center
         </div>
@@ -124,7 +124,7 @@ export function IdentityLinkingCenter() {
       </section>
 
       <div className="grid gap-4 xl:grid-cols-[1.04fr_.96fr]">
-        <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+        <section className="surface p-5">
           <div className="mb-4">
             <h2 className="mb-1 text-base font-bold tracking-normal">Current identity state</h2>
             <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
@@ -133,24 +133,24 @@ export function IdentityLinkingCenter() {
           </div>
 
           <div className="grid gap-3">
-            <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+            <div className="surface-inset p-4">
               <div className="mb-1 text-[0.78rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Signed-in email</div>
               <div className="font-semibold text-[var(--text)]">{identity?.email || "No active email session"}</div>
             </div>
 
-            <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+            <div className="surface-inset p-4">
               <div className="mb-1 text-[0.78rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Verified wallet session</div>
               <div className="font-semibold text-[var(--text)]">{verifiedWallet ? shortWallet(verifiedWallet) : "No verified wallet session yet"}</div>
             </div>
 
-            <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+            <div className="surface-inset p-4">
               <div className="mb-1 text-[0.78rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Profile-linked wallet</div>
               <div className="font-semibold text-[var(--text)]">
                 {identity?.linked_wallet_address ? shortWallet(identity.linked_wallet_address) : "No workspace-linked wallet yet"}
               </div>
             </div>
 
-            <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+            <div className="surface-inset p-4">
               <div className="mb-2 text-[0.78rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Linked auth methods</div>
               <div className="flex flex-wrap gap-2">
                 {identity?.linked_auth_methods?.length ? (
@@ -184,7 +184,7 @@ export function IdentityLinkingCenter() {
           </div>
         </section>
 
-        <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+        <section className="surface p-5">
           <div className="mb-4">
             <h2 className="mb-1 text-base font-bold tracking-normal">Method readiness</h2>
             <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
@@ -193,7 +193,7 @@ export function IdentityLinkingCenter() {
           </div>
 
           <div className="grid gap-3">
-            <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+            <div className="surface-inset p-4">
               <div className="mb-2 font-semibold text-[var(--text)]">Enabled social providers</div>
               <div className="flex flex-wrap gap-2">
                 {socialProviders.filter((item) => item.enabled).length ? (
@@ -206,7 +206,7 @@ export function IdentityLinkingCenter() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+            <div className="surface-inset p-4">
               <div className="mb-2 font-semibold text-[var(--text)]">Detected wallets</div>
               <div className="flex flex-wrap gap-2">
                 {walletProviders.length ? (

@@ -219,35 +219,35 @@ export function EscrowMini() {
           { label: "Pending release", value: counts.pending, tone: "text-[var(--accent-3)]" },
           { label: "Released", value: counts.released, tone: "text-[var(--accent-2)]" },
         ].map((s) => (
-          <div key={s.label} className="rounded-[18px] border border-white/8 bg-white/3 p-4 text-center">
-            <div className={`font-[family-name:var(--font-cormorant)] text-[2.2rem] tracking-[-0.05em] ${s.tone}`}>{s.value}</div>
+          <div key={s.label} className="surface p-4 text-center">
+            <div className={`num font-medium leading-none text-[1.6rem] ${s.tone}`}>{s.value}</div>
             <div className="text-[0.78rem] font-bold uppercase tracking-[0.08em] text-[var(--muted-2)]">{s.label}</div>
           </div>
         ))}
       </div>
 
       {/* Tabs */}
-      <div className="flex gap-2 rounded-[16px] border border-white/8 bg-white/3 p-2">
+      <div className="flex gap-2 surface-inset p-2">
         <button className={tabClass("create")} onClick={() => setTab("create")}>New escrow</button>
         <button className={tabClass("dashboard")} onClick={() => setTab("dashboard")}>Dashboard ({records.length})</button>
       </div>
 
       {tab === "create" && (
-        <div className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+        <div className="surface p-5">
           <h2 className="mb-1 text-base font-bold">Create instant escrow</h2>
           <p className="mb-4 text-[0.84rem] text-[var(--muted)]">Lock USDC on Arc testnet. You control release. No invoice needed.</p>
           <div className="grid gap-3">
             <div>
               <label className="mb-1 block text-[0.8rem] text-[var(--muted)]">Label (optional)</label>
-              <input value={label} onChange={(e) => setLabel(e.target.value)} placeholder="e.g. Design deposit" className="w-full rounded-xl border border-white/8 bg-white/3 px-4 py-3 text-[0.88rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]" />
+              <input value={label} onChange={(e) => setLabel(e.target.value)} placeholder="e.g. Design deposit" className="w-full surface-inset px-4 py-3 text-[0.88rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]" />
             </div>
             <div>
               <label className="mb-1 block text-[0.8rem] text-[var(--muted)]">Recipient wallet (receives USDC on release)</label>
-              <input value={recipient} onChange={(e) => setRecipient(e.target.value)} placeholder="0x..." className="w-full rounded-xl border border-white/8 bg-white/3 px-4 py-3 font-mono text-[0.88rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]" />
+              <input value={recipient} onChange={(e) => setRecipient(e.target.value)} placeholder="0x..." className="w-full surface-inset px-4 py-3 font-mono text-[0.88rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]" />
             </div>
             <div>
               <label className="mb-1 block text-[0.8rem] text-[var(--muted)]">Amount (USDC)</label>
-              <input type="number" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="0.00" min="0" step="0.01" className="w-full rounded-xl border border-white/8 bg-white/3 px-4 py-3 text-[0.88rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]" />
+              <input type="number" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="0.00" min="0" step="0.01" className="w-full surface-inset px-4 py-3 text-[0.88rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]" />
             </div>
             <button onClick={createEscrow} disabled={loading} className="w-full rounded-xl bg-[var(--accent)] px-4 py-3.5 text-[0.92rem] font-bold text-[#08100b] transition hover:-translate-y-px disabled:opacity-70">
               {loading ? "Working on Arc..." : "Fund escrow on Arc"}
@@ -259,25 +259,25 @@ export function EscrowMini() {
       {tab === "dashboard" && (
         <div className="grid gap-3">
           {records.length === 0 ? (
-            <div className="rounded-[20px] border border-white/8 bg-white/3 p-10 text-center">
+            <div className="surface p-10 text-center">
               <div className="mb-2 text-3xl opacity-20">◈</div>
               <p className="mb-3 text-[0.88rem] text-[var(--muted)]">No escrows yet. Create your first one above.</p>
               <button onClick={() => setTab("create")} className="rounded-full bg-[var(--accent)] px-4 py-2 text-[0.85rem] font-bold text-[#08100b]">Create escrow</button>
             </div>
           ) : (
             records.map((r) => (
-              <div key={r.id} className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+              <div key={r.id} className="surface p-5">
                 <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <div className="mb-1 font-semibold">{r.label}</div>
-                    <div className="font-[family-name:var(--font-cormorant)] text-[1.6rem] tracking-[-0.04em] text-[var(--accent)]">{r.amount} USDC</div>
+                    <div className="num font-medium leading-none text-[1.3rem] text-[var(--accent)]">{r.amount} USDC</div>
                     <div className="text-[0.78rem] text-[var(--muted)]">→ {shortAddr(r.recipient)}</div>
                   </div>
                   <span className={`rounded-full px-3 py-1.5 text-[0.72rem] font-bold uppercase tracking-[0.08em] ${statusColor(r.status)}`}>
                     {statusLabel(r.status)}
                   </span>
                 </div>
-                <div className="mb-3 grid gap-2 rounded-xl border border-white/8 bg-white/3 p-3 text-[0.78rem] text-[var(--muted)]">
+                <div className="mb-3 grid gap-2 surface-inset p-3 text-[0.78rem] text-[var(--muted)]">
                   <div className="flex justify-between"><span>Escrow</span><a href={`https://testnet.arcscan.app/address/${r.escrowAddress}`} target="_blank" rel="noopener noreferrer" className="font-mono text-[var(--accent)]">{shortAddr(r.escrowAddress)} ↗</a></div>
                   <div className="flex justify-between"><span>Created</span><span>{new Date(r.createdAt).toLocaleDateString()}</span></div>
                   {r.releaseTx && <div className="flex justify-between"><span>Release tx</span><a href={`https://testnet.arcscan.app/tx/${r.releaseTx}`} target="_blank" rel="noopener noreferrer" className="font-mono text-[var(--accent)]">{shortHash(r.releaseTx)} ↗</a></div>}
@@ -288,7 +288,7 @@ export function EscrowMini() {
                   </button>
                 )}
                 {r.status === "released" && (
-                  <div className="w-full rounded-xl border border-white/8 bg-white/3 px-4 py-3 text-center text-[0.85rem] text-[var(--muted)]">
+                  <div className="w-full surface-inset px-4 py-3 text-center text-[0.85rem] text-[var(--muted)]">
                     Funds released on Arc testnet
                   </div>
                 )}

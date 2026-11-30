@@ -19,7 +19,7 @@ export function ArcAmountGuide() {
   }, [amount]);
 
   return (
-    <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+    <section className="surface p-5">
       <div className="mb-4">
         <h2 className="mb-1 text-base font-bold tracking-normal">Arc amount guide</h2>
         <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
@@ -33,20 +33,20 @@ export function ArcAmountGuide() {
           <input
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
-            className="rounded-2xl border border-white/8 bg-white/3 px-4 py-3 text-[1rem] font-semibold text-[var(--text)] outline-none"
+            className="surface-inset px-4 py-3 text-[1rem] font-semibold text-[var(--text)] outline-none"
             placeholder="0.00"
           />
         </label>
 
         <div className="grid gap-3 md:grid-cols-2">
-          <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+          <div className="surface-inset p-4">
             <div className="mb-1 text-[0.76rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Native USDC units</div>
             <div className="mb-1 font-semibold">{formatBigInt(values.native)}</div>
             <p className="text-[0.8rem] leading-6 text-[var(--muted)]">
               Native Arc gas-token precision, {arcTestnetFinance.gasToken.decimals} decimals.
             </p>
           </div>
-          <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+          <div className="surface-inset p-4">
             <div className="mb-1 text-[0.76rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">USDC ERC-20 units</div>
             <div className="mb-1 font-semibold">{formatBigInt(values.erc20)}</div>
             <p className="text-[0.8rem] leading-6 text-[var(--muted)]">
@@ -56,7 +56,7 @@ export function ArcAmountGuide() {
         </div>
       </div>
 
-      <div className="mt-4 rounded-2xl border border-white/8 bg-white/3 p-4 text-[0.84rem] leading-6 text-[var(--muted)]">
+      <div className="mt-4 surface-inset p-4 text-[0.84rem] leading-6 text-[var(--muted)]">
         Keep wallet balances, fee display, and escrow amounts clearly labeled so native USDC and ERC-20 USDC are never mixed by mistake.
       </div>
     </section>

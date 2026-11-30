@@ -103,7 +103,7 @@ export function ProductionReadinessCenter() {
 
   return (
     <div className="grid gap-4">
-      <section className="rounded-[24px] border border-white/8 bg-[linear-gradient(180deg,rgba(16,27,20,.92),rgba(10,18,13,.86))] p-6 shadow-[0_24px_80px_rgba(0,0,0,.24)]">
+      <section className="surface p-6 shadow-[0_24px_80px_rgba(0,0,0,.24)]">
         <div className="mb-2 text-[0.74rem] font-extrabold uppercase tracking-[0.12em] text-[var(--accent)]">
           Production readiness
         </div>
@@ -121,7 +121,7 @@ export function ProductionReadinessCenter() {
 
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
         {readinessItems.map((item) => (
-          <Link key={item.label} href={item.href} className="rounded-[18px] border border-white/8 bg-white/3 p-4 transition hover:bg-white/5">
+          <Link key={item.label} href={item.href} className="surface p-4 transition hover:bg-white/5">
             <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
               <div className="text-[0.82rem] font-bold uppercase tracking-[0.08em] text-[var(--muted-2)]">{item.label}</div>
               <StatusPill label={item.ready ? "ready" : "needs work"} tone={item.ready ? "done" : "lock"} />

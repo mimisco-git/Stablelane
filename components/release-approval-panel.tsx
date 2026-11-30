@@ -191,7 +191,7 @@ export function ReleaseApprovalPanel({
   }
 
   return (
-    <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+    <section className="surface p-5">
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="mb-1 text-base font-bold tracking-normal">Release approvals</h2>
@@ -206,7 +206,7 @@ export function ReleaseApprovalPanel({
         </div>
       </div>
 
-      <div className="mb-4 rounded-2xl border border-white/8 bg-white/3 p-4">
+      <div className="mb-4 surface-inset p-4">
         <div className="mb-2 font-semibold">Approval gate state</div>
         <div className="grid gap-3 md:grid-cols-4">
           <div className="rounded-xl border border-white/8 bg-white/[.03] px-3 py-3 text-[0.84rem] text-[var(--muted)]">Total: {gateSummary.total}</div>
@@ -222,7 +222,7 @@ export function ReleaseApprovalPanel({
         <LoadingState title="Loading approvals" detail="Stablelane is reading team members and approval requests for this invoice." />
       ) : (
         <div className="grid gap-4 xl:grid-cols-[1fr_1fr]">
-          <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+          <div className="surface-inset p-4">
             <div className="mb-2 font-semibold">Create approval request</div>
             <p className="mb-3 text-[0.82rem] leading-6 text-[var(--muted)]">Invoice: {clientName} · {amount} {currency}</p>
 
@@ -247,7 +247,7 @@ export function ReleaseApprovalPanel({
 
             <label className="mt-3 grid gap-2 text-[0.82rem] text-[var(--muted)]">
               <span>Approval note</span>
-              <textarea value={note} onChange={(e) => setNote(e.target.value)} className="min-h-[110px] rounded-2xl border border-white/8 bg-white/3 px-4 py-3 text-[var(--text)] outline-none" placeholder="Explain what should be checked before release." />
+              <textarea value={note} onChange={(e) => setNote(e.target.value)} className="min-h-[110px] surface-inset px-4 py-3 text-[var(--text)] outline-none" placeholder="Explain what should be checked before release." />
             </label>
 
             <button type="button" onClick={createRequestSet} className="mt-3 rounded-full bg-[var(--accent)] px-4 py-3 text-[0.92rem] font-bold text-[#08100b]">
@@ -255,7 +255,7 @@ export function ReleaseApprovalPanel({
             </button>
           </div>
 
-          <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+          <div className="surface-inset p-4">
             <div className="mb-2 font-semibold">Approval queue</div>
 
             {requests.length ? (

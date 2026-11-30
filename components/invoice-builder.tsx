@@ -301,7 +301,7 @@ export function InvoiceBuilder({ draftId }: InvoiceBuilderProps) {
 
   if (loadingDraft) {
     return (
-      <div className="rounded-[20px] border border-white/8 bg-white/3 p-5 text-[0.9rem] text-[var(--muted)]">
+      <div className="surface p-5 text-[0.9rem] text-[var(--muted)]">
         Loading draft...
       </div>
     );
@@ -309,7 +309,7 @@ export function InvoiceBuilder({ draftId }: InvoiceBuilderProps) {
 
   return (
     <div className="grid gap-4 xl:grid-cols-[1.06fr_.94fr]">
-      <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+      <section className="surface p-5">
         <div className="mb-4 flex items-center justify-between gap-3">
           <div>
             <h2 className="mb-1 text-base font-bold tracking-normal">
@@ -347,7 +347,7 @@ export function InvoiceBuilder({ draftId }: InvoiceBuilderProps) {
                     value={value}
                     onChange={(e) => updateField(key as keyof FormState, e.target.value as never)}
                     placeholder={label}
-                    className="rounded-2xl border border-white/8 bg-white/3 px-4 py-3 text-[var(--text)] outline-none placeholder:text-[var(--muted-2)]"
+                    className="surface-inset px-4 py-3 text-[var(--text)] outline-none placeholder:text-[var(--muted-2)]"
                   />
                 </label>
               ))}
@@ -359,7 +359,7 @@ export function InvoiceBuilder({ draftId }: InvoiceBuilderProps) {
                 <select
                   value={form.currency}
                   onChange={(e) => updateField("currency", e.target.value as FormState["currency"])}
-                  className="rounded-2xl border border-white/8 bg-white/3 px-4 py-3 text-[var(--text)]"
+                  className="surface-inset px-4 py-3 text-[var(--text)]"
                 >
                   <option>USDC</option>
                   <option>EURC</option>
@@ -371,7 +371,7 @@ export function InvoiceBuilder({ draftId }: InvoiceBuilderProps) {
                 <select
                   value={form.paymentMode}
                   onChange={(e) => updateField("paymentMode", e.target.value as FormState["paymentMode"])}
-                  className="rounded-2xl border border-white/8 bg-white/3 px-4 py-3 text-[var(--text)]"
+                  className="surface-inset px-4 py-3 text-[var(--text)]"
                 >
                   <option>Milestone escrow</option>
                   <option>Direct payment</option>
@@ -379,7 +379,7 @@ export function InvoiceBuilder({ draftId }: InvoiceBuilderProps) {
               </label>
             </div>
 
-            <div className="rounded-[20px] border border-white/8 bg-white/3 p-4">
+            <div className="surface p-4">
               <div className="mb-2 flex items-center justify-between gap-3">
                 <div>
                   <h3 className="font-semibold">Saved clients</h3>
@@ -396,7 +396,7 @@ export function InvoiceBuilder({ draftId }: InvoiceBuilderProps) {
                 <select
                   value={selectedClientId}
                   onChange={(e) => applySavedClient(e.target.value)}
-                  className="w-full rounded-2xl border border-white/8 bg-white/3 px-4 py-3 text-[var(--text)]"
+                  className="w-full surface-inset px-4 py-3 text-[var(--text)]"
                 >
                   <option value="">Select a saved client</option>
                   {clients.map((client) => (
@@ -406,13 +406,13 @@ export function InvoiceBuilder({ draftId }: InvoiceBuilderProps) {
                   ))}
                 </select>
               ) : (
-                <div className="rounded-2xl border border-white/8 bg-white/3 px-4 py-3 text-[0.84rem] text-[var(--muted)]">
+                <div className="surface-inset px-4 py-3 text-[0.84rem] text-[var(--muted)]">
                   No saved clients yet. Add one in the Clients page to reuse it here.
                 </div>
               )}
             </div>
 
-            <div className="rounded-[20px] border border-white/8 bg-white/3 p-4">
+            <div className="surface p-4">
               <div className="mb-2 text-[0.9rem] font-semibold text-[var(--text)]">Client link</div>
               {resolvedClientLink ? (
                 <div className="flex flex-wrap items-center justify-between gap-3">
@@ -442,7 +442,7 @@ export function InvoiceBuilder({ draftId }: InvoiceBuilderProps) {
                 value={form.description}
                 onChange={(e) => updateField("description", e.target.value)}
                 placeholder="Outline scope, delivery terms, and payment expectations."
-                className="rounded-[20px] border border-white/8 bg-white/3 px-4 py-3 text-[var(--text)] outline-none placeholder:text-[var(--muted-2)]"
+                className="surface px-4 py-3 text-[var(--text)] outline-none placeholder:text-[var(--muted-2)]"
               />
             </label>
 
@@ -453,11 +453,11 @@ export function InvoiceBuilder({ draftId }: InvoiceBuilderProps) {
                 value={form.freelancerWallet}
                 onChange={(e) => updateField("freelancerWallet", e.target.value)}
                 placeholder="0x... your Arc testnet wallet"
-                className="rounded-[14px] border border-white/8 bg-white/3 px-4 py-3 font-mono text-[0.88rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]"
+                className="surface-inset px-4 py-3 font-mono text-[0.88rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]"
               />
             </label>
 
-            <div className="rounded-[20px] border border-white/8 bg-white/3 p-4">
+            <div className="surface p-4">
               <div className="mb-3 flex items-center justify-between gap-3">
                 <div>
                   <h3 className="font-semibold">Milestones</h3>
@@ -472,7 +472,7 @@ export function InvoiceBuilder({ draftId }: InvoiceBuilderProps) {
 
               <div className="grid gap-3">
                 {form.milestones.map((milestone, index) => (
-                  <div key={milestone.id} className="rounded-2xl border border-white/8 bg-white/3 p-4">
+                  <div key={milestone.id} className="surface-inset p-4">
                     <div className="mb-3 flex items-center justify-between gap-3">
                       <strong>{milestone.title || `Milestone ${index + 1}`}</strong>
                       {form.milestones.length > 1 ? (
@@ -486,13 +486,13 @@ export function InvoiceBuilder({ draftId }: InvoiceBuilderProps) {
                         value={milestone.title}
                         onChange={(e) => updateMilestone(milestone.id, "title", e.target.value)}
                         placeholder="Milestone title"
-                        className="rounded-2xl border border-white/8 bg-white/3 px-4 py-3 text-[var(--text)] outline-none placeholder:text-[var(--muted-2)]"
+                        className="surface-inset px-4 py-3 text-[var(--text)] outline-none placeholder:text-[var(--muted-2)]"
                       />
                       <input
                         value={milestone.amount}
                         onChange={(e) => updateMilestone(milestone.id, "amount", e.target.value)}
                         placeholder="Amount"
-                        className="rounded-2xl border border-white/8 bg-white/3 px-4 py-3 text-[var(--text)] outline-none placeholder:text-[var(--muted-2)]"
+                        className="surface-inset px-4 py-3 text-[var(--text)] outline-none placeholder:text-[var(--muted-2)]"
                       />
                     </div>
                     <textarea
@@ -500,14 +500,14 @@ export function InvoiceBuilder({ draftId }: InvoiceBuilderProps) {
                       value={milestone.detail}
                       onChange={(e) => updateMilestone(milestone.id, "detail", e.target.value)}
                       placeholder="What gets delivered in this milestone?"
-                      className="mt-3 w-full rounded-[18px] border border-white/8 bg-white/3 px-4 py-3 text-[var(--text)] outline-none placeholder:text-[var(--muted-2)]"
+                      className="mt-3 w-full surface px-4 py-3 text-[var(--text)] outline-none placeholder:text-[var(--muted-2)]"
                     />
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="rounded-[20px] border border-white/8 bg-white/3 p-4">
+            <div className="surface p-4">
               <div className="mb-3 flex items-center justify-between gap-3">
                 <div>
                   <h3 className="font-semibold">Payout split</h3>
@@ -522,12 +522,12 @@ export function InvoiceBuilder({ draftId }: InvoiceBuilderProps) {
 
               <div className="grid gap-3">
                 {form.splits.map((split) => (
-                  <div key={split.id} className="grid gap-3 rounded-2xl border border-white/8 bg-white/3 p-4 md:grid-cols-[1fr_150px_auto] md:items-center">
+                  <div key={split.id} className="grid gap-3 surface-inset p-4 md:grid-cols-[1fr_150px_auto] md:items-center">
                     <input
                       value={split.member}
                       onChange={(e) => updateSplit(split.id, "member", e.target.value)}
                       placeholder="Member name"
-                      className="rounded-2xl border border-white/8 bg-white/3 px-4 py-3 text-[var(--text)] outline-none placeholder:text-[var(--muted-2)]"
+                      className="surface-inset px-4 py-3 text-[var(--text)] outline-none placeholder:text-[var(--muted-2)]"
                     />
                     <input
                       value={split.percent}
@@ -536,7 +536,7 @@ export function InvoiceBuilder({ draftId }: InvoiceBuilderProps) {
                       min={0}
                       max={100}
                       placeholder="Percent"
-                      className="rounded-2xl border border-white/8 bg-white/3 px-4 py-3 text-[var(--text)] outline-none placeholder:text-[var(--muted-2)]"
+                      className="surface-inset px-4 py-3 text-[var(--text)] outline-none placeholder:text-[var(--muted-2)]"
                     />
                     {form.splits.length > 1 ? (
                       <button type="button" onClick={() => removeSplit(split.id)} className="rounded-full border border-white/8 bg-white/3 px-4 py-3 text-[0.82rem] font-semibold text-[var(--text)]">
@@ -576,7 +576,7 @@ export function InvoiceBuilder({ draftId }: InvoiceBuilderProps) {
           </div>
         ) : (
           <div className="grid gap-4">
-            <div className="rounded-[20px] border border-white/8 bg-white/3 p-4">
+            <div className="surface p-4">
               <div className="mb-1 text-[0.78rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Invoice</div>
               <div className="mb-1 text-[1.15rem] font-semibold text-[var(--text)]">{form.title || "Untitled invoice"}</div>
               <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
@@ -585,28 +585,28 @@ export function InvoiceBuilder({ draftId }: InvoiceBuilderProps) {
             </div>
 
             <div className="grid gap-3 md:grid-cols-2">
-              <div className="rounded-[20px] border border-white/8 bg-white/3 p-4">
+              <div className="surface p-4">
                 <div className="mb-1 text-[0.78rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Amount</div>
                 <div className="text-[1.15rem] font-semibold">{form.amount || "0"} {form.currency}</div>
               </div>
-              <div className="rounded-[20px] border border-white/8 bg-white/3 p-4">
+              <div className="surface p-4">
                 <div className="mb-1 text-[0.78rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Mode</div>
                 <div className="text-[1.15rem] font-semibold">{form.paymentMode}</div>
               </div>
             </div>
 
-            <div className="rounded-[20px] border border-white/8 bg-white/3 p-4">
+            <div className="surface p-4">
               <div className="mb-2 font-semibold">Scope summary</div>
               <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
                 {form.description || "No description yet. Add a brief scope summary so the client sees exactly what is included."}
               </p>
             </div>
 
-            <div className="rounded-[20px] border border-white/8 bg-white/3 p-4">
+            <div className="surface p-4">
               <div className="mb-3 font-semibold">Milestones</div>
               <div className="grid gap-3">
                 {form.milestones.map((milestone) => (
-                  <div key={milestone.id} className="rounded-2xl border border-white/8 bg-white/3 p-4">
+                  <div key={milestone.id} className="surface-inset p-4">
                     <div className="mb-1 flex items-center justify-between gap-3">
                       <strong>{milestone.title || "Untitled milestone"}</strong>
                       <span className="font-semibold">{milestone.amount || "0"} {form.currency}</span>
@@ -617,7 +617,7 @@ export function InvoiceBuilder({ draftId }: InvoiceBuilderProps) {
               </div>
             </div>
 
-            <div className="rounded-[20px] border border-white/8 bg-white/3 p-4">
+            <div className="surface p-4">
               <div className="mb-3 font-semibold">Payout split</div>
               <div className="grid gap-3">
                 {form.splits.map((split) => (
@@ -641,7 +641,7 @@ export function InvoiceBuilder({ draftId }: InvoiceBuilderProps) {
       </section>
 
       <aside className="grid gap-4">
-        <div className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+        <div className="surface p-5">
           <h2 className="mb-4 text-base font-bold tracking-normal">Invoice actions</h2>
           <div className="grid gap-3">
             {activeDraft && (

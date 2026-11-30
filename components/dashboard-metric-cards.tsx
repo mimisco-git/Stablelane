@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { CircleCheck, Clock, Lock, Users, type LucideIcon } from "lucide-react";
 import { fetchDashboardStatsDetailed } from "@/lib/supabase-data";
+import { cn } from "@/lib/utils";
 
 type Stats = {
   defaultCurrency: string;
-  draftCount: number;
-  totalDraftValue: number;
   inEscrow: number;
   released: number;
   pendingReleases: number;
@@ -14,12 +14,17 @@ type Stats = {
   repeatClientCount: number;
 };
 
-function fmt(value: number, currency: string) {
-  if (value >= 1000) {
-    return `$${(value / 1000).toFixed(1)}k`;
-  }
-  return new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(value);
-}
+const money = (n: number) =>
+  n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+type Metric = {
+  label: string;
+  icon: LucideIcon;
+  value: string | null;
+  unit?: string;
+  note: string;
+  emphasis?: boolean;
+};
 
 export function DashboardMetricCards() {
   const [stats, setStats] = useState<Stats | null>(null);
@@ -28,11 +33,10 @@ export function DashboardMetricCards() {
   useEffect(() => {
     let mounted = true;
     fetchDashboardStatsDetailed().then((data) => {
-      if (mounted && data) {
+      if (!mounted) return;
+      if (data) {
         setStats({
           defaultCurrency: data.defaultCurrency,
-          draftCount: data.draftCount,
-          totalDraftValue: data.totalDraftValue,
           inEscrow: data.inEscrow,
           released: data.released,
           pendingReleases: data.pendingReleases,
@@ -40,76 +44,88 @@ export function DashboardMetricCards() {
           repeatClientCount: data.repeatClientCount,
         });
       }
-      if (mounted) setLoading(false);
+      setLoading(false);
     });
-    return () => { mounted = false; };
+    return () => {
+      mounted = false;
+    };
   }, []);
 
-  const cards = stats
-    ? [
-        {
-          label: "Released this month",
-          value: fmt(stats.released, stats.defaultCurrency),
-          suffix: stats.defaultCurrency,
-          note: "Settled stablecoin revenue from completed milestones.",
-          highlight: stats.released > 0,
-        },
-        {
-          label: "Locked in escrow",
-          value: fmt(stats.inEscrow, stats.defaultCurrency),
-          suffix: stats.defaultCurrency,
-          note: "Client-committed funds awaiting milestone approval.",
-          highlight: false,
-        },
-        {
-          label: "Pending releases",
-          value: String(stats.pendingReleases),
-          suffix: null,
-          note: "Active escrows with funded milestones ready to approve.",
-          highlight: stats.pendingReleases > 0,
-        },
-        {
-          label: "Clients",
-          value: String(stats.clientCount),
-          suffix: stats.repeatClientCount > 0 ? `${stats.repeatClientCount} repeat` : null,
-          note: "Saved client records in your workspace.",
-          highlight: false,
-        },
-      ]
-    : [
-        { label: "Released this month", value: "—", suffix: null, note: "Sign in to see real revenue data.", highlight: false },
-        { label: "Locked in escrow", value: "—", suffix: null, note: "Escrow balance from active invoices.", highlight: false },
-        { label: "Pending releases", value: "—", suffix: null, note: "Milestones awaiting approval.", highlight: false },
-        { label: "Clients", value: "—", suffix: null, note: "Saved client records.", highlight: false },
-      ];
+  const cur = stats?.defaultCurrency || "USDC";
+  const metrics: Metric[] = [
+    {
+      label: "Released this month",
+      icon: CircleCheck,
+      value: stats ? money(stats.released) : null,
+      unit: cur,
+      note: "Settled from approved milestones",
+      emphasis: Boolean(stats && stats.released > 0),
+    },
+    {
+      label: "Locked in escrow",
+      icon: Lock,
+      value: stats ? money(stats.inEscrow) : null,
+      unit: cur,
+      note: "Committed by clients, not yet released",
+    },
+    {
+      label: "Awaiting release",
+      icon: Clock,
+      value: stats ? String(stats.pendingReleases) : null,
+      note: stats?.pendingReleases ? "Funded milestones to review" : "Nothing waiting on you",
+      emphasis: Boolean(stats && stats.pendingReleases > 0),
+    },
+    {
+      label: "Clients",
+      icon: Users,
+      value: stats ? String(stats.clientCount) : null,
+      note: stats?.repeatClientCount ? `${stats.repeatClientCount} repeat clients` : "Saved client records",
+    },
+  ];
 
   return (
-    <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-      {cards.map((metric) => (
-        <div
-          key={metric.label}
-          className={`rounded-[18px] border p-4 ${
-            metric.highlight
-              ? "border-[var(--line)] bg-[rgba(201,255,96,.06)]"
-              : "border-white/8 bg-white/3"
-          }`}
-        >
-          <div className="mb-2 text-[0.72rem] font-bold uppercase tracking-[0.1em] text-[var(--muted-2)]">
-            {metric.label}
-          </div>
-          <div className="mb-1 flex items-baseline gap-2">
-            <strong className={`font-[family-name:var(--font-cormorant)] text-[1.9rem] tracking-[-0.04em] ${
-              metric.highlight ? "text-[var(--accent)]" : "text-[var(--text)]"
-            }`}>
-              {loading ? "—" : metric.value}
-            </strong>
-            {metric.suffix && !loading && (
-              <span className="text-[0.78rem] text-[var(--muted)]">{metric.suffix}</span>
+    <div className="surface grid overflow-hidden sm:grid-cols-2 xl:grid-cols-4">
+      {metrics.map((m, i) => {
+        const Icon = m.icon;
+        return (
+          <div
+            key={m.label}
+            className={cn(
+              "relative px-5 py-5",
+              i > 0 && "border-t border-white/[0.06] sm:border-t-0",
+              i % 2 === 1 && "sm:border-l sm:border-white/[0.06]",
+              i >= 2 && "sm:border-t sm:border-white/[0.06] xl:border-t-0",
+              i === 2 && "xl:border-l xl:border-white/[0.06]",
             )}
+          >
+            {m.emphasis ? (
+              <span className="absolute inset-x-5 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(201,255,96,.6),transparent)]" />
+            ) : null}
+            <div className="flex items-center gap-2 text-[0.76rem] font-medium text-[#8d9a92]">
+              <Icon className={cn("size-[15px]", m.emphasis ? "text-[var(--accent)]" : "text-[#5f6d64]")} strokeWidth={1.75} />
+              {m.label}
+            </div>
+            <div className="mt-3 flex items-baseline gap-1.5">
+              {loading ? (
+                <span className="h-7 w-28 animate-pulse rounded-md bg-white/[0.06]" />
+              ) : (
+                <>
+                  <span
+                    className={cn(
+                      "num text-[1.7rem] font-medium leading-none",
+                      m.value === null ? "text-[#4c5951]" : m.emphasis ? "text-[var(--accent)]" : "text-[#f1f5ef]",
+                    )}
+                  >
+                    {m.value ?? "0"}
+                  </span>
+                  {m.unit ? <span className="num text-[0.74rem] text-[#6f7d74]">{m.unit}</span> : null}
+                </>
+              )}
+            </div>
+            <p className="mt-2 text-[0.78rem] text-[#6f7d74]">{stats || loading ? m.note : "Sign in to see live figures"}</p>
           </div>
-          <p className="text-[0.8rem] leading-6 text-[var(--muted)]">{metric.note}</p>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }

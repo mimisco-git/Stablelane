@@ -78,11 +78,11 @@ export function LiveDashboardCards() {
   return (
     <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
       {cards.map((metric) => (
-        <div key={metric.label} className="rounded-[18px] border border-white/8 bg-white/3 p-4">
+        <div key={metric.label} className="surface p-4">
           <div className="mb-2 text-[0.72rem] font-bold uppercase tracking-[0.1em] text-[var(--muted-2)]">
             {metric.label}
           </div>
-          <strong className="mb-1 block font-[family-name:var(--font-cormorant)] text-[1.9rem] tracking-[-0.04em] text-[var(--text)]">
+          <strong className="mb-1 block num font-medium leading-none text-[1.6rem] text-[var(--text)]">
             {metric.value}
           </strong>
           <p className="text-[0.8rem] leading-6 text-[var(--muted)]">{metric.note}</p>

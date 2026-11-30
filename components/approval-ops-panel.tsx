@@ -65,14 +65,14 @@ export function ApprovalOpsPanel() {
           { label: "Approved", value: String(overview.approved) },
           { label: "Rejected", value: String(overview.rejected) },
         ].map((metric) => (
-          <div key={metric.label} className="rounded-[18px] border border-white/8 bg-white/3 p-4">
+          <div key={metric.label} className="surface p-4">
             <div className="mb-2 text-[0.72rem] font-bold uppercase tracking-[0.1em] text-[var(--muted-2)]">{metric.label}</div>
-            <strong className="block font-[family-name:var(--font-cormorant)] text-[1.8rem] tracking-[-0.04em]">{metric.value}</strong>
+            <strong className="block num font-medium leading-none text-[1.6rem]">{metric.value}</strong>
           </div>
         ))}
       </div>
 
-      <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+      <section className="surface p-5">
         <div className="mb-4">
           <h2 className="mb-1 text-base font-bold tracking-normal">Recent approval queue</h2>
           <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
@@ -82,7 +82,7 @@ export function ApprovalOpsPanel() {
 
         <div className="grid gap-3">
           {overview.recent.map((item) => (
-            <div key={item.id} className="rounded-2xl border border-white/8 bg-white/3 p-4">
+            <div key={item.id} className="surface-inset p-4">
               <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <div className="font-semibold">{item.approver_email}</div>

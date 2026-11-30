@@ -94,7 +94,7 @@ export function GatewayTransferPanel() {
   }
 
   return (
-    <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+    <section className="surface p-5">
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="mb-1 text-base font-bold tracking-normal">Gateway-triggered deposit action</h2>
@@ -112,7 +112,7 @@ export function GatewayTransferPanel() {
             <select
               value={asset}
               onChange={(e) => setAsset(e.target.value as AssetKey)}
-              className="rounded-2xl border border-white/8 bg-white/3 px-4 py-3 text-[var(--text)]"
+              className="surface-inset px-4 py-3 text-[var(--text)]"
             >
               <option value="USDC">USDC ERC-20</option>
               <option value="EURC">EURC</option>
@@ -124,7 +124,7 @@ export function GatewayTransferPanel() {
             <input
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
-              className="rounded-2xl border border-white/8 bg-white/3 px-4 py-3 text-[var(--text)] outline-none"
+              className="surface-inset px-4 py-3 text-[var(--text)] outline-none"
               placeholder="0.00"
             />
           </label>
@@ -140,15 +140,15 @@ export function GatewayTransferPanel() {
         </div>
 
         <div className="grid gap-3">
-          <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+          <div className="surface-inset p-4">
             <div className="mb-1 text-[0.76rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Gateway address</div>
             <div className="break-all text-[0.84rem] font-semibold text-[var(--text)]">{arcFundingEnv.gatewayAddress || "Not configured yet"}</div>
           </div>
-          <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+          <div className="surface-inset p-4">
             <div className="mb-1 text-[0.76rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">GatewayMinter address</div>
             <div className="break-all text-[0.84rem] font-semibold text-[var(--text)]">{arcFundingEnv.gatewayMinterAddress || "Not configured yet"}</div>
           </div>
-          <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+          <div className="surface-inset p-4">
             <div className="mb-1 text-[0.76rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Transfer token</div>
             <div className="break-all text-[0.84rem] font-semibold text-[var(--text)]">{assetConfig.tokenAddress}</div>
             <p className="mt-2 text-[0.8rem] leading-6 text-[var(--muted)]">

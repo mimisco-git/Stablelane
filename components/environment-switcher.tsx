@@ -9,7 +9,7 @@ export function EnvironmentSwitcher() {
   if (!ready) return null;
 
   return (
-    <section className="rounded-[20px] border border-white/8 bg-white/3 p-4">
+    <section className="surface p-4">
       <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
         <div>
           <div className="mb-1 text-[0.74rem] font-extrabold uppercase tracking-[0.12em] text-[var(--accent)]">

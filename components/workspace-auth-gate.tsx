@@ -96,7 +96,7 @@ export function WorkspaceAuthGate({
   if (!ready) {
     return (
       <div className="mx-auto w-[min(calc(100%-36px),1360px)] py-12">
-        <div className="rounded-[24px] border border-white/8 bg-white/3 p-6 text-[0.9rem] text-[var(--muted)]">
+        <div className="surface p-6 text-[0.9rem] text-[var(--muted)]">
           Checking workspace access...
         </div>
       </div>
@@ -130,23 +130,23 @@ export function WorkspaceAuthGate({
         </div>
 
         <div className="mt-5 grid gap-3 md:grid-cols-5">
-          <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+          <div className="surface-inset p-4">
             <div className="mb-1 text-[0.78rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Email session</div>
             <div className="text-[0.88rem] text-[var(--muted)]">{email || "No email session"}</div>
           </div>
-          <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+          <div className="surface-inset p-4">
             <div className="mb-1 text-[0.78rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Access mode</div>
             <div className="text-[0.88rem] text-[var(--muted)]">{mode}</div>
           </div>
-          <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+          <div className="surface-inset p-4">
             <div className="mb-1 text-[0.78rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Preview access</div>
             <div className="text-[0.88rem] text-[var(--muted)]">{previewAccess ? "enabled" : "disabled"}</div>
           </div>
-          <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+          <div className="surface-inset p-4">
             <div className="mb-1 text-[0.78rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Wallet hint</div>
             <div className="text-[0.88rem] text-[var(--muted)]">{walletHint || "No linked wallet hint"}</div>
           </div>
-          <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+          <div className="surface-inset p-4">
             <div className="mb-1 text-[0.78rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Verified wallet</div>
             <div className="text-[0.88rem] text-[var(--muted)]">{verifiedWallet || "No verified wallet session"}</div>
           </div>

@@ -83,7 +83,7 @@ export function TeamRolesManager() {
 
   return (
     <div className="grid gap-4">
-      <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+      <section className="surface p-5">
         <div className="mb-4">
           <h2 className="mb-1 text-base font-bold tracking-normal">Workspace team roles</h2>
           <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
@@ -95,15 +95,15 @@ export function TeamRolesManager() {
           <div className="grid gap-3">
             <label className="grid gap-2 text-[0.82rem] text-[var(--muted)]">
               <span>Member name</span>
-              <input value={name} onChange={(e) => setName(e.target.value)} className="rounded-2xl border border-white/8 bg-white/3 px-4 py-3 text-[var(--text)] outline-none" placeholder="Precious Okafor" />
+              <input value={name} onChange={(e) => setName(e.target.value)} className="surface-inset px-4 py-3 text-[var(--text)] outline-none" placeholder="Precious Okafor" />
             </label>
             <label className="grid gap-2 text-[0.82rem] text-[var(--muted)]">
               <span>Email</span>
-              <input value={email} onChange={(e) => setEmail(e.target.value)} className="rounded-2xl border border-white/8 bg-white/3 px-4 py-3 text-[var(--text)] outline-none" placeholder="team@example.com" />
+              <input value={email} onChange={(e) => setEmail(e.target.value)} className="surface-inset px-4 py-3 text-[var(--text)] outline-none" placeholder="team@example.com" />
             </label>
             <label className="grid gap-2 text-[0.82rem] text-[var(--muted)]">
               <span>Role</span>
-              <select value={role} onChange={(e) => setRole(e.target.value as WorkspaceMemberRole)} className="rounded-2xl border border-white/8 bg-white/3 px-4 py-3 text-[var(--text)]">
+              <select value={role} onChange={(e) => setRole(e.target.value as WorkspaceMemberRole)} className="surface-inset px-4 py-3 text-[var(--text)]">
                 <option>Owner</option>
                 <option>Admin</option>
                 <option>Operator</option>
@@ -113,7 +113,7 @@ export function TeamRolesManager() {
             <button type="submit" className="rounded-full bg-[var(--accent)] px-4 py-3 text-[0.92rem] font-bold text-[#08100b]">Add team member</button>
           </div>
 
-          <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+          <div className="surface-inset p-4">
             <div className="mb-2 font-semibold">{role} permissions</div>
             <div className="grid gap-2">
               {permissionPreview.map((item) => (
@@ -126,7 +126,7 @@ export function TeamRolesManager() {
         {message ? <div className="mt-4"><InlineNotice title="Team workspace" detail={message} tone={message.toLowerCase().includes("could not") ? "warning" : "success"} /></div> : null}
       </section>
 
-      <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+      <section className="surface p-5">
         <div className="mb-4">
           <h2 className="mb-1 text-base font-bold tracking-normal">Current team workspace</h2>
           <p className="text-[0.84rem] leading-6 text-[var(--muted)]">Database-backed workspace members and role previews.</p>
@@ -137,7 +137,7 @@ export function TeamRolesManager() {
         ) : members.length ? (
           <div className="grid gap-3">
             {members.map((member) => (
-              <div key={member.id} className="rounded-2xl border border-white/8 bg-white/3 p-4">
+              <div key={member.id} className="surface-inset p-4">
                 <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <div className="font-semibold">{member.member_name}</div>

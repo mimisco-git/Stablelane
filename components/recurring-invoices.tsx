@@ -148,7 +148,7 @@ export function RecurringInvoices() {
           { label: "Total generated", value: schedules.reduce((sum, s) => sum + s.generatedCount, 0) },
         ].map((s) => (
           <div key={s.label} className={`rounded-[18px] border p-4 ${s.highlight ? "border-[var(--line)] bg-[rgba(201,255,96,.06)]" : "border-white/8 bg-white/3"}`}>
-            <div className={`font-[family-name:var(--font-cormorant)] text-[2rem] tracking-[-0.04em] ${s.highlight ? "text-[var(--accent)]" : "text-[var(--text)]"}`}>{s.value}</div>
+            <div className={`num font-medium leading-none text-[1.6rem] ${s.highlight ? "text-[var(--accent)]" : "text-[var(--text)]"}`}>{s.value}</div>
             <div className="text-[0.78rem] font-bold uppercase tracking-[0.08em] text-[var(--muted-2)]">{s.label}</div>
           </div>
         ))}
@@ -182,10 +182,10 @@ export function RecurringInvoices() {
                   <button onClick={() => generateNow(s)} className="rounded-xl bg-[var(--accent)] px-3 py-2 text-[0.82rem] font-bold text-[#08100b] transition hover:-translate-y-px">
                     Generate invoice now
                   </button>
-                  <button onClick={() => toggleActive(s.id)} className="rounded-xl border border-white/8 bg-white/3 px-3 py-2 text-[0.8rem] font-semibold text-[var(--muted)] transition hover:text-[var(--text)]">
+                  <button onClick={() => toggleActive(s.id)} className="surface-inset px-3 py-2 text-[0.8rem] font-semibold text-[var(--muted)] transition hover:text-[var(--text)]">
                     {s.active ? "Pause" : "Resume"}
                   </button>
-                  <button onClick={() => deleteSchedule(s.id)} className="rounded-xl border border-white/8 bg-white/3 px-3 py-2 text-[0.8rem] font-semibold text-[var(--muted-2)] transition hover:text-red-400">
+                  <button onClick={() => deleteSchedule(s.id)} className="surface-inset px-3 py-2 text-[0.8rem] font-semibold text-[var(--muted-2)] transition hover:text-red-400">
                     Delete
                   </button>
                 </div>
@@ -202,23 +202,23 @@ export function RecurringInvoices() {
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="sm:col-span-2">
               <label className="mb-1 block text-[0.8rem] text-[var(--muted)]">Schedule name</label>
-              <input value={form.name} onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))} placeholder="e.g. Monthly retainer - Acme" className="w-full rounded-xl border border-white/8 bg-white/3 px-4 py-3 text-[0.88rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]" />
+              <input value={form.name} onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))} placeholder="e.g. Monthly retainer - Acme" className="w-full surface-inset px-4 py-3 text-[0.88rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]" />
             </div>
             <div>
               <label className="mb-1 block text-[0.8rem] text-[var(--muted)]">Client name</label>
-              <input value={form.clientName} onChange={(e) => setForm((p) => ({ ...p, clientName: e.target.value }))} placeholder="Client name" className="w-full rounded-xl border border-white/8 bg-white/3 px-4 py-3 text-[0.88rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]" />
+              <input value={form.clientName} onChange={(e) => setForm((p) => ({ ...p, clientName: e.target.value }))} placeholder="Client name" className="w-full surface-inset px-4 py-3 text-[0.88rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]" />
             </div>
             <div>
               <label className="mb-1 block text-[0.8rem] text-[var(--muted)]">Client email</label>
-              <input type="email" value={form.clientEmail} onChange={(e) => setForm((p) => ({ ...p, clientEmail: e.target.value }))} placeholder="client@example.com" className="w-full rounded-xl border border-white/8 bg-white/3 px-4 py-3 text-[0.88rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]" />
+              <input type="email" value={form.clientEmail} onChange={(e) => setForm((p) => ({ ...p, clientEmail: e.target.value }))} placeholder="client@example.com" className="w-full surface-inset px-4 py-3 text-[0.88rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]" />
             </div>
             <div>
               <label className="mb-1 block text-[0.8rem] text-[var(--muted)]">Amount (USDC)</label>
-              <input type="number" value={form.amount} onChange={(e) => setForm((p) => ({ ...p, amount: e.target.value }))} placeholder="0.00" className="w-full rounded-xl border border-white/8 bg-white/3 px-4 py-3 text-[0.88rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]" />
+              <input type="number" value={form.amount} onChange={(e) => setForm((p) => ({ ...p, amount: e.target.value }))} placeholder="0.00" className="w-full surface-inset px-4 py-3 text-[0.88rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]" />
             </div>
             <div>
               <label className="mb-1 block text-[0.8rem] text-[var(--muted)]">Cadence</label>
-              <select value={form.cadence} onChange={(e) => setForm((p) => ({ ...p, cadence: e.target.value as RecurringSchedule["cadence"] }))} className="w-full rounded-xl border border-white/8 bg-white/3 px-4 py-3 text-[0.88rem] text-[var(--text)]">
+              <select value={form.cadence} onChange={(e) => setForm((p) => ({ ...p, cadence: e.target.value as RecurringSchedule["cadence"] }))} className="w-full surface-inset px-4 py-3 text-[0.88rem] text-[var(--text)]">
                 <option value="weekly">Weekly</option>
                 <option value="biweekly">Every 2 weeks</option>
                 <option value="monthly">Monthly</option>
@@ -226,12 +226,12 @@ export function RecurringInvoices() {
             </div>
             <div className="sm:col-span-2">
               <label className="mb-1 block text-[0.8rem] text-[var(--muted)]">Description (optional)</label>
-              <input value={form.description} onChange={(e) => setForm((p) => ({ ...p, description: e.target.value }))} placeholder="What does this recurring engagement cover?" className="w-full rounded-xl border border-white/8 bg-white/3 px-4 py-3 text-[0.88rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]" />
+              <input value={form.description} onChange={(e) => setForm((p) => ({ ...p, description: e.target.value }))} placeholder="What does this recurring engagement cover?" className="w-full surface-inset px-4 py-3 text-[0.88rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]" />
             </div>
           </div>
           <div className="mt-4 flex gap-2">
             <button onClick={createSchedule} className="rounded-xl bg-[var(--accent)] px-4 py-3 text-[0.88rem] font-bold text-[#08100b] transition hover:-translate-y-px">Create schedule</button>
-            <button onClick={() => setCreating(false)} className="rounded-xl border border-white/8 bg-white/3 px-4 py-3 text-[0.88rem] font-semibold text-[var(--muted)]">Cancel</button>
+            <button onClick={() => setCreating(false)} className="surface-inset px-4 py-3 text-[0.88rem] font-semibold text-[var(--muted)]">Cancel</button>
           </div>
         </div>
       ) : (

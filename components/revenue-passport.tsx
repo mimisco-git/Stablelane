@@ -128,7 +128,7 @@ export function RevenuePassport() {
   );
 
   if (!data) return (
-    <div className="rounded-[20px] border border-white/8 bg-white/3 p-10 text-center">
+    <div className="surface p-10 text-center">
       <p className="text-[var(--muted)]">Sign in to generate your Revenue Passport.</p>
     </div>
   );
@@ -156,7 +156,7 @@ export function RevenuePassport() {
               <p className="text-[0.88rem] text-[var(--muted)]">{data.roleType} workspace</p>
             </div>
             <div className="text-right">
-              <div className="font-[family-name:var(--font-cormorant)] text-[4rem] leading-none tracking-[-0.06em] text-[var(--accent)]">{score}</div>
+              <div className="num font-medium leading-none text-[4rem] text-[var(--accent)]">{score}</div>
               <div className="text-[0.78rem] font-bold uppercase tracking-[0.08em] text-[var(--accent)]">{label}</div>
             </div>
           </div>
@@ -182,7 +182,7 @@ export function RevenuePassport() {
             ].map((s) => (
               <div key={s.label} className="rounded-2xl border border-white/8 bg-white/[.04] p-4">
                 <div className="mb-1 text-[0.68rem] font-bold uppercase tracking-[0.1em] text-[var(--muted-2)]">{s.label}</div>
-                <div className="font-[family-name:var(--font-cormorant)] text-[1.6rem] tracking-[-0.04em] text-[var(--accent)]">{s.value}</div>
+                <div className="num font-medium leading-none text-[1.3rem] text-[var(--accent)]">{s.value}</div>
               </div>
             ))}
           </div>
@@ -201,7 +201,7 @@ export function RevenuePassport() {
       </div>
 
       {/* Score breakdown */}
-      <div className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+      <div className="surface p-5">
         <h2 className="mb-1 text-base font-bold">Score breakdown</h2>
         <p className="mb-4 text-[0.84rem] text-[var(--muted)]">Your revenue score is built from invoice volume, settlement history, and client relationships.</p>
         <div className="grid gap-4">
@@ -224,7 +224,7 @@ export function RevenuePassport() {
       </div>
 
       {/* What improves score */}
-      <div className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+      <div className="surface p-5">
         <h2 className="mb-4 text-base font-bold">How to improve your score</h2>
         <div className="grid gap-2">
           {[

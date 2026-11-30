@@ -56,7 +56,7 @@ export function SettlementReceiptsPanel({
   }
 
   return (
-    <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+    <section className="surface p-5">
       <div className="mb-4">
         <h2 className="mb-1 text-base font-bold tracking-normal">Settlement receipts</h2>
         <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
@@ -66,7 +66,7 @@ export function SettlementReceiptsPanel({
 
       <div className="grid gap-3">
         {receipts.map((receipt) => (
-          <div key={receipt.txHash} className="rounded-2xl border border-white/8 bg-white/3 p-4">
+          <div key={receipt.txHash} className="surface-inset p-4">
             <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
               <strong>{receipt.title}</strong>
               <StatusPill label={receipt.title.includes("Release") ? "released" : "funded"} tone={receipt.tone} />

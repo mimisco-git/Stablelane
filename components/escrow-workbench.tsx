@@ -180,7 +180,7 @@ export function EscrowWorkbench({
         />
       ) : null}
 
-      <section className="rounded-[20px] border border-white/8 bg-white/3 p-5">
+      <section className="surface p-5">
         <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
           <div>
             <div className="mb-1 text-[0.74rem] font-extrabold uppercase tracking-[0.12em] text-[var(--accent)]">
@@ -212,25 +212,25 @@ export function EscrowWorkbench({
           <div className="grid gap-4 xl:grid-cols-[1.02fr_.98fr]">
             <div className="grid gap-3">
               <div className="grid gap-3 md:grid-cols-2">
-                <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+                <div className="surface-inset p-4">
                   <div className="mb-1 text-[0.78rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Invoice value</div>
                   <div className="font-semibold">{amount} {currency}</div>
                 </div>
-                <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+                <div className="surface-inset p-4">
                   <div className="mb-1 text-[0.78rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Created</div>
                   <div className="font-semibold">{new Date(state.createdAt).toLocaleString()}</div>
                 </div>
-                <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+                <div className="surface-inset p-4">
                   <div className="mb-1 text-[0.78rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Escrow address</div>
                   <div className="font-semibold">{shortValue(state.contractAddress)}</div>
                 </div>
-                <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+                <div className="surface-inset p-4">
                   <div className="mb-1 text-[0.78rem] uppercase tracking-[0.08em] text-[var(--muted-2)]">Funding tx</div>
                   <div className="font-semibold">{shortValue(state.fundingTxHash)}</div>
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+              <div className="surface-inset p-4">
                 <div className="mb-3 text-[0.9rem] font-semibold">Escrow timeline</div>
                 <div className="grid gap-3">
                   {steps.map(([key, title], index) => {
@@ -252,7 +252,7 @@ export function EscrowWorkbench({
             </div>
 
             <div className="grid gap-3">
-              <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+              <div className="surface-inset p-4">
                 <div className="mb-3 text-[0.9rem] font-semibold">Escrow actions</div>
                 <div className="grid gap-3">
                   <button
@@ -289,7 +289,7 @@ export function EscrowWorkbench({
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-white/8 bg-white/3 p-4">
+              <div className="surface-inset p-4">
                 <div className="mb-2 text-[0.9rem] font-semibold">Release tx</div>
                 <div className="text-[0.84rem] leading-6 text-[var(--muted)]">{shortValue(state.releaseTxHash)}</div>
               </div>
