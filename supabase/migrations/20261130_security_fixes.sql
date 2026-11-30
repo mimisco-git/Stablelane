@@ -74,6 +74,7 @@ as $$
   select jsonb_build_object(
     'id', d.id,
     'title', d.title,
+    'workspace_name', d.workspace_name,
     'client_name', d.client_name,
     'client_email', d.client_email,
     'amount', d.amount,
@@ -124,6 +125,7 @@ as $$
       select jsonb_agg(public.public_invoice_fields(d) order by d.created_at desc)
       from public.invoice_drafts d
       where d.client_id = c.id and d.owner_id = c.owner_id
+        and coalesce(d.status, 'Draft') <> 'Draft'
     ), '[]'::jsonb)
   )
   from public.clients c

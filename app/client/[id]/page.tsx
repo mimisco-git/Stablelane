@@ -1,4 +1,11 @@
 import { ClientPortalView } from "@/components/client-portal-view";
+import type { Metadata } from "next";
+
+// Private, link-only page: keep it out of search engines.
+export const metadata: Metadata = {
+  title: "Your invoices | Stablelane",
+  robots: { index: false, follow: false },
+};
 
 export default async function ClientPortalPage({
   params,

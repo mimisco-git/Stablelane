@@ -1,32 +1,25 @@
 "use client";
 
-import { ArcFaucetGuide } from "@/components/arc-faucet-guide";
-
 import { useEffect, useState } from "react";
+import { ArrowUpRight, Check, Loader2, ShieldCheck, TriangleAlert, Wallet } from "lucide-react";
 import { getSupabaseBrowserClient } from "@/lib/supabase-client";
 import type { RemoteInvoiceDraftRow } from "@/lib/types";
-import { createOnChainEscrow, fundEscrow, getConnectedAddress, arcTestnet } from "@/lib/escrow-client";
+import { createOnChainEscrow, fundEscrow, arcTestnet } from "@/lib/escrow-client";
+import {
+  ClientPageShell,
+  Card,
+  Eyebrow,
+  InvoiceSummary,
+  StatusPill,
+  StatePanel,
+  formatMoney,
+  shortAddress,
+} from "@/components/client/client-ui";
 
-type Step = "loading" | "not_found" | "review" | "connecting" | "creating_escrow" | "funding" | "paid" | "error";
+type Step = "loading" | "not_found" | "review" | "connecting" | "creating_escrow" | "funding" | "confirming" | "paid" | "error";
 
-function formatAmount(amount: number | null, currency: string) {
-  if (!amount) return `0 ${currency}`;
-  return `${amount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${currency}`;
-}
-
-function StatusBadge({ label, tone }: { label: string; tone: "green" | "amber" | "blue" | "muted" }) {
-  const colors = {
-    green: "bg-[rgba(201,255,96,.12)] text-[var(--accent)]",
-    amber: "bg-[rgba(216,196,139,.12)] text-[var(--accent-3)]",
-    blue: "bg-[rgba(80,160,255,.12)] text-[#78B8FF]",
-    muted: "bg-white/5 text-[var(--muted)]",
-  };
-  return (
-    <span className={`rounded-full px-3 py-1 text-[0.72rem] font-bold uppercase tracking-[0.08em] ${colors[tone]}`}>
-      {label}
-    </span>
-  );
-}
+const EXPLORER = "https://testnet.arcscan.app";
+const FAUCET = "https://faucet.circle.com";
 
 export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
   const [step, setStep] = useState<Step>("loading");
@@ -39,18 +32,43 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
 
   useEffect(() => {
     loadInvoice();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [invoiceId]);
 
   async function loadInvoice() {
     const supabase = getSupabaseBrowserClient();
-    if (!supabase) { setStep("not_found"); return; }
+    if (!supabase) {
+      setStep("not_found");
+      return;
+    }
 
     // Public, read-only lookup of one invoice (limited fields). See get_public_invoice in schema.sql.
     const { data } = await supabase.rpc("get_public_invoice", { p_invoice_id: invoiceId });
 
-    if (!data) { setStep("not_found"); return; }
+    if (!data) {
+      setStep("not_found");
+      return;
+    }
     setInvoice(data as RemoteInvoiceDraftRow);
     setStep("review");
+  }
+
+  async function readUsdcBalance(address: string) {
+    try {
+      const { createPublicClient, http } = await import("viem");
+      const { USDC_ADDRESS } = await import("@/lib/escrow-client");
+      const { USDC_ABI } = await import("@/lib/escrow-abi");
+      const client = createPublicClient({ chain: arcTestnet, transport: http("https://rpc.testnet.arc.network") });
+      const raw = (await client.readContract({
+        address: USDC_ADDRESS,
+        abi: USDC_ABI,
+        functionName: "balanceOf",
+        args: [address as `0x${string}`],
+      })) as bigint;
+      setUsdcBalance(Number(raw) / 1_000_000);
+    } catch {
+      setUsdcBalance(null);
+    }
   }
 
   async function connectWallet() {
@@ -58,57 +76,45 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
     setMessage("");
     try {
       const win = window as Window & { ethereum?: { request: (a: { method: string; params?: unknown[] }) => Promise<unknown> } };
-      if (!win.ethereum) throw new Error("No wallet detected. Install MetaMask, Rabby, or OKX Wallet.");
+      if (!win.ethereum) throw new Error("No wallet found in this browser. Install MetaMask, Rabby or OKX Wallet, then try again.");
 
-      const accounts = await win.ethereum.request({ method: "eth_requestAccounts" }) as string[];
-      if (!accounts[0]) throw new Error("No account returned.");
+      const accounts = (await win.ethereum.request({ method: "eth_requestAccounts" })) as string[];
+      if (!accounts[0]) throw new Error("Your wallet didn't share an account. Unlock it and try again.");
 
-      // Switch to Arc testnet
+      // Switch to Arc testnet, adding it first if the wallet doesn't know it
       try {
         await win.ethereum.request({
           method: "wallet_switchEthereumChain",
           params: [{ chainId: `0x${arcTestnet.id.toString(16)}` }],
         });
       } catch {
-        // Try adding the network
         await win.ethereum.request({
           method: "wallet_addEthereumChain",
-          params: [{
-            chainId: `0x${arcTestnet.id.toString(16)}`,
-            chainName: "Arc Testnet",
-            nativeCurrency: { name: "USDC", symbol: "USDC", decimals: 6 },
-            rpcUrls: ["https://rpc.testnet.arc.network"],
-            blockExplorerUrls: ["https://testnet.arcscan.app"],
-          }],
+          params: [
+            {
+              chainId: `0x${arcTestnet.id.toString(16)}`,
+              chainName: "Arc Testnet",
+              nativeCurrency: { name: "USDC", symbol: "USDC", decimals: 6 },
+              rpcUrls: ["https://rpc.testnet.arc.network"],
+              blockExplorerUrls: [EXPLORER],
+            },
+          ],
         });
       }
 
       setWalletAddress(accounts[0]);
-
-      // Check USDC balance on Arc testnet
-      try {
-        const { createPublicClient, http } = await import("viem");
-        const { arcTestnet, USDC_ADDRESS } = await import("@/lib/escrow-client");
-        const { USDC_ABI } = await import("@/lib/escrow-abi");
-        const client = createPublicClient({ chain: arcTestnet, transport: http("https://rpc.testnet.arc.network") });
-        const raw = await client.readContract({
-          address: USDC_ADDRESS, abi: USDC_ABI,
-          functionName: "balanceOf", args: [accounts[0] as `0x${string}`],
-        }) as bigint;
-        setUsdcBalance(Number(raw) / 1_000_000);
-      } catch { setUsdcBalance(null); }
-
+      await readUsdcBalance(accounts[0]);
       setStep("review");
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Wallet connection failed.");
-      setStep("review");
+      setStep("error");
     }
   }
 
   async function payInvoice() {
     if (!invoice || !walletAddress) return;
     setStep("creating_escrow");
-    setMessage("Creating escrow on Arc testnet...");
+    setMessage("");
 
     try {
       const amount = invoice.amount || 0;
@@ -118,31 +124,30 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
       // Never fall back to the payer's wallet: that would make the client pay themselves.
       const freelancerAddr = invoice.freelancer_wallet;
       if (!freelancerAddr || !/^0x[0-9a-fA-F]{40}$/.test(freelancerAddr)) {
-        throw new Error("This invoice has no payout wallet yet. Ask the freelancer to add one before paying.");
+        throw new Error("This invoice has no payout wallet yet. Ask the sender to add one, then reopen this link.");
       }
-      const { txHash: createTx, escrowAddress: addr } = await createOnChainEscrow({
+      const { escrowAddress: addr } = await createOnChainEscrow({
         invoiceId,
         freelancerAddress: freelancerAddr,
         totalAmountUSDC: amount,
         milestoneTitles: hasMilestones
-          ? milestones.map((m: any, i: number) => m.title || `Milestone ${i + 1}`)
+          ? milestones.map((m: { title?: string }, i: number) => m.title || `Milestone ${i + 1}`)
           : ["Full payment"],
         milestoneAmountsUSDC: hasMilestones
-          ? milestones.map((m: any) => parseFloat(String(m.amount || 0)))
+          ? milestones.map((m: { amount?: string | number }) => parseFloat(String(m.amount || 0)))
           : [amount],
         disputeWindowDays: 7,
       });
 
       setEscrowAddress(addr);
       setStep("funding");
-      setMessage("Escrow created. Now funding with USDC...");
 
       const fundTx = await fundEscrow(addr);
       setTxHash(fundTx);
 
       // Ask the server to verify the escrow on-chain and record it. The server also
       // sends the payment emails, using addresses from the database.
-      setMessage("Confirming payment on Arc...");
+      setStep("confirming");
       let confirmed = false;
       for (let attempt = 0; attempt < 3 && !confirmed; attempt++) {
         try {
@@ -156,7 +161,9 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
         if (!confirmed) await new Promise((r) => setTimeout(r, 1500));
       }
       if (!confirmed) {
-        throw new Error(`Funds are in escrow on-chain (tx ${fundTx}), but Stablelane could not confirm it yet. Refresh this page in a minute.`);
+        throw new Error(
+          "Your USDC is safely in escrow on Arc, but Stablelane couldn't confirm it yet. Refresh this page in a minute; don't pay again.",
+        );
       }
 
       // Push notification to localStorage for the workspace owner's bell
@@ -177,232 +184,270 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
       } catch {}
 
       setStep("paid");
-      setMessage("Payment complete. Funds are locked in escrow on Arc testnet.");
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Payment failed.");
+      const raw = error instanceof Error ? error.message : "Payment failed.";
+      setMessage(/user (rejected|denied)/i.test(raw) ? "You cancelled the request in your wallet. Nothing was charged." : raw);
       setStep("error");
     }
   }
 
-  // Loading state
   if (step === "loading") {
     return (
-      <div className="flex min-h-screen items-center justify-center">
-        <div className="text-center">
-          <div className="mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-2 border-[var(--accent)] border-t-transparent" />
-          <p className="text-[0.9rem] text-[var(--muted)]">Loading invoice...</p>
-        </div>
-      </div>
+      <ClientPageShell>
+        <StatePanel tone="loading" title="Loading invoice" detail="Fetching the latest details." />
+      </ClientPageShell>
     );
   }
 
-  // Not found
   if (step === "not_found" || !invoice) {
     return (
-      <div className="flex min-h-screen items-center justify-center px-4">
-        <div className="max-w-md text-center">
-          <div className="mb-4 text-5xl opacity-20">◈</div>
-          <h1 className="mb-2 font-[family-name:var(--font-cormorant)] text-3xl">Invoice not found</h1>
-          <p className="text-[var(--muted)]">This invoice link may be invalid or expired.</p>
-        </div>
-      </div>
+      <ClientPageShell>
+        <StatePanel
+          tone="empty"
+          title="We couldn't find this invoice"
+          detail="The link may be incomplete or the invoice was withdrawn. Ask the sender for a fresh payment link."
+        />
+      </ClientPageShell>
     );
   }
 
-  // Paid successfully
-  if (step === "paid") {
-    return (
-      <div className="flex min-h-screen items-center justify-center px-4">
-        <div className="w-full max-w-lg">
-          <div className="rounded-[28px] border border-[var(--line)] bg-[linear-gradient(180deg,rgba(14,25,18,.92),rgba(10,18,13,.88))] p-8 text-center shadow-[0_28px_90px_rgba(0,0,0,.38)]">
-            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-[var(--line)] bg-[rgba(201,255,96,.1)]">
-              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-                <path d="M6 14l6 6 10-10" stroke="#c9ff60" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </div>
-            <div className="mb-2 text-[0.75rem] font-bold uppercase tracking-[0.1em] text-[var(--accent)]">Payment complete</div>
-            <h1 className="mb-3 font-[family-name:var(--font-cormorant)] text-3xl tracking-[-0.04em]">Funds locked in escrow</h1>
-            <p className="mb-6 text-[0.9rem] leading-7 text-[var(--muted)]">
-              {formatAmount(invoice.amount, invoice.currency)} has been locked in a milestone escrow contract on Arc testnet. Funds will release as work is approved.
-            </p>
-            <div className="mb-4 rounded-2xl border border-white/8 bg-white/3 p-4 text-left">
-              <div className="mb-1 text-[0.72rem] font-bold uppercase tracking-[0.08em] text-[var(--muted-2)]">Escrow address</div>
-              <div className="break-all font-mono text-[0.82rem] text-[var(--accent)]">{escrowAddress}</div>
-            </div>
-            {txHash && (
-              <a
-                href={`https://testnet.arcscan.app/tx/${txHash}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[0.84rem] text-[var(--accent)] underline underline-offset-2"
-              >
-                View on Arc explorer
-              </a>
-            )}
-          </div>
-        </div>
-      </div>
-    );
-  }
+  const currency = invoice.currency || "USDC";
+  const amount = invoice.amount || 0;
+  const alreadyFunded = invoice.status === "In escrow" || invoice.status === "Completed";
+  const settled = step === "paid" || alreadyFunded;
+  const insufficient = walletAddress !== null && usdcBalance !== null && usdcBalance < amount;
+  const busy = step === "connecting" || step === "creating_escrow" || step === "funding" || step === "confirming";
 
-  const isProcessing = step === "connecting" || step === "creating_escrow" || step === "funding";
-  const milestones = Array.isArray(invoice.milestones) ? invoice.milestones : [];
+  const statusPill = settled
+    ? invoice.status === "Completed"
+      ? <StatusPill tone="success">Paid</StatusPill>
+      : <StatusPill tone="success">In escrow</StatusPill>
+    : <StatusPill tone="info">Awaiting payment</StatusPill>;
 
   return (
-    <div className="min-h-screen px-4 py-12">
-      {/* Nav */}
-      <div className="mx-auto mb-8 flex max-w-xl items-center justify-between">
-        <span className="font-[family-name:var(--font-cormorant)] text-xl font-semibold">
-          Stablelane<span className="text-[var(--accent)]">.</span>
-        </span>
-        <StatusBadge label="Arc testnet" tone="green" />
-      </div>
+    <ClientPageShell>
+      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_400px]">
+        <InvoiceSummary invoice={invoice} status={statusPill} />
 
-      <div className="mx-auto max-w-xl">
-        {/* Invoice card */}
-        <div className="mb-4 rounded-[24px] border border-white/8 bg-[linear-gradient(180deg,rgba(14,25,18,.92),rgba(10,18,13,.88))] p-6 shadow-[0_28px_90px_rgba(0,0,0,.38)]">
-          <div className="mb-5 flex items-start justify-between gap-4">
-            <div>
-              <div className="mb-1 text-[0.72rem] font-bold uppercase tracking-[0.1em] text-[var(--muted-2)]">Invoice from</div>
-              <h1 className="font-[family-name:var(--font-cormorant)] text-2xl tracking-[-0.04em]">{invoice.title || "Invoice"}</h1>
-              <p className="text-[0.85rem] text-[var(--muted)]">{invoice.client_name}</p>
-            </div>
-            <StatusBadge
-              label={invoice.status === "In escrow" ? "In escrow" : invoice.status === "Completed" ? "Paid" : "Awaiting payment"}
-              tone={invoice.status === "In escrow" ? "amber" : invoice.status === "Completed" ? "green" : "blue"}
+        <div id="pay" className="scroll-mt-6 lg:sticky lg:top-6">
+          {settled ? (
+            <SettledCard
+              invoice={invoice}
+              justPaid={step === "paid"}
+              escrowAddress={escrowAddress || invoice.escrow_address || ""}
+              txHash={txHash || invoice.funding_tx_hash || ""}
             />
-          </div>
-
-          {/* Amount */}
-          <div className="mb-5 rounded-[16px] border border-[var(--line)] bg-[rgba(201,255,96,.04)] p-5">
-            <div className="mb-1 text-[0.72rem] font-bold uppercase tracking-[0.1em] text-[var(--muted-2)]">Amount due</div>
-            <div className="font-[family-name:var(--font-cormorant)] text-4xl tracking-[-0.05em] text-[var(--accent)]">
-              {formatAmount(invoice.amount, invoice.currency)}
-            </div>
-            <div className="mt-1 text-[0.78rem] text-[var(--muted)]">{invoice.payment_mode}</div>
-          </div>
-
-          {/* Description */}
-          {invoice.description && (
-            <div className="mb-5 text-[0.88rem] leading-7 text-[var(--muted)]">{invoice.description}</div>
-          )}
-
-          {/* Milestones */}
-          {milestones.length > 0 && (
-            <div className="mb-5">
-              <div className="mb-2 text-[0.78rem] font-bold uppercase tracking-[0.08em] text-[var(--muted-2)]">Milestones</div>
-              <div className="grid gap-2">
-                {milestones.map((m: any, i: number) => (
-                  <div key={i} className="flex items-center justify-between rounded-xl border border-white/8 bg-white/3 px-4 py-3">
-                    <div>
-                      <div className="text-[0.88rem] font-semibold">{m.title || `Milestone ${i + 1}`}</div>
-                      {m.detail && <div className="text-[0.78rem] text-[var(--muted)]">{m.detail}</div>}
-                    </div>
-                    <div className="text-[0.9rem] font-bold">{m.amount} {invoice.currency}</div>
-                  </div>
-                ))}
+          ) : (
+            <Card className="p-6">
+              <Eyebrow>Pay this invoice</Eyebrow>
+              <div className="mt-2 flex items-baseline gap-2">
+                <span className="num text-[2rem] font-medium leading-none text-[#f1f5ef]">{formatMoney(amount)}</span>
+                <span className="num text-[0.85rem] text-[#8d9a92]">{currency}</span>
               </div>
-            </div>
-          )}
-
-          {/* Meta */}
-          <div className="grid gap-2 text-[0.82rem]">
-            {invoice.due_date && (
-              <div className="flex justify-between">
-                <span className="text-[var(--muted)]">Due date</span>
-                <span>{invoice.due_date}</span>
-              </div>
-            )}
-            {invoice.reference && (
-              <div className="flex justify-between">
-                <span className="text-[var(--muted)]">Reference</span>
-                <span>{invoice.reference}</span>
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Payment panel */}
-        {invoice.status !== "Completed" && invoice.status !== "In escrow" && (
-          <div className="rounded-[24px] border border-white/8 bg-[linear-gradient(180deg,rgba(14,25,18,.88),rgba(10,18,13,.82))] p-6">
-            <div className="mb-4">
-              <h2 className="mb-1 text-[1rem] font-semibold">Pay with USDC on Arc</h2>
-              <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
-                Funds lock into a milestone escrow contract. They release automatically when work is approved. Sub-second settlement on Arc testnet.
+              <p className="mt-2 text-[0.86rem] leading-6 text-[#8d9a92]">
+                Paid in {currency} on Arc testnet into an escrow contract. The sender only receives each milestone after you approve it.
               </p>
-            </div>
 
-            {!walletAddress ? (
-              <button
-                type="button"
-                onClick={connectWallet}
-                disabled={isProcessing}
-                className="flex w-full items-center justify-center gap-3 rounded-2xl bg-[var(--accent)] px-5 py-4 text-[0.95rem] font-bold text-[#08100b] transition hover:-translate-y-px disabled:opacity-70"
-              >
-                {step === "connecting" ? "Connecting..." : "Connect wallet to pay"}
-              </button>
-            ) : (
-              <div className="grid gap-3">
-                <div className="flex items-center justify-between rounded-2xl border border-white/8 bg-white/3 px-4 py-3">
-                  <div className="text-[0.82rem] text-[var(--muted)]">Connected wallet</div>
-                  <div className="font-mono text-[0.82rem] text-[var(--accent)]">
-                    {walletAddress.slice(0, 6)}...{walletAddress.slice(-4)}
+              <ol className="mt-5 grid gap-2.5" aria-label="Payment steps">
+                <StepRow n={1} label="Connect your wallet" state={walletAddress ? "done" : step === "connecting" ? "active" : "todo"} />
+                <StepRow n={2} label="Create the escrow" state={stepState(step, "creating_escrow", ["funding", "confirming"])} />
+                <StepRow n={3} label={`Lock ${currency} in escrow`} state={stepState(step, "funding", ["confirming"])} />
+                <StepRow n={4} label="Confirm on Arc" state={stepState(step, "confirming", [])} />
+              </ol>
+
+              {walletAddress ? (
+                <div className="mt-5 rounded-[12px] border border-white/[0.07] bg-white/[0.02] px-4 py-3 text-[0.84rem]">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="flex items-center gap-2 text-[#8d9a92]">
+                      <Wallet className="size-4" aria-hidden /> Wallet
+                    </span>
+                    <span className="num text-[#e4ebe4]">{shortAddress(walletAddress)}</span>
+                  </div>
+                  <div className="mt-1.5 flex items-center justify-between gap-3">
+                    <span className="text-[#8d9a92]">Balance</span>
+                    <span className={`num ${insufficient ? "text-[#f5b37a]" : "text-[#e4ebe4]"}`}>
+                      {usdcBalance === null ? "—" : `${formatMoney(usdcBalance)} USDC`}
+                    </span>
                   </div>
                 </div>
+              ) : null}
 
-                <button
-                  type="button"
-                  onClick={payInvoice}
-                  disabled={isProcessing}
-                  className="w-full rounded-2xl bg-[var(--accent)] px-5 py-4 text-[0.95rem] font-bold text-[#08100b] transition hover:-translate-y-px disabled:opacity-70"
-                >
-                  {step === "creating_escrow" ? "Creating escrow on Arc..." :
-                   step === "funding" ? "Funding escrow..." :
-                   `Pay ${formatAmount(invoice.amount, invoice.currency)}`}
-                </button>
+              {insufficient ? (
+                <div className="mt-3 flex gap-2.5 rounded-[12px] border border-[rgba(245,179,122,.25)] bg-[rgba(245,179,122,.06)] px-4 py-3 text-[0.84rem] leading-6 text-[#f1d2b4]">
+                  <TriangleAlert className="mt-1 size-4 shrink-0 text-[#f5b37a]" aria-hidden />
+                  <span>
+                    You need {formatMoney(amount - (usdcBalance ?? 0))} more USDC in this wallet.{" "}
+                    <a href={FAUCET} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#f5b37a] underline underline-offset-2">
+                      Get testnet USDC
+                    </a>
+                    , then check again.
+                  </span>
+                </div>
+              ) : null}
+
+              <div className="mt-5 grid gap-2">
+                {!walletAddress ? (
+                  <PrimaryButton onClick={connectWallet} disabled={busy}>
+                    {step === "connecting" ? <><Loader2 className="size-4 animate-spin" aria-hidden /> Waiting for your wallet…</> : "Connect wallet"}
+                  </PrimaryButton>
+                ) : insufficient ? (
+                  <PrimaryButton onClick={() => readUsdcBalance(walletAddress)} disabled={busy}>
+                    Check balance again
+                  </PrimaryButton>
+                ) : (
+                  <PrimaryButton onClick={payInvoice} disabled={busy}>
+                    {busy ? (
+                      <><Loader2 className="size-4 animate-spin" aria-hidden /> {busyLabel(step)}</>
+                    ) : (
+                      `Pay ${formatMoney(amount)} ${currency}`
+                    )}
+                  </PrimaryButton>
+                )}
               </div>
-            )}
 
-            {message && (
-              <div className={`mt-3 rounded-2xl px-4 py-3 text-[0.84rem] leading-6 ${
-                step === "error"
-                  ? "border border-white/8 bg-white/3 text-[var(--danger)]"
-                  : "border border-[var(--line)] bg-[rgba(201,255,96,.08)] text-[var(--accent)]"
-              }`}>
-                {message}
+              {busy && step !== "connecting" ? (
+                <p className="mt-3 text-center text-[0.8rem] text-[#8d9a92]" role="status">
+                  Approve each request in your wallet and keep this page open.
+                </p>
+              ) : null}
+
+              {step === "error" && message ? (
+                <div role="alert" className="mt-3 flex gap-2.5 rounded-[12px] border border-[rgba(255,120,120,.22)] bg-[rgba(255,120,120,.06)] px-4 py-3 text-[0.84rem] leading-6 text-[#f3c2c2]">
+                  <TriangleAlert className="mt-1 size-4 shrink-0 text-[#ff8a8a]" aria-hidden />
+                  <span>{message}</span>
+                </div>
+              ) : null}
+
+              <div className="mt-5 flex items-start gap-2.5 border-t border-white/[0.06] pt-4 text-[0.8rem] leading-5 text-[#7d8a82]">
+                <ShieldCheck className="mt-0.5 size-4 shrink-0 text-[var(--accent)]" aria-hidden />
+                <span>Funds sit in a smart contract, not with Stablelane. Each milestone has a 7-day window to raise a dispute.</span>
               </div>
-            )}
-
-            <div className="mt-4 flex items-center justify-center gap-2">
-              <div className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
-              <span className="text-[0.75rem] text-[var(--muted)]">Secured by Arc testnet smart contracts</span>
-            </div>
-          </div>
-        )}
-
-        {(invoice.status === "In escrow" || invoice.status === "Completed") && (
-          <div className="rounded-[24px] border border-[var(--line)] bg-[rgba(201,255,96,.06)] p-6 text-center">
-            <div className="mb-2 text-[0.75rem] font-bold uppercase tracking-[0.1em] text-[var(--accent)]">
-              {invoice.status === "Completed" ? "Payment complete" : "Funds locked in escrow"}
-            </div>
-            <p className="text-[0.88rem] text-[var(--muted)]">
-              {invoice.status === "Completed"
-                ? "This invoice has been fully settled."
-                : "Funds are locked in the escrow contract and will release as milestones are approved."}
-            </p>
-            {invoice.escrow_address && (
-              <a
-                href={`https://testnet.arcscan.app/address/${invoice.escrow_address}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 inline-block text-[0.82rem] text-[var(--accent)] underline underline-offset-2"
-              >
-                View escrow on Arc explorer
-              </a>
-            )}
-          </div>
-        )}
+            </Card>
+          )}
+        </div>
       </div>
-    </div>
+
+      {!settled ? (
+        <div className="fixed inset-x-0 bottom-0 z-20 border-t border-white/[0.08] bg-[rgba(8,14,10,.92)] px-4 py-3 backdrop-blur-xl lg:hidden">
+          <div className="mx-auto flex max-w-[1040px] items-center justify-between gap-4">
+            <div className="min-w-0">
+              <div className="text-[0.72rem] text-[#7d8a82]">Amount due</div>
+              <div className="num truncate text-[1.05rem] text-[#f1f5ef]">
+                {formatMoney(amount)} <span className="text-[0.75rem] text-[#8d9a92]">{currency}</span>
+              </div>
+            </div>
+            <a
+              href="#pay"
+              className="inline-flex h-11 shrink-0 items-center rounded-[12px] bg-[var(--accent)] px-5 text-[0.92rem] font-semibold text-[#08100b]"
+            >
+              {walletAddress ? "Review & pay" : "Pay now"}
+            </a>
+          </div>
+        </div>
+      ) : null}
+      {!settled ? <div className="h-16 lg:hidden" aria-hidden /> : null}
+    </ClientPageShell>
+  );
+}
+
+function stepState(current: Step, active: Step, after: Step[]): "todo" | "active" | "done" {
+  if (current === active) return "active";
+  if (after.includes(current) || current === "paid") return "done";
+  return "todo";
+}
+
+function busyLabel(step: Step) {
+  if (step === "creating_escrow") return "Creating escrow…";
+  if (step === "funding") return "Locking funds…";
+  if (step === "confirming") return "Confirming on Arc…";
+  return "Working…";
+}
+
+function StepRow({ n, label, state }: { n: number; label: string; state: "todo" | "active" | "done" }) {
+  return (
+    <li className="flex items-center gap-3 text-[0.88rem]">
+      <span
+        className={
+          "flex size-6 shrink-0 items-center justify-center rounded-full border text-[0.72rem] font-semibold " +
+          (state === "done"
+            ? "border-transparent bg-[var(--accent)] text-[#08100b]"
+            : state === "active"
+              ? "border-[rgba(201,255,96,.5)] text-[var(--accent)]"
+              : "border-white/[0.1] text-[#6f7d74]")
+        }
+        aria-hidden
+      >
+        {state === "done" ? <Check className="size-3.5" strokeWidth={3} /> : state === "active" ? <Loader2 className="size-3.5 animate-spin" /> : n}
+      </span>
+      <span className={state === "todo" ? "text-[#8d9a92]" : "text-[#e4ebe4]"}>{label}</span>
+      <span className="sr-only">{state === "done" ? "(done)" : state === "active" ? "(in progress)" : ""}</span>
+    </li>
+  );
+}
+
+function PrimaryButton({ children, onClick, disabled }: { children: React.ReactNode; onClick: () => void; disabled?: boolean }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-[14px] bg-[var(--accent)] px-5 text-[0.95rem] font-semibold text-[#08100b] shadow-[0_8px_30px_rgba(201,255,96,.18)] transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(201,255,96,.6)] focus-visible:ring-offset-2 focus-visible:ring-offset-[#08100b] disabled:cursor-wait disabled:opacity-70"
+    >
+      {children}
+    </button>
+  );
+}
+
+function SettledCard({
+  invoice,
+  justPaid,
+  escrowAddress,
+  txHash,
+}: {
+  invoice: RemoteInvoiceDraftRow;
+  justPaid: boolean;
+  escrowAddress: string;
+  txHash: string;
+}) {
+  const completed = invoice.status === "Completed";
+  return (
+    <Card className="p-6">
+      <span className="flex size-11 items-center justify-center rounded-full bg-[rgba(201,255,96,.12)] text-[var(--accent)]">
+        <Check className="size-5" strokeWidth={2.5} aria-hidden />
+      </span>
+      <h2 className="mt-4 font-display text-[1.9rem] leading-[1.05] tracking-[-0.03em] text-[#f1f5ef]">
+        {completed ? "Paid in full" : justPaid ? "Payment locked in escrow" : "Already funded"}
+      </h2>
+      <p className="mt-2 text-[0.88rem] leading-6 text-[#8d9a92]">
+        {completed
+          ? "Every milestone on this invoice has been released. There's nothing left to pay."
+          : `${formatMoney(invoice.amount || 0)} ${invoice.currency || "USDC"} is held in escrow on Arc. It's released to the sender one milestone at a time as work is approved.`}
+      </p>
+      {escrowAddress || txHash ? (
+        <div className="mt-5 grid gap-2">
+          {escrowAddress ? (
+            <ExplorerLink href={`${EXPLORER}/address/${escrowAddress}`} label="Escrow contract" value={shortAddress(escrowAddress)} />
+          ) : null}
+          {txHash ? <ExplorerLink href={`${EXPLORER}/tx/${txHash}`} label="Funding transaction" value={shortAddress(txHash)} /> : null}
+        </div>
+      ) : null}
+    </Card>
+  );
+}
+
+function ExplorerLink({ href, label, value }: { href: string; label: string; value: string }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group flex items-center justify-between gap-3 rounded-[12px] border border-white/[0.07] bg-white/[0.02] px-4 py-3 text-[0.84rem] transition hover:border-white/[0.14]"
+    >
+      <span className="text-[#8d9a92]">{label}</span>
+      <span className="flex items-center gap-1.5 num text-[#e4ebe4]">
+        {value}
+        <ArrowUpRight className="size-3.5 text-[#6f7d74] transition group-hover:text-[var(--accent)]" aria-hidden />
+      </span>
+    </a>
   );
 }
