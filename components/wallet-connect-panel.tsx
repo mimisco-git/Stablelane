@@ -1,4 +1,5 @@
 "use client";
+import { ARC_LABEL } from "@/lib/arc-network";
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -118,7 +119,7 @@ export function WalletConnectPanel() {
           params: [
             {
               chainId: toHexChainId(network.chainId),
-              chainName: "Arc Testnet",
+              chainName: `${ARC_LABEL}`,
               nativeCurrency: {
                 name: network.gasToken,
                 symbol: network.gasToken,

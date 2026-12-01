@@ -1,4 +1,5 @@
 "use client";
+import { ARC, ARC_LABEL } from "@/lib/arc-network";
 
 import Link from "next/link";
 import { FACTORY_ADDRESS, ROUTER_ADDRESS, USDC_ADDRESS } from "@/lib/escrow-client";
@@ -36,9 +37,9 @@ export function ContractPathPanel() {
           <div className="mb-1 text-[0.74rem] font-extrabold uppercase tracking-[0.12em] text-[var(--accent)]">
             On-chain contracts
           </div>
-          <h2 className="text-base font-bold tracking-normal">Arc testnet deployment</h2>
+          <h2 className="text-base font-bold tracking-normal">{ARC_LABEL} deployment</h2>
           <p className="mt-1 max-w-2xl text-[0.84rem] leading-6 text-[var(--muted)]">
-            Live contract addresses deployed on Arc testnet. All escrow creation, funding, and milestone release flows through these contracts.
+            Live contract addresses deployed on {ARC_LABEL}. All escrow creation, funding, and milestone release flows through these contracts.
           </p>
         </div>
         <div className={`rounded-full px-3 py-2 text-[0.72rem] font-extrabold uppercase tracking-[0.08em] ${
@@ -57,7 +58,7 @@ export function ContractPathPanel() {
               <div className="text-[0.78rem] font-bold uppercase tracking-[0.08em] text-[var(--muted-2)]">{label}</div>
               {address && (
                 <Link
-                  href={`https://explorer.testnet.arc.io/address/${address}`}
+                  href={`${ARC.explorerUrl}/address/${address}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hit-area text-[0.78rem] font-semibold text-[var(--accent)]"

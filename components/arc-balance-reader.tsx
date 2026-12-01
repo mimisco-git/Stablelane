@@ -1,4 +1,5 @@
 "use client";
+import { ARC_LABEL } from "@/lib/arc-network";
 
 import { useEffect, useMemo, useState } from "react";
 import { arcTestnetFinance } from "@/lib/arc-finance";
@@ -103,7 +104,7 @@ export function ArcBalanceReader() {
           </p>
         </div>
         <StatusPill
-          label={chainId === arcTestnetFinance.chainId ? "Arc testnet" : chainId ? `Chain ${chainId}` : "Wallet idle"}
+          label={chainId === arcTestnetFinance.chainId ? `${ARC_LABEL}` : chainId ? `Chain ${chainId}` : "Wallet idle"}
           tone={chainId === arcTestnetFinance.chainId ? "done" : "neutral"}
         />
       </div>

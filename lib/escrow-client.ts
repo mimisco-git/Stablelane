@@ -2,38 +2,42 @@
 
 import { createWalletClient, createPublicClient, custom, http, parseUnits, type Hash } from "viem";
 import { FACTORY_ABI, ESCROW_ABI, USDC_ABI } from "@/lib/escrow-abi";
+import { ARC, EURC_SUPPORTED } from "@/lib/arc-network";
 
-const ARC_RPC_URL = process.env.NEXT_PUBLIC_ARC_RPC_URL || "https://rpc.testnet.arc.io";
-const ARC_EXPLORER_URL = process.env.NEXT_PUBLIC_ARC_EXPLORER_URL || "https://explorer.testnet.arc.io";
-
-// Arc testnet chain definition
-export const arcTestnet = {
-  id: 5042002,
-  name: "Arc Testnet",
-  network: "arc-testnet",
+// Network comes from lib/arc-network.ts (NEXT_PUBLIC_ARC_NETWORK = testnet | mainnet).
+export const arcChain = {
+  id: ARC.chainId,
+  name: ARC.chainName,
+  network: ARC.isTestnet ? "arc-testnet" : "arc",
   nativeCurrency: { name: "USDC", symbol: "USDC", decimals: 6 },
   rpcUrls: {
-    default: { http: [ARC_RPC_URL] },
-    public: { http: [ARC_RPC_URL] },
+    default: { http: [ARC.rpcUrl] },
+    public: { http: [ARC.rpcUrl] },
   },
   blockExplorers: {
-    default: { name: "Arc Explorer", url: ARC_EXPLORER_URL },
+    default: { name: "Arc Explorer", url: ARC.explorerUrl },
   },
 } as const;
+/** @deprecated Use arcChain; kept so older imports keep working. */
+export const arcTestnet = arcChain;
 
-const FACTORY_ADDRESS = (process.env.NEXT_PUBLIC_TESTNET_ESCROW_FACTORY_ADDRESS || "") as `0x${string}`;
-const ROUTER_ADDRESS = (process.env.NEXT_PUBLIC_TESTNET_ESCROW_ROUTER_ADDRESS || "") as `0x${string}`;
-const USDC_ADDRESS = (process.env.NEXT_PUBLIC_ARC_TESTNET_USDC || "0x3600000000000000000000000000000000000000") as `0x${string}`;
-
-const EURC_ADDRESS = (process.env.NEXT_PUBLIC_ARC_TESTNET_EURC || "0x89B50855Aa3bE2F677cD6303Cec089B5F319D72a") as `0x${string}`;
+const ARC_RPC_URL = ARC.rpcUrl;
+const FACTORY_ADDRESS = ARC.escrowFactory as `0x${string}`;
+const ROUTER_ADDRESS = ARC.escrowRouter as `0x${string}`;
+const USDC_ADDRESS = ARC.usdc as `0x${string}`;
+const EURC_ADDRESS = ARC.eurc as `0x${string}`;
 
 export { FACTORY_ADDRESS, ROUTER_ADDRESS, USDC_ADDRESS, EURC_ADDRESS };
 
 export type StableCurrency = "USDC" | "EURC";
 
-/** ERC-20 token contract for an invoice currency on Arc testnet (both use 6 decimals). */
+/** ERC-20 token contract for an invoice currency on this Arc network (both use 6 decimals). */
 export function tokenAddressFor(currency: string | null | undefined): `0x${string}` {
-  return currency === "EURC" ? EURC_ADDRESS : USDC_ADDRESS;
+  if (currency === "EURC") {
+    if (!EURC_SUPPORTED) throw new Error("EURC payments aren't available on this network yet.");
+    return EURC_ADDRESS;
+  }
+  return USDC_ADDRESS;
 }
 
 /**
@@ -112,7 +116,7 @@ export async function createOnChainEscrow({
 
   const [account] = await wallet.getAddresses();
   if (!account) throw new Error("No account found.");
-  if (!FACTORY_ADDRESS) throw new Error("Escrow factory address not configured.");
+  if (!FACTORY_ADDRESS) throw new Error(`Payments aren't available on ${ARC.label} yet.`);
 
   const token = tokenAddressFor(currency);
   const toUnits = (amount: number) => parseUnits(amount.toString(), 6);

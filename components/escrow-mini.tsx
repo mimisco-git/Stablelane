@@ -1,4 +1,5 @@
 "use client";
+import { ARC, ARC_LABEL } from "@/lib/arc-network";
 
 import { useState } from "react";
 import { createWalletClient, createPublicClient, http, parseUnits, custom } from "viem";
@@ -33,7 +34,7 @@ function shortAddr(a: string) { return `${a.slice(0, 8)}...${a.slice(-6)}`; }
 function shortHash(h: string) { return `${h.slice(0, 10)}...`; }
 
 function getPublicClient() {
-  return createPublicClient({ chain: arcTestnet, transport: http("https://rpc.testnet.arc.io") });
+  return createPublicClient({ chain: arcTestnet, transport: http(ARC.rpcUrl) });
 }
 
 export function EscrowMini() {
@@ -150,7 +151,7 @@ export function EscrowMini() {
       saveRecords(updated);
       setRecipient(""); setAmount(""); setLabel("");
       setTab("dashboard");
-      showMsg(`Escrow funded with ${amt} USDC on Arc testnet.`);
+      showMsg(`Escrow funded with ${amt} USDC on ${ARC_LABEL}.`);
     } catch (e) {
       showMsg(e instanceof Error ? e.message : "Failed.", "err");
     } finally {
@@ -160,7 +161,7 @@ export function EscrowMini() {
 
   async function releaseEscrow(record: EscrowRecord) {
     setLoading(true);
-    showMsg("Releasing funds on Arc testnet...");
+    showMsg(`Releasing funds on ${ARC_LABEL}...`);
     try {
       const { walletClient, account } = await getWallet();
       const client = getPublicClient();
@@ -235,7 +236,7 @@ export function EscrowMini() {
       {tab === "create" && (
         <div className="surface p-5">
           <h2 className="mb-1 text-base font-bold">Create instant escrow</h2>
-          <p className="mb-4 text-[0.84rem] text-[var(--muted)]">Lock USDC on Arc testnet. You control release. No invoice needed.</p>
+          <p className="mb-4 text-[0.84rem] text-[var(--muted)]">Lock USDC on {ARC_LABEL}. You control release. No invoice needed.</p>
           <div className="grid gap-3">
             <div>
               <label className="mb-1 block text-[0.8rem] text-[var(--muted)]">Label (optional)</label>
@@ -278,9 +279,9 @@ export function EscrowMini() {
                   </span>
                 </div>
                 <div className="mb-3 grid gap-2 surface-inset p-3 text-[0.78rem] text-[var(--muted)]">
-                  <div className="flex justify-between"><span>Escrow</span><a href={`https://explorer.testnet.arc.io/address/${r.escrowAddress}`} target="_blank" rel="noopener noreferrer" className="font-mono text-[var(--accent)]">{shortAddr(r.escrowAddress)} ↗</a></div>
+                  <div className="flex justify-between"><span>Escrow</span><a href={`${ARC.explorerUrl}/address/${r.escrowAddress}`} target="_blank" rel="noopener noreferrer" className="font-mono text-[var(--accent)]">{shortAddr(r.escrowAddress)} ↗</a></div>
                   <div className="flex justify-between"><span>Created</span><span>{new Date(r.createdAt).toLocaleDateString()}</span></div>
-                  {r.releaseTx && <div className="flex justify-between"><span>Release tx</span><a href={`https://explorer.testnet.arc.io/tx/${r.releaseTx}`} target="_blank" rel="noopener noreferrer" className="font-mono text-[var(--accent)]">{shortHash(r.releaseTx)} ↗</a></div>}
+                  {r.releaseTx && <div className="flex justify-between"><span>Release tx</span><a href={`${ARC.explorerUrl}/tx/${r.releaseTx}`} target="_blank" rel="noopener noreferrer" className="font-mono text-[var(--accent)]">{shortHash(r.releaseTx)} ↗</a></div>}
                 </div>
                 {r.status === "funded" && (
                   <button onClick={() => releaseEscrow(r)} disabled={loading} className="w-full rounded-xl border border-[var(--line)] bg-[rgba(208,251,103,.08)] px-4 py-3 text-[0.88rem] font-bold text-[var(--accent)] transition hover:bg-[rgba(208,251,103,.12)] disabled:opacity-50">
@@ -289,7 +290,7 @@ export function EscrowMini() {
                 )}
                 {r.status === "released" && (
                   <div className="w-full surface-inset px-4 py-3 text-center text-[0.85rem] text-[var(--muted)]">
-                    Funds released on Arc testnet
+                    Funds released on {ARC_LABEL}
                   </div>
                 )}
               </div>

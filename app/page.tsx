@@ -1,3 +1,4 @@
+import { ARC } from "@/lib/arc-network";
 import Link from "next/link";
 import { BrandLockup } from "@/components/brand";
 import { ArrowRight, ArrowUpRight, Check, X } from "lucide-react";
@@ -71,8 +72,8 @@ const footerLinks = [
   {
     title: "Resources",
     links: [
-      { label: "Arcscan", href: "https://explorer.testnet.arc.io", external: true },
-      { label: "USDC faucet", href: "https://faucet.circle.com", external: true },
+      { label: "Arcscan", href: ARC.explorerUrl, external: true },
+      ...(ARC.faucetUrl ? [{ label: "USDC faucet", href: ARC.faucetUrl, external: true as const }] : []),
       { label: "ArcLume", href: "https://mimisco-git.github.io/ArcLume/", external: true },
       { label: "GitHub", href: "https://github.com/mimisco-git/Stablelane", external: true },
     ],
@@ -251,8 +252,8 @@ export default function HomePage() {
                     Get paid the moment work is <span className="italic text-[#d0fb67]">approved.</span>
                   </h2>
                   <p className={cn(body, "mx-auto mt-6 max-w-[30rem]")}>
-                    Create a workspace and run your first invoice through Arc escrow in under five minutes. Testnet, so no
-                    real funds needed.
+                    Create a workspace and run your first invoice through Arc escrow in under five minutes.
+                    {ARC.isTestnet ? " Testnet, so no real funds needed." : ""}
                   </p>
                   <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
                     <Button asChild size="lg">
@@ -262,10 +263,14 @@ export default function HomePage() {
                       </Link>
                     </Button>
                     <Button asChild size="lg" variant="outline">
-                      <a href="https://faucet.circle.com" target="_blank" rel="noreferrer">
-                        Get testnet USDC
-                        <ArrowUpRight />
-                      </a>
+                      {ARC.faucetUrl ? (
+                        <a href={ARC.faucetUrl} target="_blank" rel="noopener noreferrer">
+                          Get testnet USDC
+                          <ArrowUpRight />
+                        </a>
+                      ) : (
+                        <Link href="#how">See how it works</Link>
+                      )}
                     </Button>
                   </div>
                   <p className="mt-8 text-[0.74rem] text-[#66726b]">* 0% platform fee for the first 12 months.</p>

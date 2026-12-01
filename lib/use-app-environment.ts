@@ -1,38 +1,17 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { EnvironmentName, getNetworkConfig } from "@/lib/networks";
+import { activeNetwork, type EnvironmentName } from "@/lib/networks";
 
-const STORAGE_KEY = "stablelane_environment_v1";
-
+/**
+ * The Arc network for this deployment. It used to be a per-browser choice stored in
+ * localStorage; a payment network must be the same for everyone, so it now comes from
+ * NEXT_PUBLIC_ARC_NETWORK (lib/arc-network.ts).
+ */
 export function useAppEnvironment() {
-  const [environment, setEnvironmentState] = useState<EnvironmentName>("testnet");
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    try {
-      const stored = window.localStorage.getItem(STORAGE_KEY);
-      if (stored === "mainnet" || stored === "testnet") {
-        setEnvironmentState(stored);
-      }
-    } finally {
-      setReady(true);
-    }
-  }, []);
-
-  function setEnvironment(next: EnvironmentName) {
-    setEnvironmentState(next);
-    if (typeof window !== "undefined") {
-      window.localStorage.setItem(STORAGE_KEY, next);
-    }
-  }
-
-  const network = useMemo(() => getNetworkConfig(environment), [environment]);
-
   return {
-    ready,
-    environment,
-    setEnvironment,
-    network,
+    ready: true,
+    environment: activeNetwork.key as EnvironmentName,
+    setEnvironment: (_next: EnvironmentName) => {},
+    network: activeNetwork,
   };
 }

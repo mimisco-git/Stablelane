@@ -1,4 +1,5 @@
 "use client";
+import { ARC, ARC_LABEL } from "@/lib/arc-network";
 
 import { ArcFaucetGuide } from "@/components/arc-faucet-guide";
 
@@ -21,13 +22,13 @@ type TxRecord = {
   timestamp: string;
 };
 
-const ARC_EXPLORER = "https://explorer.testnet.arc.io";
-const FAUCET_URL = "https://faucet.circle.com";
+const ARC_EXPLORER = ARC.explorerUrl;
+const FAUCET_URL = ARC.faucetUrl ?? "";
 const STORAGE_KEY = "stablelane_treasury_wallets";
 const TX_STORAGE_KEY = "stablelane_treasury_txs";
 
 function getPublicClient() {
-  return createPublicClient({ chain: arcTestnet, transport: http("https://rpc.testnet.arc.io") });
+  return createPublicClient({ chain: arcTestnet, transport: http(ARC.rpcUrl) });
 }
 
 function shortAddr(addr: string) {
@@ -95,10 +96,10 @@ export function TreasuryConsole() {
         method: "wallet_addEthereumChain",
         params: [{
           chainId: `0x${arcTestnet.id.toString(16)}`,
-          chainName: "Arc Testnet",
+          chainName: `${ARC_LABEL}`,
           nativeCurrency: { name: "USDC", symbol: "USDC", decimals: 6 },
-          rpcUrls: ["https://rpc.testnet.arc.io"],
-          blockExplorerUrls: ["https://explorer.testnet.arc.io"],
+          rpcUrls: [ARC.rpcUrl],
+          blockExplorerUrls: [ARC.explorerUrl],
         }],
       });
       const accounts = await win.ethereum.request({ method: "eth_requestAccounts" }) as string[];
@@ -106,7 +107,7 @@ export function TreasuryConsole() {
         setConnectedAddress(accounts[0]);
         const bal = await fetchBalance(accounts[0]);
         setConnectedBalance(bal);
-        showMsg("Wallet connected to Arc testnet.", "ok");
+        showMsg(`Wallet connected to ${ARC_LABEL}.`, "ok");
       }
     } catch (e) {
       showMsg("Wallet connection failed.", "err");
@@ -189,7 +190,7 @@ export function TreasuryConsole() {
     if (!amount || amount <= 0) { showMsg("Enter a valid amount.", "err"); return; }
 
     setLoading(true);
-    showMsg("Sending USDC on Arc testnet...", "ok");
+    showMsg(`Sending USDC on ${ARC_LABEL}...`, "ok");
 
     try {
       const win = window as Window & { ethereum?: { request: (a: { method: string; params?: unknown[] }) => Promise<unknown> } };
@@ -286,7 +287,7 @@ export function TreasuryConsole() {
         <button className={tabClass("wallets")} onClick={() => setTab("wallets")}>Wallets</button>
         <button className={tabClass("transfer")} onClick={() => setTab("transfer")}>Transfer USDC</button>
         <button className={tabClass("history")} onClick={() => setTab("history")}>History</button>
-        <button className={tabClass("faucet")} onClick={() => setTab("faucet")}>Faucet</button>
+        {FAUCET_URL ? <button className={tabClass("faucet")} onClick={() => setTab("faucet")}>Faucet</button> : null}
       </div>
 
       {/* Wallets tab */}
@@ -357,7 +358,7 @@ export function TreasuryConsole() {
       {tab === "transfer" && (
         <div className="surface p-5">
           <h2 className="mb-1 text-base font-bold">Send USDC on Arc</h2>
-          <p className="mb-4 text-[0.84rem] text-[var(--muted)]">Transfer USDC directly from your connected wallet to any address on Arc testnet.</p>
+          <p className="mb-4 text-[0.84rem] text-[var(--muted)]">Transfer USDC directly from your connected wallet to any address on {ARC_LABEL}.</p>
           {!connectedAddress ? (
             <button onClick={connectWallet} className="rounded-xl bg-[var(--accent)] px-4 py-3 text-[0.88rem] font-bold text-[#08100b]">
               Connect wallet first

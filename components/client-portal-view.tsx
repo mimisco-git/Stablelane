@@ -1,4 +1,5 @@
 "use client";
+import { ARC } from "@/lib/arc-network";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -162,7 +163,7 @@ export function ClientPortalView({ clientId }: { clientId: string }) {
                     </Link>
                     {inv.escrow_address ? (
                       <a
-                        href={`https://explorer.testnet.arc.io/address/${inv.escrow_address}`}
+                        href={`${ARC.explorerUrl}/address/${inv.escrow_address}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex size-9 items-center justify-center rounded-[10px] border border-white/[0.08] bg-white/[0.03] text-[#8d9a92] transition hover:text-[var(--accent)]"

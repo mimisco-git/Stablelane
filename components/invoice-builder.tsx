@@ -1,4 +1,5 @@
 "use client";
+import { ARC_LABEL } from "@/lib/arc-network";
 
 import { toast } from "@/components/toast";
 
@@ -452,7 +453,7 @@ export function InvoiceBuilder({ draftId }: InvoiceBuilderProps) {
                 type="text"
                 value={form.freelancerWallet}
                 onChange={(e) => updateField("freelancerWallet", e.target.value)}
-                placeholder="0x... your Arc testnet wallet"
+                placeholder={`0x... your ${ARC_LABEL} wallet`}
                 className="surface-inset w-full min-w-0 px-4 py-3 font-mono text-[0.88rem] text-[var(--text)] outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--line)]"
               />
             </label>
@@ -669,7 +670,7 @@ export function InvoiceBuilder({ draftId }: InvoiceBuilderProps) {
             <div className="rounded-2xl border border-white/8 bg-white/[.03] p-4">
               <div className="mb-1 text-[0.72rem] font-bold uppercase tracking-[0.1em] text-[var(--muted-2)]">Settlement</div>
               <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
-                USDC and EURC on Arc testnet. Escrow contract connection coming next.
+                USDC and EURC on {ARC_LABEL}. Escrow contract connection coming next.
               </p>
             </div>
             <div className="rounded-2xl border border-white/8 bg-white/[.03] p-4">

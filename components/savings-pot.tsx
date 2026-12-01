@@ -1,4 +1,5 @@
 "use client";
+import { ARC, ARC_LABEL } from "@/lib/arc-network";
 
 import { useEffect, useState } from "react";
 import { getSupabaseBrowserClient } from "@/lib/supabase-client";
@@ -45,7 +46,7 @@ export function SavingsPot() {
 
   async function fetchBalance(address: string) {
     try {
-      const client = createPublicClient({ chain: arcTestnet, transport: http("https://rpc.testnet.arc.io") });
+      const client = createPublicClient({ chain: arcTestnet, transport: http(ARC.rpcUrl) });
       const raw = await client.readContract({
         address: USDC_ADDRESS, abi: USDC_ABI, functionName: "balanceOf",
         args: [address as `0x${string}`],
@@ -141,7 +142,7 @@ export function SavingsPot() {
           </div>
 
           <div>
-            <label className="mb-1 block text-[0.8rem] text-[var(--muted)]">Savings wallet address (Arc testnet)</label>
+            <label className="mb-1 block text-[0.8rem] text-[var(--muted)]">Savings wallet address ({ARC_LABEL})</label>
             <input
               value={config.savingsWallet}
               onChange={(e) => setConfig((p) => ({ ...p, savingsWallet: e.target.value }))}
@@ -168,7 +169,7 @@ export function SavingsPot() {
         <div className="grid gap-3">
           {[
             { step: "1", title: "Set your savings percentage", detail: "Choose how much of each payout goes to savings. 10% is a good default for an emergency fund." },
-            { step: "2", title: "Add a dedicated savings wallet", detail: "Create a separate Arc testnet wallet in MetaMask. Keep it separate from your operating wallet." },
+            { step: "2", title: "Add a dedicated savings wallet", detail: `Create a separate ${ARC_LABEL} wallet in MetaMask. Keep it separate from your operating wallet.` },
             { step: "3", title: "Savings route on every release", detail: "When a client approves a milestone, the savings % routes to your savings wallet automatically via the SplitPayoutRouter." },
             { step: "4", title: "Watch your pot grow", detail: "Every settled invoice builds your on-chain savings. Check the live balance anytime." },
           ].map((s) => (

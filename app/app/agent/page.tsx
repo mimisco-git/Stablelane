@@ -1,4 +1,5 @@
 "use client";
+import { ARC_LABEL } from "@/lib/arc-network";
 
 import { DashboardShell } from "@/components/dashboard-shell";
 import { useState, useRef, useEffect } from "react";
@@ -169,7 +170,7 @@ export default function AgentPage() {
 
   return (
     <DashboardShell
-      badge="Arc testnet · Live"
+      badge={`${ARC_LABEL} · Live`}
       title="Stablelane Agent"
       description="Autonomous AI that creates invoices, loads workspace data, and generates payment links, in real time."
     >
@@ -275,7 +276,7 @@ export default function AgentPage() {
                 <div className="flex justify-between"><span className="text-[var(--muted)]">Model</span><span className="font-semibold">Claude Opus 5.5</span></div>
                 <div className="flex justify-between"><span className="text-[var(--muted)]">Loop</span><span className="font-semibold">Agentic · up to 5 steps</span></div>
                 <div className="flex justify-between"><span className="text-[var(--muted)]">Database</span><span className="font-semibold">Supabase · real writes</span></div>
-                <div className="flex justify-between"><span className="text-[var(--muted)]">Chain</span><span className="font-semibold">Arc Testnet</span></div>
+                <div className="flex justify-between"><span className="text-[var(--muted)]">Chain</span><span className="font-semibold">{ARC_LABEL}</span></div>
               </div>
             </div>
           </div>

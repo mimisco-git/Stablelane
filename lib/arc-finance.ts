@@ -1,9 +1,10 @@
+import { ARC } from "@/lib/arc-network";
 export const arcTestnetFinance = {
-  networkName: "Arc Testnet",
-  chainId: 5042002,
-  rpcUrl: "https://rpc.testnet.arc.io",
-  explorerUrl: "https://explorer.testnet.arc.io",
-  faucetUrl: "https://faucet.circle.com",
+  networkName: ARC.chainName,
+  chainId: ARC.chainId,
+  rpcUrl: ARC.rpcUrl,
+  explorerUrl: ARC.explorerUrl,
+  faucetUrl: ARC.faucetUrl,
   gasToken: {
     symbol: "USDC",
     kind: "Native gas token",
@@ -21,16 +22,16 @@ export const arcTestnetFinance = {
     {
       symbol: "USDC",
       label: "USDC ERC-20 interface",
-      address: "0x3600000000000000000000000000000000000000",
+      address: ARC.usdc,
       decimals: 6,
       note: "Recommended standard ERC-20 interface for reading balances and transfers.",
     },
     {
       symbol: "EURC",
       label: "EURC token",
-      address: "0x89B50855Aa3bE2F677cD6303Cec089B5F319D72a",
+      address: ARC.eurc || "Not yet configured on this network",
       decimals: 6,
-      note: "Euro-denominated stablecoin supported on Arc Testnet.",
+      note: `Euro-denominated stablecoin on ${ARC.label}.`,
     },
   ],
   finality: {

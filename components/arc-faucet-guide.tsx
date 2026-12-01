@@ -1,4 +1,5 @@
 "use client";
+import { ARC } from "@/lib/arc-network";
 
 import { useState, useEffect } from "react";
 import { createPublicClient, http } from "viem";
@@ -11,6 +12,8 @@ type Props = {
 };
 
 export function ArcFaucetGuide({ walletAddress, compact = false }: Props) {
+  // No faucet on mainnet: this guide only makes sense on testnet.
+  const onTestnet = Boolean(ARC.faucetUrl);
   const [balance, setBalance] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [checking, setChecking] = useState(false);
@@ -24,7 +27,7 @@ export function ArcFaucetGuide({ walletAddress, compact = false }: Props) {
     try {
       const client = createPublicClient({
         chain: arcTestnet,
-        transport: http("https://rpc.testnet.arc.io"),
+        transport: http(ARC.rpcUrl),
       });
       const raw = await client.readContract({
         address: USDC_ADDRESS,
@@ -48,6 +51,8 @@ export function ArcFaucetGuide({ walletAddress, compact = false }: Props) {
 
   const hasBalance = balance !== null && parseFloat(balance) > 0;
   const noBalance = balance !== null && parseFloat(balance) === 0;
+
+  if (!onTestnet) return null;
 
   if (compact) {
     // Inline compact version for pay page
@@ -77,7 +82,7 @@ export function ArcFaucetGuide({ walletAddress, compact = false }: Props) {
             </button>
           )}
           <a
-            href="https://faucet.circle.com"
+            href={ARC.faucetUrl ?? undefined}
             target="_blank"
             rel="noopener noreferrer"
             className="rounded-xl bg-[rgba(216,196,139,.15)] px-3 py-2 text-[0.8rem] font-bold text-[var(--accent-3,#d4c58c)] transition hover:bg-[rgba(216,196,139,.22)]"
@@ -146,7 +151,7 @@ export function ArcFaucetGuide({ walletAddress, compact = false }: Props) {
             detail: "Go to faucet.circle.com and select Arc Testnet from the dropdown.",
             action: (
               <a
-                href="https://faucet.circle.com"
+                href={ARC.faucetUrl ?? undefined}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="shrink-0 rounded-xl bg-[var(--accent)] px-3 py-2 text-[0.78rem] font-bold text-[#08100b]"

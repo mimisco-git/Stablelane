@@ -1,4 +1,5 @@
 "use client";
+import { ARC, ARC_LABEL } from "@/lib/arc-network";
 
 import { BrandLockup } from "@/components/brand";
 import Link from "next/link";
@@ -157,10 +158,12 @@ export function SiteNav() {
         </ul>
 
         <div className="flex items-center gap-1.5">
-          <span className="hidden items-center gap-1.5 rounded-full border border-white/[0.08] px-2.5 py-1 text-[0.68rem] font-medium uppercase tracking-[0.12em] text-[#8d9a92] md:flex">
-            <span className="size-1.5 rounded-full bg-[var(--accent)] motion-safe:animate-pulse" aria-hidden />
-            Testnet
-          </span>
+          {ARC.isTestnet ? (
+            <span className="hidden items-center gap-1.5 rounded-full border border-white/[0.08] px-2.5 py-1 text-[0.68rem] font-medium uppercase tracking-[0.12em] text-[#8d9a92] md:flex">
+              <span className="size-1.5 rounded-full bg-[var(--accent)] motion-safe:animate-pulse" aria-hidden />
+              Testnet
+            </span>
+          ) : null}
           {signedIn ? (
             <Link
               href="/app"
@@ -269,7 +272,7 @@ export function SiteNav() {
               )}
               <p className="mt-3 flex items-center justify-center gap-2 text-[0.78rem] text-[#6f7d74]">
                 <span className="size-1.5 rounded-full bg-[var(--accent)]" aria-hidden />
-                Running on Arc testnet
+                Running on {ARC_LABEL}
               </p>
             </motion.div>
           </motion.div>

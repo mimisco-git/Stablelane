@@ -1,3 +1,4 @@
+import { ARC, ARC_LABEL } from "@/lib/arc-network";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -38,7 +39,7 @@ export function Hero() {
               <span className="rounded-full bg-[rgba(208,251,103,0.12)] px-2.5 py-0.5 text-[0.7rem] font-semibold text-[#d0fb67]">
                 Live
               </span>
-              Running on Arc testnet
+              Running on {ARC_LABEL}
               <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
             </Link>
           </div>
@@ -119,7 +120,7 @@ export function Hero() {
             ))}
             <li>
               <a
-                href="https://explorer.testnet.arc.io"
+                href={ARC.explorerUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="hit-area inline-flex items-center gap-1 text-[0.78rem] text-[#66726b] transition-colors hover:text-[#d0fb67]"

@@ -1,4 +1,5 @@
 "use client";
+import { ARC_LABEL } from "@/lib/arc-network";
 
 import { useEffect, useState } from "react";
 import { fetchDashboardStatsDetailed } from "@/lib/supabase-data";
@@ -150,7 +151,7 @@ export function RevenuePassport() {
             <div>
               <div className="mb-2 flex items-center gap-3">
                 <span className="rounded-full border border-[var(--line)] bg-[rgba(208,251,103,.1)] px-3 py-1.5 text-[0.72rem] font-bold uppercase tracking-[0.1em] text-[var(--accent)]">Revenue Passport</span>
-                <span className="text-[0.72rem] text-[var(--muted-2)]">Arc testnet</span>
+                <span className="text-[0.72rem] text-[var(--muted-2)]">{ARC_LABEL}</span>
               </div>
               <h2 className="mb-1 font-[family-name:var(--font-cormorant)] text-[3rem] tracking-[-0.05em]">{data.workspaceName}</h2>
               <p className="text-[0.88rem] text-[var(--muted)]">{data.roleType} workspace</p>
@@ -195,7 +196,7 @@ export function RevenuePassport() {
           )}
 
           <div className="mt-4 text-[0.72rem] text-[var(--muted-2)]">
-            Generated {new Date(data.generatedAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })} &middot; Stablelane on Arc testnet
+            Generated {new Date(data.generatedAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })} &middot; Stablelane on {ARC_LABEL}
           </div>
         </div>
       </div>

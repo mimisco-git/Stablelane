@@ -1,3 +1,4 @@
+import { ARC } from "@/lib/arc-network";
 
 const FROM = "Stablelane <noreply@stablelane.vercel.app>";
 
@@ -6,7 +7,7 @@ export function siteUrl() {
 }
 
 export function explorerUrl() {
-  return (process.env.NEXT_PUBLIC_ARC_EXPLORER_URL || "https://explorer.testnet.arc.io").replace(/\/$/, "");
+  return ARC.explorerUrl.replace(/\/$/, "");
 }
 
 /** Escapes text for safe use inside HTML element content and quoted attributes. */

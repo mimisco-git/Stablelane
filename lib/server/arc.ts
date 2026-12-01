@@ -1,9 +1,12 @@
 import { createPublicClient, defineChain, http } from "viem";
+import { ARC } from "@/lib/arc-network";
 
 /** Server-side Arc connection shared by API routes that verify on-chain state. */
-const chainId = Number(process.env.NEXT_PUBLIC_ARC_CHAIN_ID || 5042002);
-export const ARC_RPC_URL = process.env.ARC_RPC_URL || process.env.NEXT_PUBLIC_ARC_RPC_URL || "https://rpc.testnet.arc.io";
-export const ESCROW_FACTORY = process.env.NEXT_PUBLIC_TESTNET_ESCROW_FACTORY_ADDRESS || "";
+
+const chainId = ARC.chainId;
+// ARC_RPC_URL (server-only) can point at a private RPC provider; otherwise the public one.
+export const ARC_RPC_URL = process.env.ARC_RPC_URL || ARC.rpcUrl;
+export const ESCROW_FACTORY = ARC.escrowFactory;
 
 const arc = defineChain({
   id: chainId,
