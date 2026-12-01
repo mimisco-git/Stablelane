@@ -190,47 +190,48 @@ export function ProductBento() {
         <h2 className={cn(sectionTitle, "mt-4")}>Four products. One revenue OS.</h2>
       </Reveal>
 
-      <Stagger className="mt-14 grid grid-cols-1 gap-4 lg:grid-cols-12">
-        <StaggerItem className="lg:col-span-7">
+      {/* Phones and tablets: a swipeable row (next card peeks in). Desktop: the bento grid. */}
+      <Stagger className="-mx-5 mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mx-0 lg:mt-14 lg:grid lg:snap-none lg:grid-cols-12 lg:gap-4 lg:overflow-visible lg:px-0 lg:pb-0">
+        <StaggerItem className="w-[86%] shrink-0 snap-start sm:w-[62%] lg:w-auto lg:col-span-7">
           <Tile
             href="/app/invoices/new"
             tag="Live"
             name="Invoice Engine"
             text="Client-ready USDC invoices with milestone escrow. Send a link; the client locks funds before work starts."
-            className="min-h-[440px]"
+            className="lg:min-h-[440px]"
           >
             <InvoiceTable />
           </Tile>
         </StaggerItem>
-        <StaggerItem className="lg:col-span-5">
+        <StaggerItem className="w-[86%] shrink-0 snap-start sm:w-[62%] lg:w-auto lg:col-span-5">
           <Tile
             href="/app/agent"
             tag="New"
             name="AI Agent"
             text="Describe the job in plain English. The agent creates the invoice, sets milestones and prepares the payment link."
-            className="min-h-[440px]"
+            className="lg:min-h-[440px]"
           >
             <AgentChat />
           </Tile>
         </StaggerItem>
-        <StaggerItem className="lg:col-span-5">
+        <StaggerItem className="w-[86%] shrink-0 snap-start sm:w-[62%] lg:w-auto lg:col-span-5">
           <Tile
             href="/app/passport"
             tag="Phase 2"
             name="Revenue Passport"
             text="Settled invoices become verifiable Arc history, scored and portable. Credibility that travels with you."
-            className="min-h-[400px]"
+            className="lg:min-h-[400px]"
           >
             <PassportMini />
           </Tile>
         </StaggerItem>
-        <StaggerItem className="lg:col-span-7">
+        <StaggerItem className="w-[86%] shrink-0 snap-start sm:w-[62%] lg:w-auto lg:col-span-7">
           <Tile
             href="/app/treasury-pro"
             tag="New"
             name="Treasury"
             text="USDC, EURC and USYC in one view. Route idle funds to yield, and let clients pay from any CCTP chain."
-            className="min-h-[400px]"
+            className="lg:min-h-[400px]"
           >
             <TreasuryMini />
           </Tile>

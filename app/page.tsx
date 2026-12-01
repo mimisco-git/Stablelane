@@ -194,12 +194,12 @@ export default function HomePage() {
                 <div className={eyebrow}>Circle Grants Program 2026</div>
                 <h2 className={cn(sectionTitle, "mt-4")}>The road to default settlement layer.</h2>
               </Reveal>
-              <Stagger className="relative mt-16 grid gap-12 lg:grid-cols-3 lg:gap-10">
+              <Stagger className="relative -mx-5 mt-10 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-px-5 px-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mx-0 lg:mt-16 lg:grid lg:snap-none lg:grid-cols-3 lg:gap-10 lg:overflow-visible lg:px-0 lg:pb-0">
                 <span aria-hidden="true" className="absolute left-0 right-0 top-[7px] hidden h-px bg-white/[0.08] lg:block" />
                 {roadmap.map((m, i) => {
                   const active = i === 0;
                   return (
-                    <StaggerItem key={m.phase} className="relative">
+                    <StaggerItem key={m.phase} className="relative w-[82%] shrink-0 snap-start sm:w-[55%] lg:w-auto">
                       <span
                         aria-hidden="true"
                         className={cn(
@@ -235,9 +235,9 @@ export default function HomePage() {
           </section>
 
           {/* ── Final CTA ───────────────────────────────────────────── */}
-          <section id="app" className="px-5 pb-24">
+          <section id="app" className="px-5 pb-16 lg:pb-20">
             <Reveal>
-              <div className="relative mx-auto max-w-[1200px] overflow-hidden rounded-[36px] border border-white/[0.08] bg-[#08100b] px-6 py-24 text-center sm:py-32">
+              <div className="relative mx-auto max-w-[1200px] overflow-hidden rounded-[36px] border border-white/[0.08] bg-[#08100b] px-6 py-16 text-center sm:py-20">
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_80%_at_50%_100%,rgba(150,220,90,0.18),transparent_70%)]"
@@ -247,7 +247,7 @@ export default function HomePage() {
                   className="pointer-events-none absolute inset-0 opacity-50 [background-image:linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(70%_70%_at_50%_100%,#000,transparent)]"
                 />
                 <div className="relative">
-                  <h2 className="mx-auto max-w-[14ch] font-display text-[clamp(2.8rem,7vw,6rem)] leading-[0.92] tracking-[-0.05em] text-[#f3f7f1]">
+                  <h2 className="mx-auto max-w-[14ch] font-display text-[clamp(2.6rem,6vw,4.75rem)] leading-[0.95] tracking-[-0.05em] text-[#f3f7f1]">
                     Get paid the moment work is <span className="italic text-[#d0fb67]">approved.</span>
                   </h2>
                   <p className={cn(body, "mx-auto mt-6 max-w-[30rem]")}>

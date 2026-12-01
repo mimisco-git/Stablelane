@@ -91,7 +91,7 @@ export function Hero() {
             ].map((s, i) => (
               <div key={s.l} className={i > 0 ? "border-l border-white/[0.07] pl-4 sm:pl-6" : ""}>
                 <dt className="sr-only">{s.l}</dt>
-                <dd className="font-[family-name:var(--font-mono)] text-[1.2rem] font-medium tracking-[-0.02em] text-[#eef3ec]">
+                <dd className="num text-[1.2rem] font-medium tracking-[-0.02em] text-[#eef3ec]">
                   {s.v}
                 </dd>
                 <dd aria-hidden="true" className="mt-1 text-[0.72rem] text-[#7d8a82]">
