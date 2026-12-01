@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useInView } from "framer-motion";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, BadgeCheck, Check, Link2, LockKeyhole, Send } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { EASE_OUT, Reveal } from "@/components/landing/motion";
@@ -20,8 +20,8 @@ const steps = [
   },
   {
     n: "03",
-    title: "Approve, release, split",
-    text: "When a milestone is approved, funds release in under a second and route straight to every collaborator's wallet. One settlement, everyone paid.",
+    title: "Approve and release",
+    text: "Your client approves each milestone in one click and it lands in your wallet in under a second. If they don't respond, it releases automatically after 7 days.",
   },
   {
     n: "04",
@@ -88,11 +88,6 @@ function EscrowVisual() {
 }
 
 function ReleaseVisual() {
-  const routes = [
-    { role: "Designer", wallet: "0x4b1e…a02f", amount: "3,840.00" },
-    { role: "Developer", wallet: "0xd93c…71b8", amount: "1,920.00" },
-    { role: "Project lead", wallet: "0x18fa…3c6d", amount: "640.00" },
-  ];
   return (
     <div className={cn(panel, "p-6")}>
       <div className="flex items-center gap-3 rounded-[16px] border border-[rgba(208,251,103,0.2)] bg-[rgba(208,251,103,0.05)] p-4">
@@ -104,18 +99,10 @@ function ReleaseVisual() {
           <div className={cn(mono, "text-[0.72rem] text-[#97a39c]")}>6,400.00 USDC · finalized in 0.42s</div>
         </div>
       </div>
-      <div className="mt-5 mb-2 text-[0.68rem] uppercase tracking-[0.14em] text-[#66726b]">Routed to</div>
-      <ul className="grid gap-2">
-        {routes.map((r) => (
-          <li key={r.role} className="flex items-center justify-between rounded-[14px] border border-white/[0.06] bg-white/[0.02] px-4 py-3">
-            <span>
-              <span className="block text-[0.82rem] font-medium text-[#e4ebe2]">{r.role}</span>
-              <span className={cn(mono, "block text-[0.7rem] text-[#6f7b74]")}>{r.wallet}</span>
-            </span>
-            <span className={cn(mono, "text-[0.86rem] text-[#d0fb67]")}>+{r.amount}</span>
-          </li>
-        ))}
-      </ul>
+      <Row label="Delivered" value="Nov 28" />
+      <Row label="Approved by" value="Northwind Studio" />
+      <Row label="Paid to" value="0x8a3f…2ab3" />
+      <Row label="Received" value="+6,400.00 USDC" strong />
     </div>
   );
 }
@@ -192,84 +179,108 @@ const visuals = [InvoiceVisual, EscrowVisual, ReleaseVisual, PassportVisual];
 
 // ── Section ──────────────────────────────────────────────────────────────────
 
-function Step({ index, active, onActive }: { index: number; active: boolean; onActive: (i: number) => void }) {
-  const ref = useRef<HTMLDivElement>(null);
-  // A step becomes active when it crosses the middle band of the viewport.
-  const inBand = useInView(ref, { margin: "-45% 0px -45% 0px" });
-  useEffect(() => {
-    if (inBand) onActive(index);
-  }, [inBand, index, onActive]);
-
-  const step = steps[index];
-  const Visual = visuals[index];
-  return (
-    <div ref={ref} className="py-10 lg:flex lg:min-h-[66vh] lg:items-center lg:py-0 lg:last:min-h-[56vh]">
-      <div className={cn("transition-opacity duration-500", active ? "lg:opacity-100" : "lg:opacity-35")}>
-        <div className={cn(mono, "text-[0.8rem] text-[#d0fb67]")}>{step.n}</div>
-        <h3 className="mt-3 font-display text-[clamp(2rem,3.4vw,2.9rem)] leading-[1] tracking-[-0.04em] text-[#f1f5ef]">
-          {step.title}
-        </h3>
-        <p className={cn(body, "mt-4 max-w-[30rem]")}>{step.text}</p>
-      </div>
-      {/* Small screens: the visual sits under its step instead of pinning. */}
-      <Reveal className="mt-8 lg:hidden">
-        <Visual />
-      </Reveal>
-    </div>
-  );
-}
-
 export function HowItWorks() {
   const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const reduce = useReducedMotion();
   const Visual = visuals[active];
 
+  // Advance on its own unless the visitor is interacting or prefers reduced motion.
+  useEffect(() => {
+    if (paused || reduce) return;
+    const t = setTimeout(() => setActive((i) => (i + 1) % steps.length), 6000);
+    return () => clearTimeout(t);
+  }, [active, paused, reduce]);
+
+  const onKey = (e: React.KeyboardEvent, i: number) => {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp" && e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault();
+    const next = (i + (e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : steps.length - 1)) % steps.length;
+    setActive(next);
+    document.getElementById(`how-tab-${next}`)?.focus();
+  };
+
   return (
-    <section id="how" className="relative mx-auto w-[min(calc(100%-40px),1200px)] pt-32 pb-16 lg:pt-40 lg:pb-0">
+    <section id="how" className="mx-auto w-[min(calc(100%-40px),1200px)] py-20 lg:py-28">
       <Reveal className="max-w-[40rem]">
         <div className={eyebrow}>How it works</div>
         <h2 className={cn(sectionTitle, "mt-4")}>From invoice to settled USDC, in one flow.</h2>
       </Reveal>
 
-      <div className="mt-10 lg:mt-0 lg:grid lg:grid-cols-[1fr_1.05fr] lg:gap-20">
-        <div>
-          {steps.map((s, i) => (
-            <Step key={s.n} index={i} active={active === i} onActive={setActive} />
-          ))}
+      <div
+        className="mt-10 grid gap-8 lg:mt-14 lg:grid-cols-[1fr_1.05fr] lg:gap-16"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        onFocus={() => setPaused(true)}
+        onBlur={() => setPaused(false)}
+      >
+        <div role="tablist" aria-label="Steps" aria-orientation="vertical" className="grid content-start gap-1.5">
+          {steps.map((s, i) => {
+            const on = active === i;
+            return (
+              <button
+                key={s.n}
+                id={`how-tab-${i}`}
+                role="tab"
+                type="button"
+                aria-selected={on}
+                aria-controls="how-panel"
+                tabIndex={on ? 0 : -1}
+                onClick={() => setActive(i)}
+                onKeyDown={(e) => onKey(e, i)}
+                className={cn(
+                  "relative overflow-hidden rounded-[16px] border px-5 py-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(208,251,103,.5)]",
+                  on ? "border-white/[0.09] bg-white/[0.04]" : "border-transparent hover:bg-white/[0.02]",
+                )}
+              >
+                <div className="flex items-baseline gap-3">
+                  <span className={cn(mono, "text-[0.78rem]", on ? "text-[#d0fb67]" : "text-[#5f6b64]")}>{s.n}</span>
+                  <span className={cn("text-[1.06rem] font-semibold tracking-[-0.01em]", on ? "text-[#f1f5ef]" : "text-[#8d9a92]")}>{s.title}</span>
+                </div>
+                <AnimatePresence initial={false}>
+                  {on ? (
+                    <motion.p
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.35, ease: EASE_OUT }}
+                      className={cn(body, "overflow-hidden pl-[2.1rem] pt-2 text-[0.94rem]")}
+                    >
+                      {s.text}
+                    </motion.p>
+                  ) : null}
+                </AnimatePresence>
+                {on && !paused && !reduce ? (
+                  <motion.span
+                    key={`bar-${active}`}
+                    aria-hidden
+                    className="absolute bottom-0 left-0 h-[2px] bg-[#d0fb67]"
+                    initial={{ width: "0%" }}
+                    animate={{ width: "100%" }}
+                    transition={{ duration: 6, ease: "linear" }}
+                  />
+                ) : null}
+              </button>
+            );
+          })}
         </div>
 
-        <div className="hidden lg:block">
-          <div className="sticky top-[calc(50vh-230px)] flex h-[460px] items-center">
-            <div className="relative w-full">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -inset-12 -z-10 bg-[radial-gradient(55%_55%_at_50%_50%,rgba(208,251,103,0.1),transparent_70%)] blur-2xl"
-              />
-              {/* Progress */}
-              <div className="mb-5 flex gap-1.5" aria-hidden="true">
-                {steps.map((s, i) => (
-                  <span key={s.n} className="h-[3px] flex-1 overflow-hidden rounded-full bg-white/[0.07]">
-                    <motion.span
-                      className="block h-full rounded-full bg-[#d0fb67]"
-                      initial={false}
-                      animate={{ width: i <= active ? "100%" : "0%" }}
-                      transition={{ duration: 0.5, ease: EASE_OUT }}
-                    />
-                  </span>
-                ))}
-              </div>
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={active}
-                  initial={{ opacity: 0, y: 16, scale: 0.985 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -12, scale: 0.985 }}
-                  transition={{ duration: 0.45, ease: EASE_OUT }}
-                >
-                  <Visual />
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </div>
+        <div id="how-panel" role="tabpanel" aria-labelledby={`how-tab-${active}`} className="relative">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-10 -z-10 bg-[radial-gradient(55%_55%_at_50%_50%,rgba(208,251,103,0.09),transparent_70%)] blur-2xl"
+          />
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={active}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.35, ease: EASE_OUT }}
+            >
+              <Visual />
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </section>
