@@ -1,6 +1,7 @@
 import { ARC } from "@/lib/arc-network";
 
-const FROM = "Stablelane <noreply@stablelane.vercel.app>";
+// Must be an address on a domain verified in Resend; vercel.app can't be verified, so set EMAIL_FROM.
+const FROM = process.env.EMAIL_FROM || "Stablelane <onboarding@resend.dev>";
 
 export function siteUrl() {
   return (process.env.NEXT_PUBLIC_SITE_URL || "https://stablelane.vercel.app").replace(/\/$/, "");

@@ -1,4 +1,6 @@
 "use client";
+import { ARC } from "@/lib/arc-network";
+import { connectArcWallet } from "@/lib/escrow-client";
 
 import Link from "next/link";
 import { BrandLockup } from "@/components/brand";
@@ -281,12 +283,9 @@ export function AuthPanel() {
     writePostAuthNextPath(nextPath);
 
     try {
-      const accounts = (await provider.request({ method: "eth_requestAccounts" })) as string[];
-      const selected = accounts?.[0] || "";
-      if (!selected) throw new Error("No account returned from wallet.");
-
-      const chainIdHex = (await provider.request({ method: "eth_chainId" })) as string;
-      const chainId = Number.parseInt(chainIdHex, 16);
+      // Connects and moves the wallet onto Arc (adding the network if needed) before signing.
+      const selected = await connectArcWallet();
+      const chainId = ARC.chainId;
 
       const nonceResponse = await fetch("/api/wallet-auth/nonce", { method: "POST" });
       const challenge = await nonceResponse.json();
