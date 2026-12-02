@@ -3,6 +3,10 @@
 import { createWalletClient, createPublicClient, custom, http, parseUnits, type Hash } from "viem";
 import { FACTORY_ABI, ESCROW_ABI, USDC_ABI } from "@/lib/escrow-abi";
 import { ARC, EURC_SUPPORTED } from "@/lib/arc-network";
+import type { EscrowSnapshot } from "@/lib/arc-wallet";
+
+// Light, viem-free helpers live in lib/arc-wallet.ts; re-exported here for existing imports.
+export { MILESTONE_STATUS, connectArcWallet, friendlyWalletError, type OnChainMilestone, type EscrowSnapshot } from "@/lib/arc-wallet";
 
 // Network comes from lib/arc-network.ts (NEXT_PUBLIC_ARC_NETWORK = testnet | mainnet).
 export const arcChain = {
@@ -280,28 +284,6 @@ export async function readEscrowState(escrowAddress: string) {
 }
 
 
-/** Milestone status codes used by the deployed escrow contract. */
-export const MILESTONE_STATUS = { Pending: 0, Requested: 1, Released: 2 } as const;
-
-export type OnChainMilestone = {
-  index: number;
-  title: string;
-  amount: bigint;
-  status: number;
-  /** Unix seconds when the freelancer requested release; 0 if not requested. */
-  requestedAt: number;
-};
-
-export type EscrowSnapshot = {
-  client: string;
-  freelancer: string;
-  router: string;
-  disputeWindowSeconds: number;
-  cancelled: boolean;
-  funded: boolean;
-  milestones: OnChainMilestone[];
-};
-
 /** Everything a client needs to review an escrow, read directly from Arc. */
 export async function readEscrowSnapshot(escrowAddress: string): Promise<EscrowSnapshot> {
   const publicClient = getPublicClient();
@@ -327,47 +309,6 @@ export async function readEscrowSnapshot(escrowAddress: string): Promise<EscrowS
   );
 
   return { client, freelancer, router, disputeWindowSeconds: Number(disputeWindow), cancelled, funded, milestones };
-}
-
-/**
- * Ask the browser wallet for an account and make sure it's on Arc testnet,
- * adding the network if the wallet doesn't know it yet. Returns the account address.
- */
-export async function connectArcWallet(): Promise<string> {
-  const provider = getProvider();
-  if (!provider) throw new Error("No wallet found in this browser. Install MetaMask, Rabby or OKX Wallet, then try again.");
-
-  const accounts = (await provider.request({ method: "eth_requestAccounts" })) as string[];
-  if (!accounts?.[0]) throw new Error("Your wallet didn't share an account. Unlock it and try again.");
-
-  const chainId = `0x${arcTestnet.id.toString(16)}`;
-  try {
-    await provider.request({ method: "wallet_switchEthereumChain", params: [{ chainId }] });
-  } catch {
-    await provider.request({
-      method: "wallet_addEthereumChain",
-      params: [
-        {
-          chainId,
-          chainName: arcTestnet.name,
-          nativeCurrency: arcTestnet.nativeCurrency,
-          rpcUrls: arcTestnet.rpcUrls.default.http,
-          blockExplorerUrls: [arcTestnet.blockExplorers.default.url],
-        },
-      ],
-    });
-  }
-  return accounts[0];
-}
-
-/** Turns wallet and contract errors into a sentence a client can act on. */
-export function friendlyWalletError(error: unknown, fallback: string): string {
-  const raw = error instanceof Error ? error.message : String(error ?? "");
-  if (/user (rejected|denied)|rejected the request|cancell?ed/i.test(raw)) return "You cancelled the request in your wallet. Nothing changed.";
-  if (/Not client/i.test(raw)) return "Only the wallet that paid this invoice can do this. Switch to that wallet and try again.";
-  if (/insufficient funds|exceeds balance/i.test(raw)) return "Your wallet doesn't have enough funds to cover this transaction.";
-  if (/No wallet found|didn't share an account/i.test(raw)) return raw;
-  return fallback;
 }
 
 /** The escrow already registered for an invoice, or null. Used to resume a payment that stopped halfway. */

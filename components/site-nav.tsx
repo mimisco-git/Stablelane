@@ -3,13 +3,12 @@ import { ARC, ARC_LABEL } from "@/lib/arc-network";
 
 import { BrandLockup } from "@/components/brand";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useLenis } from "lenis/react";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { navLinks } from "@/lib/site";
-import { getSupabaseBrowserClient } from "@/lib/supabase-client";
 import { cn } from "@/lib/utils";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -43,7 +42,6 @@ export function SiteNav() {
   const [open, setOpen] = useState(false);
   const [signedIn, setSignedIn] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const supabase = useMemo(() => getSupabaseBrowserClient(), []);
   const pathname = usePathname();
   const isHome = pathname === "/";
   const reduce = useReducedMotion();
@@ -55,14 +53,20 @@ export function SiteNav() {
   // Section links ("#products") only resolve on the home page; elsewhere, send them home first.
   const sectionHref = (href: string) => (isHome || !href.startsWith("#") ? href : `/${href}`);
 
+  // Signed in? Supabase keeps the session in localStorage under "sb-<project>-auth-token".
+  // Reading that key avoids loading the Supabase library (~60 KB) on marketing pages.
   useEffect(() => {
-    if (!supabase) return;
-    supabase.auth.getSession().then(({ data }) => setSignedIn(Boolean(data.session?.user)));
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => setSignedIn(Boolean(session?.user)));
-    return () => subscription.unsubscribe();
-  }, [supabase]);
+    const check = () => {
+      try {
+        setSignedIn(Object.keys(localStorage).some((k) => /^sb-.+-auth-token$/.test(k) && Boolean(localStorage.getItem(k))));
+      } catch {
+        setSignedIn(false);
+      }
+    };
+    check();
+    window.addEventListener("storage", check);
+    return () => window.removeEventListener("storage", check);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);

@@ -4,11 +4,11 @@ import { cn } from "@/lib/utils";
 /**
  * Stablelane brand, from public/brand/stablelane-logo-original.png.
  * - Mark: two lanes (lime #D0FB67, green #56D68B), traced to vector: /brand/stablelane-mark.svg
- * - Wordmark: the logo's own lettering (soft white), transparent: /brand/stablelane-wordmark.png
+ * - Wordmark: the logo's own lettering (soft white), transparent: /brand/stablelane-wordmark.webp
  * Sizes are driven by the mark height so the lockup keeps the artwork's proportions.
  */
 const MARK_RATIO = 400 / 218; // viewBox of stablelane-mark.svg
-const WORD_RATIO = 1010 / 160; // stablelane-wordmark.png
+const WORD_RATIO = 606 / 96; // stablelane-wordmark.webp
 
 export function BrandMark({ size = 28, className, title }: { size?: number; className?: string; title?: string }) {
   return (
@@ -26,7 +26,7 @@ export function BrandMark({ size = 28, className, title }: { size?: number; clas
 export function Wordmark({ height = 20, className }: { height?: number; className?: string }) {
   return (
     <img
-      src="/brand/stablelane-wordmark.png"
+      src="/brand/stablelane-wordmark.webp"
       alt="Stablelane"
       width={Math.round(height * WORD_RATIO)}
       height={height}

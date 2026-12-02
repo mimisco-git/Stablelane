@@ -1,6 +1,6 @@
 "use client";
 import { ARC } from "@/lib/arc-network";
-import { connectArcWallet } from "@/lib/escrow-client";
+import { connectArcWallet } from "@/lib/arc-wallet";
 
 import Link from "next/link";
 import { BrandLockup } from "@/components/brand";

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Check } from "lucide-react";
-import { getSupabaseBrowserClient } from "@/lib/supabase-client";
+import { callPublicRpc } from "@/lib/public-rpc";
 import type { RemoteInvoiceDraftRow } from "@/lib/types";
 import {
   Card,
@@ -42,14 +42,8 @@ export function InvoiceStatusView({ invoiceId }: { invoiceId: string }) {
 
   useEffect(() => {
     async function load() {
-      const supabase = getSupabaseBrowserClient();
-      if (!supabase) {
-        setLoading(false);
-        return;
-      }
       // Public, read-only lookup of one invoice (limited fields).
-      const { data } = await supabase.rpc("get_public_invoice", { p_invoice_id: invoiceId });
-      setInvoice(data as RemoteInvoiceDraftRow | null);
+      setInvoice(await callPublicRpc<RemoteInvoiceDraftRow>("get_public_invoice", { p_invoice_id: invoiceId }));
       setLoading(false);
     }
     load();
