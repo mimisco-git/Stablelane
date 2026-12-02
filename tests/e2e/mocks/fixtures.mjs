@@ -1,0 +1,9 @@
+// Shared test data for the end-to-end stand-ins.
+export const INVOICE_ID = "11111111-1111-4111-8111-111111111111";
+export const CLIENT = "0x00000000000000000000000000000000000000c1";
+export const FREELANCER = "0x8a3f1c9b2d4e5f60718293a4b5c6d7e8f9012ab3";
+export const OWNER_ID = "aaaaaaaa-0000-4000-8000-000000000001";
+export const FACTORY = "0xef8a5C0912f9Bf7260b6C99d8fAd8C57Ff89ddf9";
+export const USDC = "0x3600000000000000000000000000000000000000";
+export const SUPABASE_PORT = 54321;
+export const ARC_PORT = 8545;
