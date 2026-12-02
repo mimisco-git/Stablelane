@@ -4,7 +4,7 @@ import { ARC } from "@/lib/arc-network";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { getSupabaseBrowserClient } from "@/lib/supabase-client";
+import { callPublicRpc } from "@/lib/public-rpc";
 import type { RemoteInvoiceDraftRow } from "@/lib/types";
 import {
   Card,
@@ -51,16 +51,8 @@ export function ClientPortalView({ clientId }: { clientId: string }) {
   }, [clientId]);
 
   async function load() {
-    const supabase = getSupabaseBrowserClient();
-    if (!supabase) {
-      setNotFound(true);
-      setLoading(false);
-      return;
-    }
-
     // Public, read-only lookup of one client and their sent invoices (limited fields).
-    const { data } = await supabase.rpc("get_client_portal", { p_client_id: clientId });
-    const portal = data as { client: ClientInfo; invoices: RemoteInvoiceDraftRow[] } | null;
+    const portal = await callPublicRpc<{ client: ClientInfo; invoices: RemoteInvoiceDraftRow[] }>("get_client_portal", { p_client_id: clientId });
 
     if (!portal?.client) {
       setNotFound(true);

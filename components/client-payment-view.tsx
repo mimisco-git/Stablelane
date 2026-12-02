@@ -4,18 +4,12 @@ import { ARC, ARC_LABEL, EURC_SUPPORTED, PAYMENTS_AVAILABLE } from "@/lib/arc-ne
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Check, Loader2, ShieldCheck, TriangleAlert, Wallet } from "lucide-react";
-import { getSupabaseBrowserClient } from "@/lib/supabase-client";
+import { callPublicRpc } from "@/lib/public-rpc";
 import type { RemoteInvoiceDraftRow } from "@/lib/types";
-import {
-  arcTestnet,
-  connectArcWallet,
-  createOnChainEscrow,
-  findEscrowForInvoice,
-  friendlyWalletError,
-  fundEscrow,
-  getPublicClient,
-  tokenAddressFor,
-} from "@/lib/escrow-client";
+import { connectArcWallet, friendlyWalletError } from "@/lib/arc-wallet";
+
+// The Ethereum toolkit (viem and its cryptography) loads on first use, not with the page.
+const loadChain = () => import("@/lib/escrow-client");
 import {
   ClientPageShell,
   Card,
@@ -29,7 +23,7 @@ import {
 
 type Step = "loading" | "not_found" | "review" | "connecting" | "creating_escrow" | "funding" | "confirming" | "paid" | "error";
 
-const EXPLORER = arcTestnet.blockExplorers.default.url;
+const EXPLORER = ARC.explorerUrl;
 const FAUCET = ARC.faucetUrl;
 
 export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
@@ -47,14 +41,8 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
   }, [invoiceId]);
 
   async function loadInvoice() {
-    const supabase = getSupabaseBrowserClient();
-    if (!supabase) {
-      setStep("not_found");
-      return;
-    }
-
     // Public, read-only lookup of one invoice (limited fields). See get_public_invoice in schema.sql.
-    const { data } = await supabase.rpc("get_public_invoice", { p_invoice_id: invoiceId });
+    const data = await callPublicRpc<RemoteInvoiceDraftRow>("get_public_invoice", { p_invoice_id: invoiceId });
 
     if (!data) {
       setStep("not_found");
@@ -66,7 +54,7 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
 
   async function readTokenBalance(address: string, currency: string) {
     try {
-      const { USDC_ABI } = await import("@/lib/escrow-abi");
+      const [{ USDC_ABI }, { getPublicClient, tokenAddressFor }] = await Promise.all([import("@/lib/escrow-abi"), loadChain()]);
       const raw = (await getPublicClient().readContract({
         address: tokenAddressFor(currency),
         abi: USDC_ABI,
@@ -109,6 +97,7 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
         throw new Error("This invoice has no payout wallet yet. Ask the sender to add one, then reopen this link.");
       }
       // If an earlier attempt already created the escrow, pick up where it stopped instead of creating a second one.
+      const { createOnChainEscrow, findEscrowForInvoice, fundEscrow } = await loadChain();
       const existing = await findEscrowForInvoice(invoiceId);
       if (existing?.cancelled) {
         throw new Error("This invoice's escrow was cancelled. Ask the sender for a new payment link.");

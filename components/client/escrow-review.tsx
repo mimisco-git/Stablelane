@@ -4,19 +4,20 @@ import { useCallback, useEffect, useId, useState } from "react";
 import { ArrowUpRight, Check, Clock, Loader2, MessageCircleWarning, RefreshCw, TriangleAlert, Wallet } from "lucide-react";
 import {
   MILESTONE_STATUS,
-  approveMilestone,
-  arcTestnet,
   connectArcWallet,
   friendlyWalletError,
-  readEscrowSnapshot,
   type EscrowSnapshot,
   type OnChainMilestone,
-} from "@/lib/escrow-client";
+} from "@/lib/arc-wallet";
+import { ARC } from "@/lib/arc-network";
+
+// Reading and approving need viem; load it on first use so the page itself stays light.
+const loadChain = () => import("@/lib/escrow-client");
 import { Card, Eyebrow, formatMoney, shortAddress } from "@/components/client/client-ui";
 
 export type EscrowProgress = { released: number; total: number; awaitingReview: number; cancelled: boolean };
 
-const EXPLORER = arcTestnet.blockExplorers.default.url;
+const EXPLORER = ARC.explorerUrl;
 const toNumber = (units: bigint) => Number(units) / 1_000_000;
 
 function formatMoment(unixSeconds: number) {
@@ -55,6 +56,7 @@ export function EscrowReview({
   const load = useCallback(async () => {
     setLoadError(false);
     try {
+      const { readEscrowSnapshot } = await loadChain();
       const snap = await readEscrowSnapshot(escrowAddress);
       setSnapshot(snap);
       const released = snap.milestones.filter((m) => m.status === MILESTONE_STATUS.Released).length;
@@ -88,6 +90,7 @@ export function EscrowReview({
     setBusy(m.index);
     setNotice(null);
     try {
+      const { approveMilestone } = await loadChain();
       const tx = await approveMilestone(escrowAddress, m.index);
       setConfirming(null);
       setNotice({ tone: "success", text: `Released ${formatMoney(toNumber(m.amount))} ${currency} to ${sender} for “${m.title}”.`, tx });
