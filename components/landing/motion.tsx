@@ -45,9 +45,14 @@ const staggerChild: Variants = {
 };
 
 /** Reveals its <StaggerItem> children one after another. */
-export function Stagger({ children, className }: { children: React.ReactNode; className?: string }) {
+export function Stagger({
+  children,
+  className,
+  ...rest
+}: { children: React.ReactNode; className?: string } & Omit<React.HTMLAttributes<HTMLDivElement>, "children" | "className" | keyof import("framer-motion").MotionProps>) {
   return (
     <motion.div
+      {...rest}
       className={className}
       variants={staggerParent}
       initial="hidden"
@@ -100,7 +105,9 @@ export function CountUp({ value, className }: { value: string; className?: strin
   }, [inView, reduce]);
 
   return (
-    <span ref={ref} className={className} aria-label={value}>
+    <span ref={ref} className={className}>
+      {/* Screen readers get the final value once; the counting animation is hidden from them. */}
+      <span className="sr-only">{value}</span>
       <span aria-hidden="true">
         {prefix}
         {display}

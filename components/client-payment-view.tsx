@@ -6,7 +6,11 @@ import Link from "next/link";
 import { ArrowUpRight, Check, Loader2, ShieldCheck, TriangleAlert, Wallet } from "lucide-react";
 import { callPublicRpc } from "@/lib/public-rpc";
 import type { RemoteInvoiceDraftRow } from "@/lib/types";
-import { connectArcWallet, friendlyWalletError } from "@/lib/arc-wallet";
+
+/** An error whose message is already written (and translated) for the payer. */
+class PayerError extends Error {}
+import { connectArcWallet, walletErrorKey } from "@/lib/arc-wallet";
+import { useTranslations } from "next-intl";
 
 // The Ethereum toolkit (viem and its cryptography) loads on first use, not with the page.
 const loadChain = () => import("@/lib/escrow-client");
@@ -27,6 +31,13 @@ const EXPLORER = ARC.explorerUrl;
 const FAUCET = ARC.faucetUrl;
 
 export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
+  const t = useTranslations("client.pay");
+  const tw = useTranslations("client.wallet");
+  const ts = useTranslations("client.status");
+  const walletMessage = (error: unknown, fallback: string) => {
+    const key = walletErrorKey(error);
+    return key ? tw(key) : fallback;
+  };
   const [step, setStep] = useState<Step>("loading");
   const [invoice, setInvoice] = useState<RemoteInvoiceDraftRow | null>(null);
   const [walletAddress, setWalletAddress] = useState<string | null>(null);
@@ -76,7 +87,7 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
       await readTokenBalance(account, invoice?.currency || "USDC");
       setStep("review");
     } catch (error) {
-      setMessage(friendlyWalletError(error, "We couldn't connect your wallet. Try again."));
+      setMessage(walletMessage(error, t("errors.connect")));
       setStep("error");
     }
   }
@@ -94,19 +105,19 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
       // Never fall back to the payer's wallet: that would make the client pay themselves.
       const freelancerAddr = invoice.freelancer_wallet;
       if (!freelancerAddr || !/^0x[0-9a-fA-F]{40}$/.test(freelancerAddr)) {
-        throw new Error("This invoice has no payout wallet yet. Ask the sender to add one, then reopen this link.");
+        throw new PayerError(t("errors.noPayoutWallet"));
       }
       // If an earlier attempt already created the escrow, pick up where it stopped instead of creating a second one.
       const { createOnChainEscrow, findEscrowForInvoice, fundEscrow } = await loadChain();
       const existing = await findEscrowForInvoice(invoiceId);
       if (existing?.cancelled) {
-        throw new Error("This invoice's escrow was cancelled. Ask the sender for a new payment link.");
+        throw new PayerError(t("errors.cancelled"));
       }
       if (existing && existing.client.toLowerCase() !== walletAddress.toLowerCase()) {
-        throw new Error(`A payment for this invoice was started from another wallet (${existing.client.slice(0, 6)}…${existing.client.slice(-4)}). Switch to that wallet to finish it.`);
+        throw new PayerError(t("errors.otherWallet", { wallet: `${existing.client.slice(0, 6)}…${existing.client.slice(-4)}` }));
       }
       if (existing?.funded) {
-        throw new Error("This invoice is already funded. Refresh the page to see its status; don't pay again.");
+        throw new PayerError(t("errors.alreadyFunded"));
       }
       let addr = existing?.address ?? "";
       if (!addr) {
@@ -148,9 +159,7 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
         if (!confirmed) await new Promise((r) => setTimeout(r, 1500));
       }
       if (!confirmed) {
-        throw new Error(
-          "Your payment is safely in escrow on Arc, but Stablelane couldn't confirm it yet. Refresh this page in a minute; don't pay again.",
-        );
+        throw new PayerError(t("errors.unconfirmed"));
       }
 
       // Push notification to localStorage for the workspace owner's bell
@@ -172,10 +181,8 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
 
       setStep("paid");
     } catch (error) {
-      const raw = error instanceof Error ? error.message : "";
       // Our own messages are already written for the payer; wallet and contract errors get translated.
-      const ours = /payout wallet|safely in escrow|escrow was cancelled|another wallet|already funded/.test(raw);
-      setMessage(ours ? raw : friendlyWalletError(error, "The payment didn't go through, and the invoice amount wasn't moved. Try again."));
+      setMessage(error instanceof PayerError ? error.message : walletMessage(error, t("errors.generic")));
       setStep("error");
     }
   }
@@ -183,7 +190,7 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
   if (step === "loading") {
     return (
       <ClientPageShell>
-        <StatePanel tone="loading" title="Loading invoice" detail="Fetching the latest details." />
+        <StatePanel tone="loading" title={t("loadingTitle")} detail={t("loadingDetail")} />
       </ClientPageShell>
     );
   }
@@ -193,8 +200,8 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
       <ClientPageShell>
         <StatePanel
           tone="empty"
-          title="We couldn't find this invoice"
-          detail="The link may be incomplete or the invoice was withdrawn. Ask the sender for a fresh payment link."
+          title={t("notFoundTitle")}
+          detail={t("notFoundDetail")}
         />
       </ClientPageShell>
     );
@@ -209,9 +216,9 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
 
   const statusPill = settled
     ? invoice.status === "Completed"
-      ? <StatusPill tone="success">Paid</StatusPill>
-      : <StatusPill tone="success">In escrow</StatusPill>
-    : <StatusPill tone="info">Awaiting payment</StatusPill>;
+      ? <StatusPill tone="success">{ts("paid")}</StatusPill>
+      : <StatusPill tone="success">{ts("inEscrow")}</StatusPill>
+    : <StatusPill tone="info">{ts("awaiting")}</StatusPill>;
 
   return (
     <ClientPageShell>
@@ -229,45 +236,45 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
             />
           ) : !PAYMENTS_AVAILABLE || (currency === "EURC" && !EURC_SUPPORTED) ? (
             <Card className="p-6">
-              <Eyebrow>Pay this invoice</Eyebrow>
+              <Eyebrow>{t("payThis")}</Eyebrow>
               <div className="mt-2 flex items-baseline gap-2">
                 <span className="num text-[2rem] font-medium leading-none text-[#f1f5ef]">{formatMoney(amount)}</span>
                 <span className="num text-[0.85rem] text-[#8d9a92]">{currency}</span>
               </div>
               <p className="mt-3 text-[0.88rem] leading-6 text-[#c3cec6]">
                 {currency === "EURC" && PAYMENTS_AVAILABLE
-                  ? `EURC payments aren't open on ${ARC_LABEL} yet. Ask the sender to reissue this invoice in USDC.`
-                  : `Online payment for this invoice isn't open on ${ARC_LABEL} yet. The sender will let you know when it is.`}
+                  ? t("closedEurc", { network: ARC_LABEL })
+                  : t("closedNetwork", { network: ARC_LABEL })}
               </p>
             </Card>
           ) : (
             <Card className="p-6">
-              <Eyebrow>Pay this invoice</Eyebrow>
+              <Eyebrow>{t("payThis")}</Eyebrow>
               <div className="mt-2 flex items-baseline gap-2">
                 <span className="num text-[2rem] font-medium leading-none text-[#f1f5ef]">{formatMoney(amount)}</span>
                 <span className="num text-[0.85rem] text-[#8d9a92]">{currency}</span>
               </div>
               <p className="mt-2 text-[0.86rem] leading-6 text-[#8d9a92]">
-                Paid in {currency} on {ARC_LABEL} into an escrow contract. The sender requests each milestone as it's delivered. It's released when you approve it, or automatically if you don't dispute it within 7 days.
+                {t("explainer", { currency, network: ARC_LABEL })}
               </p>
 
-              <ol className="mt-5 grid gap-2.5" aria-label="Payment steps">
-                <StepRow n={1} label="Connect your wallet" state={walletAddress ? "done" : step === "connecting" ? "active" : "todo"} />
-                <StepRow n={2} label="Create the escrow" state={stepState(step, "creating_escrow", ["funding", "confirming"])} />
-                <StepRow n={3} label={`Lock ${currency} in escrow`} state={stepState(step, "funding", ["confirming"])} />
-                <StepRow n={4} label="Confirm on Arc" state={stepState(step, "confirming", [])} />
+              <ol className="mt-5 grid gap-2.5" aria-label={t("stepsLabel")}>
+                <StepRow n={1} label={t("step1")} state={walletAddress ? "done" : step === "connecting" ? "active" : "todo"} />
+                <StepRow n={2} label={t("step2")} state={stepState(step, "creating_escrow", ["funding", "confirming"])} />
+                <StepRow n={3} label={t("step3", { currency })} state={stepState(step, "funding", ["confirming"])} />
+                <StepRow n={4} label={t("step4", { network: ARC_LABEL })} state={stepState(step, "confirming", [])} />
               </ol>
 
               {walletAddress ? (
                 <div className="mt-5 rounded-[12px] border border-white/[0.07] bg-white/[0.02] px-4 py-3 text-[0.84rem]">
                   <div className="flex items-center justify-between gap-3">
                     <span className="flex items-center gap-2 text-[#8d9a92]">
-                      <Wallet className="size-4" aria-hidden /> Wallet
+                      <Wallet className="size-4" aria-hidden /> {t("wallet")}
                     </span>
                     <span className="mono text-[#e4ebe4]">{shortAddress(walletAddress)}</span>
                   </div>
                   <div className="mt-1.5 flex items-center justify-between gap-3">
-                    <span className="text-[#8d9a92]">Balance</span>
+                    <span className="text-[#8d9a92]">{t("balance")}</span>
                     <span className={`num ${insufficient ? "text-[#f5b37a]" : "text-[#e4ebe4]"}`}>
                       {tokenBalance === null ? "—" : `${formatMoney(tokenBalance)} ${currency}`}
                     </span>
@@ -279,16 +286,18 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
                 <div className="mt-3 flex gap-2.5 rounded-[12px] border border-[rgba(245,179,122,.25)] bg-[rgba(245,179,122,.06)] px-4 py-3 text-[0.84rem] leading-6 text-[#f1d2b4]">
                   <TriangleAlert className="mt-1 size-4 shrink-0 text-[#f5b37a]" aria-hidden />
                   <span>
-                    You need {formatMoney(amount - (tokenBalance ?? 0))} more {currency} in this wallet.{" "}
+                    {t("needMore", { amount: formatMoney(amount - (tokenBalance ?? 0)), currency })}{" "}
                     {FAUCET ? (
-                      <>
-                        <a href={FAUCET} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#f5b37a] underline underline-offset-2">
-                          Get testnet {currency}
-                        </a>
-                        , then check again.
-                      </>
+                      t.rich("getTestnet", {
+                        currency,
+                        link: (chunks) => (
+                          <a href={FAUCET} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#f5b37a] underline underline-offset-2">
+                            {chunks}
+                          </a>
+                        ),
+                      })
                     ) : (
-                      "Add funds, then check again."
+                      t("addFunds")
                     )}
                   </span>
                 </div>
@@ -297,18 +306,18 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
               <div className="mt-5 grid gap-2">
                 {!walletAddress ? (
                   <PrimaryButton onClick={connectWallet} disabled={busy}>
-                    {step === "connecting" ? <><Loader2 className="size-4 animate-spin" aria-hidden /> Waiting for your wallet…</> : "Connect wallet"}
+                    {step === "connecting" ? <><Loader2 className="size-4 animate-spin" aria-hidden /> {t("waitingWallet")}</> : t("connect")}
                   </PrimaryButton>
                 ) : insufficient ? (
                   <PrimaryButton onClick={() => readTokenBalance(walletAddress, currency)} disabled={busy}>
-                    Check balance again
+                    {t("checkAgain")}
                   </PrimaryButton>
                 ) : (
                   <PrimaryButton onClick={payInvoice} disabled={busy}>
                     {busy ? (
-                      <><Loader2 className="size-4 animate-spin" aria-hidden /> {busyLabel(step)}</>
+                      <><Loader2 className="size-4 animate-spin" aria-hidden /> {t(busyKey(step))}</>
                     ) : (
-                      `Pay ${formatMoney(amount)} ${currency}`
+                      t("payAmount", { amount: formatMoney(amount), currency })
                     )}
                   </PrimaryButton>
                 )}
@@ -316,7 +325,7 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
 
               {busy && step !== "connecting" ? (
                 <p className="mt-3 text-center text-[0.8rem] text-[#8d9a92]" role="status">
-                  Approve each request in your wallet and keep this page open.
+                  {t("keepOpen")}
                 </p>
               ) : null}
 
@@ -327,9 +336,9 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
                 </div>
               ) : null}
 
-              <div className="mt-5 flex items-start gap-2.5 border-t border-white/[0.06] pt-4 text-[0.8rem] leading-5 text-[#7d8a82]">
+              <div className="mt-5 flex items-start gap-2.5 border-t border-white/[0.06] pt-4 text-[0.8rem] leading-5 text-[#7f8c84]">
                 <ShieldCheck className="mt-0.5 size-4 shrink-0 text-[var(--accent)]" aria-hidden />
-                <span>Funds sit in a smart contract, not with Stablelane. Each milestone has a 7-day window to raise a dispute.</span>
+                <span>{t("protection")}</span>
               </div>
             </Card>
           )}
@@ -340,7 +349,7 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
         <div className="glass-bar fixed inset-x-0 bottom-0 z-20 border-t border-white/[0.08] px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 lg:hidden">
           <div className="mx-auto flex max-w-[1040px] items-center justify-between gap-4">
             <div className="min-w-0">
-              <div className="text-[0.72rem] text-[#7d8a82]">Amount due</div>
+              <div className="text-[0.72rem] text-[#7f8c84]">{t("amountDue")}</div>
               <div className="num truncate text-[1.05rem] text-[#f1f5ef]">
                 {formatMoney(amount)} <span className="text-[0.75rem] text-[#8d9a92]">{currency}</span>
               </div>
@@ -349,7 +358,7 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
               href="#pay"
               className="inline-flex h-11 shrink-0 items-center rounded-[12px] bg-[var(--accent)] px-5 text-[0.92rem] font-semibold text-[#08100b]"
             >
-              {walletAddress ? "Review & pay" : "Pay now"}
+              {walletAddress ? t("reviewPay") : t("payNow")}
             </a>
           </div>
         </div>
@@ -365,14 +374,15 @@ function stepState(current: Step, active: Step, after: Step[]): "todo" | "active
   return "todo";
 }
 
-function busyLabel(step: Step) {
-  if (step === "creating_escrow") return "Creating escrow…";
-  if (step === "funding") return "Locking funds…";
-  if (step === "confirming") return "Confirming on Arc…";
-  return "Working…";
+function busyKey(step: Step) {
+  if (step === "creating_escrow") return "busy.creating" as const;
+  if (step === "funding") return "busy.funding" as const;
+  if (step === "confirming") return "busy.confirming" as const;
+  return "busy.working" as const;
 }
 
 function StepRow({ n, label, state }: { n: number; label: string; state: "todo" | "active" | "done" }) {
+  const t = useTranslations("client.pay");
   return (
     <li className="flex items-center gap-3 text-[0.88rem]">
       <span
@@ -382,14 +392,14 @@ function StepRow({ n, label, state }: { n: number; label: string; state: "todo" 
             ? "border-transparent bg-[var(--accent)] text-[#08100b]"
             : state === "active"
               ? "border-[rgba(208,251,103,.5)] text-[var(--accent)]"
-              : "border-white/[0.1] text-[#6f7d74]")
+              : "border-white/[0.1] text-[#7f8c84]")
         }
         aria-hidden
       >
         {state === "done" ? <Check className="size-3.5" strokeWidth={3} /> : state === "active" ? <Loader2 className="size-3.5 animate-spin" /> : n}
       </span>
       <span className={state === "todo" ? "text-[#8d9a92]" : "text-[#e4ebe4]"}>{label}</span>
-      <span className="sr-only">{state === "done" ? "(done)" : state === "active" ? "(in progress)" : ""}</span>
+      <span className="sr-only">{state === "done" ? t("stepDone") : state === "active" ? t("stepActive") : ""}</span>
     </li>
   );
 }
@@ -420,6 +430,7 @@ function SettledCard({
   escrowAddress: string;
   txHash: string;
 }) {
+  const t = useTranslations("client.pay.settled");
   const completed = invoice.status === "Completed";
   return (
     <Card className="p-6">
@@ -427,27 +438,27 @@ function SettledCard({
         <Check className="size-5" strokeWidth={2.5} aria-hidden />
       </span>
       <h2 className="mt-4 font-display text-[1.9rem] leading-[1.05] tracking-[-0.03em] text-[#f1f5ef]">
-        {completed ? "Paid in full" : justPaid ? "Payment locked in escrow" : "Already funded"}
+        {completed ? t("paidInFull") : justPaid ? t("locked") : t("alreadyFunded")}
       </h2>
       <p className="mt-2 text-[0.88rem] leading-6 text-[#8d9a92]">
         {completed
-          ? "Every milestone on this invoice has been released. There's nothing left to pay."
-          : `${formatMoney(invoice.amount || 0)} ${invoice.currency || "USDC"} is held in escrow on Arc. Each milestone is released to the sender once you approve it, or automatically 7 days after they request it.`}
+          ? t("completedDetail")
+          : t("heldDetail", { amount: formatMoney(invoice.amount || 0), currency: invoice.currency || "USDC", network: ARC_LABEL })}
       </p>
       {!completed ? (
         <Link
           href={`/invoice/${invoiceId}`}
           className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-[12px] bg-[var(--accent)] px-4 text-[0.9rem] font-semibold text-[#08100b] transition hover:brightness-105"
         >
-          Review milestones
+          {t("review")}
         </Link>
       ) : null}
       {escrowAddress || txHash ? (
         <div className="mt-5 grid gap-2">
           {escrowAddress ? (
-            <ExplorerLink href={`${EXPLORER}/address/${escrowAddress}`} label="Escrow contract" value={shortAddress(escrowAddress)} />
+            <ExplorerLink href={`${EXPLORER}/address/${escrowAddress}`} label={t("escrowContract")} value={shortAddress(escrowAddress)} />
           ) : null}
-          {txHash ? <ExplorerLink href={`${EXPLORER}/tx/${txHash}`} label="Funding transaction" value={shortAddress(txHash)} /> : null}
+          {txHash ? <ExplorerLink href={`${EXPLORER}/tx/${txHash}`} label={t("fundingTx")} value={shortAddress(txHash)} /> : null}
         </div>
       ) : null}
     </Card>
@@ -465,7 +476,7 @@ function ExplorerLink({ href, label, value }: { href: string; label: string; val
       <span className="text-[#8d9a92]">{label}</span>
       <span className="flex items-center gap-1.5 mono text-[#e4ebe4]">
         {value}
-        <ArrowUpRight className="size-3.5 text-[#6f7d74] transition group-hover:text-[var(--accent)]" aria-hidden />
+        <ArrowUpRight className="size-3.5 text-[#7f8c84] transition group-hover:text-[var(--accent)]" aria-hidden />
       </span>
     </a>
   );

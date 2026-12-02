@@ -26,7 +26,7 @@ export function Section({
       <div className="flex items-start justify-between gap-4 px-5 pb-4 pt-5">
         <div className="min-w-0">
           <h2 className="text-[0.98rem] font-semibold text-[#eef3ee]">{title}</h2>
-          {note ? <p className="mt-1 text-[0.82rem] leading-5 text-[#7d8a82]">{note}</p> : null}
+          {note ? <p className="mt-1 text-[0.82rem] leading-5 text-[#7f8c84]">{note}</p> : null}
         </div>
         {href ? <TextLink href={href}>{linkLabel}</TextLink> : null}
       </div>

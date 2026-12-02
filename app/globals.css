@@ -14,7 +14,7 @@
   --line-soft: rgba(255, 255, 255, 0.07);
   --text: #eaf3ea;
   --muted: #9aab9f;
-  --muted-2: #748278;
+  --muted-2: #7f8c84;
   --accent: #d0fb67;
   --accent-2: #56d68b;
   --accent-3: #d8c48b;
@@ -282,5 +282,24 @@ html {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     --glass-tint: #0b130e;
+  }
+}
+
+/* ── Accessibility baselines ──────────────────────────────────────────
+   Every interactive element shows where keyboard focus is (WCAG 2.4.7 / 2.4.11).
+   :where() has zero specificity, so components with their own focus style keep it. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+/* People who turn on "Reduce motion" get no animations or transitions anywhere (WCAG 2.3.3). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

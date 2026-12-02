@@ -237,7 +237,7 @@ export function SiteNav() {
                     className="flex min-h-14 items-center justify-between py-3 font-display text-[1.9rem] leading-none tracking-[-0.02em] text-[#f1f5ef] focus-visible:outline-none focus-visible:text-[var(--accent)]"
                   >
                     {item.label}
-                    <ArrowRight className="size-5 text-[#4c5951]" aria-hidden />
+                    <ArrowRight className="size-5 text-[#7f8c84]" aria-hidden />
                   </Link>
                 </motion.li>
               ))}
@@ -274,7 +274,7 @@ export function SiteNav() {
                   </Link>
                 </>
               )}
-              <p className="mt-3 flex items-center justify-center gap-2 text-[0.78rem] text-[#6f7d74]">
+              <p className="mt-3 flex items-center justify-center gap-2 text-[0.78rem] text-[#7f8c84]">
                 <span className="size-1.5 rounded-full bg-[var(--accent)]" aria-hidden />
                 Running on {ARC_LABEL}
               </p>

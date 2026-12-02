@@ -88,9 +88,9 @@ export default function AppOverviewPage() {
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block text-[0.86rem] font-medium text-[#eef3ee]">{label}</span>
-                      <span className="block truncate text-[0.76rem] text-[#7d8a82]">{sub}</span>
+                      <span className="block truncate text-[0.76rem] text-[#7f8c84]">{sub}</span>
                     </span>
-                    <ArrowRight className="size-4 text-[#4c5951] transition group-hover:translate-x-0.5 group-hover:text-[#9aab9f]" />
+                    <ArrowRight className="size-4 text-[#7f8c84] transition group-hover:translate-x-0.5 group-hover:text-[#9aab9f]" />
                   </Link>
                 </li>
               ))}
@@ -109,12 +109,12 @@ export default function AppOverviewPage() {
                 <Icon className="size-[18px] text-[var(--accent)]" strokeWidth={1.75} />
               </span>
               <span className="min-w-0">
-                <span className="num block text-[0.66rem] text-[#5f6d64]">0{i + 1}</span>
+                <span className="num block text-[0.66rem] text-[#7f8c84]">0{i + 1}</span>
                 <span className="block text-[0.88rem] font-medium text-[#eef3ee]">{title}</span>
-                <span className="block text-[0.76rem] text-[#7d8a82]">{detail}</span>
+                <span className="block text-[0.76rem] text-[#7f8c84]">{detail}</span>
               </span>
               {i < flow.length - 1 ? (
-                <ArrowRight className="absolute -right-[13px] top-1/2 z-10 hidden size-4 -translate-y-1/2 rounded-full bg-[#0a120d] text-[#4c5951] lg:block" />
+                <ArrowRight className="absolute -right-[13px] top-1/2 z-10 hidden size-4 -translate-y-1/2 rounded-full bg-[#0a120d] text-[#7f8c84] lg:block" />
               ) : null}
             </li>
           ))}

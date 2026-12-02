@@ -44,7 +44,7 @@ export function ReleaseQueue() {
       ) : items.length === 0 ? (
         <div className="flex items-center gap-3 rounded-[14px] border border-dashed border-white/[0.09] px-4 py-4">
           <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.03]">
-            <ShieldCheck className="size-4 text-[#6f7d74]" strokeWidth={1.75} />
+            <ShieldCheck className="size-4 text-[#7f8c84]" strokeWidth={1.75} />
           </span>
           <p className="text-[0.82rem] leading-5 text-[#8d9a92]">
             Nothing to release. Funded milestones appear here the moment a client locks USDC.
@@ -62,7 +62,7 @@ export function ReleaseQueue() {
                 >
                   <span className="min-w-0">
                     <span className="block truncate text-[0.86rem] font-medium text-[#eef3ee]">{item.title}</span>
-                    <span className="block truncate text-[0.76rem] text-[#7d8a82]">
+                    <span className="block truncate text-[0.76rem] text-[#7f8c84]">
                       {item.client_name} · {milestoneCount} milestone{milestoneCount !== 1 ? "s" : ""}
                     </span>
                   </span>

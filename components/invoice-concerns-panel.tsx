@@ -76,7 +76,7 @@ export function InvoiceConcernsPanel({ invoiceId, milestoneTitles }: { invoiceId
                   <Mail className="size-3.5" aria-hidden /> Reply to {r.reply_email}
                 </a>
               ) : (
-                <span className="text-[0.8rem] text-[#7d8a82]">No reply email left.</span>
+                <span className="text-[0.8rem] text-[#7f8c84]">No reply email left.</span>
               )}
               {r.resolved_at ? (
                 <span className="ml-auto inline-flex items-center gap-1 text-[0.8rem] text-[#8fe3a8]">

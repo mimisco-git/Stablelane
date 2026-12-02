@@ -95,7 +95,7 @@ export function Hero() {
                 <dd className="num text-[1.2rem] font-medium tracking-[-0.02em] text-[#eef3ec]">
                   {s.v}
                 </dd>
-                <dd aria-hidden="true" className="mt-1 text-[0.72rem] text-[#7d8a82]">
+                <dd aria-hidden="true" className="mt-1 text-[0.72rem] text-[#7f8c84]">
                   {s.l}
                 </dd>
               </div>
@@ -111,7 +111,7 @@ export function Hero() {
       {/* Built-with strip */}
       <div className="border-y border-white/[0.06] bg-[rgba(4,9,6,0.55)]">
         <div className="mx-auto flex w-[min(calc(100%-40px),1200px)] flex-col items-center gap-5 py-7 md:flex-row md:justify-between">
-          <span className="text-[0.7rem] uppercase tracking-[0.18em] text-[#66726b]">Built on Circle infrastructure</span>
+          <span className="text-[0.7rem] uppercase tracking-[0.18em] text-[#7f8c84]">Built on Circle infrastructure</span>
           <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
             {["Arc", "USDC", "CCTP V2", "EURC", "USYC", "Gateway"].map((name) => (
               <li key={name} className="font-[family-name:var(--font-mono)] text-[0.88rem] tracking-[0.04em] text-[#8b978f]">
@@ -123,7 +123,7 @@ export function Hero() {
                 href={ARC.explorerUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="hit-area inline-flex items-center gap-1 text-[0.78rem] text-[#66726b] transition-colors hover:text-[#d0fb67]"
+                className="hit-area inline-flex items-center gap-1 text-[0.78rem] text-[#7f8c84] transition-colors hover:text-[#d0fb67]"
               >
                 Arcscan <ArrowUpRight className="size-3" />
               </a>

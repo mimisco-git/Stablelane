@@ -105,7 +105,7 @@ function Sidebar({ onNavigate, hideBrand = false }: { onNavigate?: () => void; h
       <nav className="app-nav-scroll flex-1 overflow-y-auto px-3 pb-4" data-lenis-prevent>
         {appNav.map((group) => (
           <div key={group.label} className="mt-3.5 first:mt-1">
-            <div className="mb-1.5 px-2.5 text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-[#5f6d64]">
+            <div className="mb-1.5 px-2.5 text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-[#7f8c84]">
               {group.label}
             </div>
             <ul className="grid gap-0.5">
@@ -129,7 +129,7 @@ function Sidebar({ onNavigate, hideBrand = false }: { onNavigate?: () => void; h
                         <span className="absolute -left-3 top-[7px] h-5 w-[3px] rounded-r-full bg-[var(--accent)]" />
                       ) : null}
                       <Icon
-                        className={cn("size-[17px] shrink-0", active ? "text-[var(--accent)]" : "text-[#6f7d74]")}
+                        className={cn("size-[17px] shrink-0", active ? "text-[var(--accent)]" : "text-[#7f8c84]")}
                         strokeWidth={1.75}
                       />
                       {item.label}
@@ -156,7 +156,7 @@ function Sidebar({ onNavigate, hideBrand = false }: { onNavigate?: () => void; h
             <div className="truncate text-[0.8rem] font-medium text-[#e4ebe4]">
               {ready ? identity || "Preview workspace" : " "}
             </div>
-            <div className="text-[0.7rem] text-[#6f7d74]">{identity ? "Signed in" : "Not signed in"}</div>
+            <div className="text-[0.7rem] text-[#7f8c84]">{identity ? "Signed in" : "Not signed in"}</div>
           </div>
           {email ? (
             <button
@@ -164,7 +164,7 @@ function Sidebar({ onNavigate, hideBrand = false }: { onNavigate?: () => void; h
               onClick={signOut}
               title="Sign out"
               aria-label="Sign out"
-              className="flex size-8 items-center justify-center rounded-[10px] text-[#6f7d74] transition hover:bg-white/5 hover:text-[#e4ebe4]"
+              className="flex size-8 items-center justify-center rounded-[10px] text-[#7f8c84] transition hover:bg-white/5 hover:text-[#e4ebe4]"
             >
               <LogOut className="size-4" />
             </button>
@@ -173,7 +173,7 @@ function Sidebar({ onNavigate, hideBrand = false }: { onNavigate?: () => void; h
               href="/auth"
               title="Sign in"
               aria-label="Sign in"
-              className="flex size-8 items-center justify-center rounded-[10px] text-[#6f7d74] transition hover:bg-white/5 hover:text-[#e4ebe4]"
+              className="flex size-8 items-center justify-center rounded-[10px] text-[#7f8c84] transition hover:bg-white/5 hover:text-[#e4ebe4]"
             >
               <LogIn className="size-4" />
             </Link>
@@ -195,10 +195,10 @@ function Topbar() {
       <div className="flex h-16 items-center gap-3 px-4 short:h-12 sm:px-6 lg:px-8">
 
         <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1.5 text-[0.86rem]">
-          <span className="hidden text-[#6f7d74] sm:inline">Workspace</span>
+          <span className="hidden text-[#7f8c84] sm:inline">Workspace</span>
           {crumbs.map((c, i) => (
             <span key={c + i} className="flex min-w-0 items-center gap-1.5">
-              <ChevronRight className={cn("size-3.5 shrink-0 text-[#4c5951]", i === 0 && "hidden sm:block")} />
+              <ChevronRight className={cn("size-3.5 shrink-0 text-[#7f8c84]", i === 0 && "hidden sm:block")} />
               <span className={cn("truncate", i === crumbs.length - 1 ? "font-medium text-[#eaf1ea]" : "text-[#8d9a92]")}>
                 {c}
               </span>

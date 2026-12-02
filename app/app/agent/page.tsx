@@ -224,6 +224,8 @@ export default function AgentPage() {
                   className="flex-1 resize-none rounded-[16px] border border-white/8 bg-white/4 px-4 py-3 text-[0.88rem] text-[var(--text)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--accent)]/30 transition"
                 />
                 <button
+                  type="button"
+                  aria-label="Send message"
                   onClick={() => sendMessage()}
                   disabled={!input.trim() || loading}
                   className="shrink-0 h-11 w-11 rounded-[14px] bg-[var(--accent)] flex items-center justify-center text-[#08100b] font-bold transition hover:-translate-y-px disabled:opacity-40"

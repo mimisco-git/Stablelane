@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
@@ -18,7 +19,7 @@ import { EscrowReview, type EscrowProgress } from "@/components/client/escrow-re
 
 type Stage = { label: string; detail: string; done: boolean; current: boolean };
 
-function stagesFor(invoice: RemoteInvoiceDraftRow, chain: EscrowProgress | null): Stage[] {
+function stagesFor(invoice: RemoteInvoiceDraftRow, chain: EscrowProgress | null, t: (k: string) => string): Stage[] {
   const status = invoice.status;
   const escrow = invoice.escrow_status;
   // The chain is the source of truth once an escrow exists; the database can lag behind releases.
@@ -26,15 +27,17 @@ function stagesFor(invoice: RemoteInvoiceDraftRow, chain: EscrowProgress | null)
   const settled = chain ? chain.total > 0 && chain.released === chain.total : status === "Completed" || escrow === "released";
 
   return [
-    { label: "Invoice sent", detail: "The payment link was shared with the client.", done: true, current: false },
-    { label: "Awaiting payment", detail: "The client reviews the invoice and pays from their wallet.", done: funded, current: !funded },
-    { label: "Funds in escrow", detail: "Payment is held in an escrow contract on Arc.", done: funded, current: false },
-    { label: "Milestones released", detail: "Each milestone is released once approved, or after its 7-day dispute window.", done: settled, current: funded && !settled },
-    { label: "Settled", detail: "Every milestone has been paid out.", done: settled, current: false },
+    { label: t("stages.sent"), detail: t("stages.sentDetail"), done: true, current: false },
+    { label: t("stages.awaiting"), detail: t("stages.awaitingDetail"), done: funded, current: !funded },
+    { label: t("stages.funded"), detail: t("stages.fundedDetail"), done: funded, current: false },
+    { label: t("stages.releasing"), detail: t("stages.releasingDetail"), done: settled, current: funded && !settled },
+    { label: t("stages.settled"), detail: t("stages.settledDetail"), done: settled, current: false },
   ];
 }
 
 export function InvoiceStatusView({ invoiceId }: { invoiceId: string }) {
+  const t = useTranslations("client.invoice");
+  const tp = useTranslations("client.pay");
   const [invoice, setInvoice] = useState<RemoteInvoiceDraftRow | null>(null);
   const [loading, setLoading] = useState(true);
   const [chain, setChain] = useState<EscrowProgress | null>(null);
@@ -52,7 +55,7 @@ export function InvoiceStatusView({ invoiceId }: { invoiceId: string }) {
   if (loading) {
     return (
       <ClientPageShell>
-        <StatePanel tone="loading" title="Loading invoice" detail="Fetching the latest status." />
+        <StatePanel tone="loading" title={t("loadingTitle")} detail={t("loadingDetail")} />
       </ClientPageShell>
     );
   }
@@ -62,14 +65,14 @@ export function InvoiceStatusView({ invoiceId }: { invoiceId: string }) {
       <ClientPageShell>
         <StatePanel
           tone="empty"
-          title="We couldn't find this invoice"
-          detail="The link may be incomplete or the invoice was withdrawn. Ask the sender for a fresh link."
+          title={t("notFoundTitle")}
+          detail={t("notFoundDetail")}
         />
       </ClientPageShell>
     );
   }
 
-  const stages = stagesFor(invoice, chain);
+  const stages = stagesFor(invoice, chain, t);
   const doneCount = stages.filter((s) => s.done).length;
   const paid = invoice.status === "In escrow" || invoice.status === "Completed";
 
@@ -95,9 +98,9 @@ export function InvoiceStatusView({ invoiceId }: { invoiceId: string }) {
         <div className="grid gap-5 lg:sticky lg:top-6">
           <Card className="p-6">
             <div className="flex items-baseline justify-between gap-3">
-              <Eyebrow>Progress</Eyebrow>
+              <Eyebrow>{t("progress")}</Eyebrow>
               <span className="num text-[0.78rem] text-[#8d9a92]">
-                {doneCount} of {stages.length}
+                {t("progressCount", { done: doneCount, total: stages.length })}
               </span>
             </div>
             <div className="mt-3 h-1 overflow-hidden rounded-full bg-white/[0.06]" aria-hidden>
@@ -116,7 +119,7 @@ export function InvoiceStatusView({ invoiceId }: { invoiceId: string }) {
                         ? "border-transparent bg-[var(--accent)] text-[#08100b]"
                         : s.current
                           ? "border-[rgba(208,251,103,.5)] bg-[#0c1610] text-[var(--accent)]"
-                          : "border-white/[0.1] bg-[#0c1610] text-[#6f7d74]")
+                          : "border-white/[0.1] bg-[#0c1610] text-[#7f8c84]")
                     }
                     aria-hidden
                   >
@@ -127,12 +130,12 @@ export function InvoiceStatusView({ invoiceId }: { invoiceId: string }) {
                       {s.label}
                       {s.current ? (
                         <span className="rounded-full bg-[rgba(208,251,103,.1)] px-2 py-0.5 text-[0.66rem] font-semibold uppercase tracking-[0.1em] text-[var(--accent)]">
-                          Now
+                          {t("now")}
                         </span>
                       ) : null}
-                      <span className="sr-only">{s.done ? "(done)" : s.current ? "(current step)" : ""}</span>
+                      <span className="sr-only">{s.done ? t("stepDone") : s.current ? t("stepCurrent") : ""}</span>
                     </div>
-                    <p className="mt-0.5 text-[0.8rem] leading-5 text-[#7d8a82]">{s.detail}</p>
+                    <p className="mt-0.5 text-[0.8rem] leading-5 text-[#7f8c84]">{s.detail}</p>
                   </div>
                 </li>
               ))}
@@ -143,7 +146,7 @@ export function InvoiceStatusView({ invoiceId }: { invoiceId: string }) {
                 href={`/pay/${invoiceId}`}
                 className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-[14px] bg-[var(--accent)] px-5 text-[0.95rem] font-semibold text-[#08100b] shadow-[0_8px_30px_rgba(208,251,103,.18)] transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(208,251,103,.6)]"
               >
-                Pay {formatMoney(invoice.amount || 0)} {invoice.currency || "USDC"}
+                {tp("payAmount", { amount: formatMoney(invoice.amount || 0), currency: invoice.currency || "USDC" })}
               </Link>
             ) : null}
           </Card>

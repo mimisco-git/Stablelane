@@ -44,7 +44,7 @@ function Tile({
           <span className={cn("rounded-full px-2.5 py-1 text-[0.66rem] font-semibold uppercase tracking-[0.1em]", tagStyle[tag])}>
             {tag}
           </span>
-          <ArrowUpRight className="size-4 text-[#66726b] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#d0fb67]" />
+          <ArrowUpRight className="size-4 text-[#7f8c84] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#d0fb67]" />
         </div>
         <h3 className="mt-6 text-[1.3rem] font-semibold tracking-[-0.02em] text-[#eef3ec]">{name}</h3>
         <p className="mt-2 max-w-[28rem] text-[0.9rem] leading-[1.7] text-[#8b978f]">{text}</p>
@@ -71,7 +71,7 @@ const statusStyle: Record<string, string> = {
 function InvoiceTable() {
   return (
     <div className="mx-7 rounded-t-[18px] border border-b-0 border-white/[0.07] bg-[rgba(6,12,8,0.7)] sm:mx-8">
-      <div className="grid grid-cols-[1fr_auto] gap-4 border-b border-white/[0.06] px-5 py-3 text-[0.66rem] uppercase tracking-[0.14em] text-[#66726b] sm:grid-cols-[auto_1fr_auto_auto]">
+      <div className="grid grid-cols-[1fr_auto] gap-4 border-b border-white/[0.06] px-5 py-3 text-[0.66rem] uppercase tracking-[0.14em] text-[#7f8c84] sm:grid-cols-[auto_1fr_auto_auto]">
         <span className="hidden sm:block">Invoice</span>
         <span>Client</span>
         <span className="hidden text-right sm:block">USDC</span>
@@ -82,7 +82,7 @@ function InvoiceTable() {
           key={inv.id}
           className="grid grid-cols-[1fr_auto] items-center gap-4 border-b border-white/[0.04] px-5 py-3.5 last:border-0 sm:grid-cols-[auto_1fr_auto_auto]"
         >
-          <span className={cn(mono, "hidden text-[0.74rem] text-[#7d8a82] sm:block")}>{inv.id}</span>
+          <span className={cn(mono, "hidden text-[0.74rem] text-[#7f8c84] sm:block")}>{inv.id}</span>
           <span className="truncate text-[0.84rem] text-[#dfe7dd]">{inv.client}</span>
           <span className={cn(mono, "hidden text-right text-[0.84rem] text-[#dfe7dd] sm:block")}>{inv.amount}</span>
           <span className={cn("text-right text-[0.76rem] font-medium", statusStyle[inv.status])}>{inv.status}</span>
@@ -155,7 +155,7 @@ function TreasuryMini() {
     <div className="mx-7 rounded-t-[18px] border border-b-0 border-white/[0.07] bg-[rgba(6,12,8,0.7)] p-5 sm:mx-8">
       <div className="flex items-end justify-between">
         <div>
-          <div className="text-[0.68rem] uppercase tracking-[0.14em] text-[#66726b]">Total balance</div>
+          <div className="text-[0.68rem] uppercase tracking-[0.14em] text-[#7f8c84]">Total balance</div>
           <div className={cn(mono, "mt-1 text-[1.6rem] font-medium tracking-[-0.03em] text-[#f3f7f1]")}>$78,070.55</div>
         </div>
         <svg viewBox="0 0 140 44" className="h-11 w-[140px]" aria-hidden="true">
@@ -174,7 +174,7 @@ function TreasuryMini() {
           <div key={b.token} className="bg-[rgba(8,14,10,0.95)] px-4 py-3">
             <div className={cn(mono, "text-[0.72rem] text-[#d0fb67]")}>{b.token}</div>
             <div className={cn(mono, "mt-1 text-[0.92rem] text-[#eef3ec]")}>{b.amount}</div>
-            <div className="text-[0.68rem] text-[#6f7b74]">{b.note}</div>
+            <div className="text-[0.68rem] text-[#7f8c84]">{b.note}</div>
           </div>
         ))}
       </div>
