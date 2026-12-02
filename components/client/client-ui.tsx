@@ -1,3 +1,4 @@
+import { ARC_LABEL } from "@/lib/arc-network";
 import { BrandLockup } from "@/components/brand";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -41,12 +42,12 @@ export function ClientPageShell({ children, wide = false }: { children: ReactNod
           </Link>
           <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 text-[0.75rem] text-[#a9b8ad]">
             <span className="size-1.5 rounded-full bg-[#56d68b]" aria-hidden />
-            Arc testnet
+            {ARC_LABEL}
           </span>
         </header>
         <div>{children}</div>
         <footer className="mt-12 text-center text-[0.75rem] text-[#6f7d74]">
-          Payments settle in USDC or EURC on Arc testnet through escrow contracts.{" "}
+          Payments settle in USDC or EURC on {ARC_LABEL} through escrow contracts.{" "}
           <Link href="/privacy" className="hit-area underline-offset-2 hover:text-[#a9b8ad] hover:underline">
             Privacy
           </Link>

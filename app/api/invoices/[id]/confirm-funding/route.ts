@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { isAddress, isHash, parseUnits, getAddress, type Hash } from "viem";
 import { arcClient, ESCROW_FACTORY } from "@/lib/server/arc";
+import { ARC } from "@/lib/arc-network";
 import { FACTORY_ABI, ESCROW_ABI } from "@/lib/escrow-abi";
 import { getSupabaseAdmin } from "@/lib/server/supabase-admin";
 import { clientFundedEmail, ownerFundedEmail, sendEmail } from "@/lib/server/email";
@@ -11,12 +12,9 @@ import { clientFundedEmail, ownerFundedEmail, sendEmail } from "@/lib/server/ema
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 const FACTORY = ESCROW_FACTORY;
-const TOKENS: Record<string, string> = {
-  USDC: process.env.NEXT_PUBLIC_ARC_TESTNET_USDC || "0x3600000000000000000000000000000000000000",
-  EURC: process.env.NEXT_PUBLIC_ARC_TESTNET_EURC || "0x89B50855Aa3bE2F677cD6303Cec089B5F319D72a",
-};
+const TOKENS: Record<string, string> = { USDC: ARC.usdc, EURC: ARC.eurc };
 // Escrows normally pay the freelancer directly (router = 0x0). A router is accepted only when split payouts are enabled.
-const ALLOWED_ROUTER = process.env.NEXT_PUBLIC_ENABLE_SPLIT_ROUTER === "true" ? process.env.NEXT_PUBLIC_TESTNET_ESCROW_ROUTER_ADDRESS || "" : "";
+const ALLOWED_ROUTER = process.env.NEXT_PUBLIC_ENABLE_SPLIT_ROUTER === "true" ? ARC.escrowRouter : "";
 const ZERO = "0x0000000000000000000000000000000000000000";
 
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {

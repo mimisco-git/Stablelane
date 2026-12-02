@@ -1,4 +1,5 @@
 "use client";
+import { ARC_LABEL } from "@/lib/arc-network";
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -188,7 +189,7 @@ export function EscrowWorkbench({
             </div>
             <h2 className="text-base font-bold tracking-normal">Contract-ready escrow center</h2>
             <p className="mt-1 max-w-2xl text-[0.84rem] leading-6 text-[var(--muted)]">
-              This is the first Arc testnet escrow workbench for the invoice. It tracks the lifecycle, keeps explorer links visible, and prepares the UI for real contract wiring.
+              This is the first {ARC_LABEL} escrow workbench for the invoice. It tracks the lifecycle, keeps explorer links visible, and prepares the UI for real contract wiring.
             </p>
           </div>
           <StatusPill label={labelFor(effectiveStatus)} tone={statusTone(effectiveStatus)} />

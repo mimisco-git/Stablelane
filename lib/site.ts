@@ -1,17 +1,16 @@
+import { ARC } from "@/lib/arc-network";
 export const siteConfig = {
   name: "Stablelane",
   description:
     "Stablecoin revenue OS for freelancers, agencies, and remote teams.",
   waitlistEmail:
     process.env.NEXT_PUBLIC_WAITLIST_EMAIL || "you@example.com",
-  appMode: process.env.NEXT_PUBLIC_APP_MODE || "testnet",
+  appMode: ARC.key,
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   arc: {
-    rpcUrl:
-      process.env.NEXT_PUBLIC_ARC_RPC_URL || "https://rpc.testnet.arc.io",
-    chainId: Number(process.env.NEXT_PUBLIC_ARC_CHAIN_ID || 5042002),
-    explorerUrl:
-      process.env.NEXT_PUBLIC_ARC_EXPLORER_URL || "https://explorer.testnet.arc.io",
+    rpcUrl: ARC.rpcUrl,
+    chainId: ARC.chainId,
+    explorerUrl: ARC.explorerUrl,
     gasToken: process.env.NEXT_PUBLIC_ARC_GAS_TOKEN || "USDC",
   },
   supabase: {

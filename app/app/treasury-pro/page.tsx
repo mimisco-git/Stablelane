@@ -1,25 +1,23 @@
 "use client";
+import { ARC, ARC_LABEL } from "@/lib/arc-network";
+import { arcChain } from "@/lib/escrow-client";
 
 import { DashboardShell } from "@/components/dashboard-shell";
 import { useState, useEffect } from "react";
 import { fetchDashboardStatsDetailed } from "@/lib/supabase-data";
 import { createPublicClient, http } from "viem";
 
-const ARC_RPC = "https://rpc.testnet.arc.io";
-const USDC_ADDRESS = "0x3600000000000000000000000000000000000000" as `0x${string}`;
-const EURC_ADDRESS = "0x89B50855Aa3bE2F677cD6303Cec089B5F319D72a" as `0x${string}`;
-const USYC_ADDRESS = "0xe9185F0c5F296Ed1797AaE4238D26CCaBEadb86C" as `0x${string}`;
+const ARC_RPC = ARC.rpcUrl;
+const USDC_ADDRESS = ARC.usdc as `0x${string}`;
+const EURC_ADDRESS = (ARC.eurc || ARC.usdc) as `0x${string}`;
+// USYC testnet address; set NEXT_PUBLIC_ARC_USYC for mainnet.
+const USYC_ADDRESS = (process.env.NEXT_PUBLIC_ARC_USYC || "0xe9185F0c5F296Ed1797AaE4238D26CCaBEadb86C") as `0x${string}`;
 
 const ERC20_ABI = [
   { name: "balanceOf", type: "function", inputs: [{ name: "owner", type: "address" }], outputs: [{ name: "", type: "uint256" }], stateMutability: "view" },
 ] as const;
 
-const arcTestnet = {
-  id: 5042002, name: "Arc Testnet", network: "arc-testnet",
-  nativeCurrency: { name: "USDC", symbol: "USDC", decimals: 6 },
-  rpcUrls: { default: { http: [ARC_RPC] }, public: { http: [ARC_RPC] } },
-  blockExplorers: { default: { name: "ArcScan", url: "https://explorer.testnet.arc.io" } },
-} as const;
+const arcTestnet = arcChain;
 
 type TreasuryTab = "overview" | "yield" | "multichain" | "approvals";
 
@@ -102,7 +100,7 @@ export default function TreasuryProPage() {
 
   return (
     <DashboardShell
-      badge="Arc testnet"
+      badge={`${ARC_LABEL}`}
       title="Treasury"
       description="Live USDC, EURC, and USYC balances. Earn yield on idle funds. Bridge from any chain via CCTP."
       actions={<button type="button" onClick={loadData} className="inline-flex h-10 items-center gap-2 rounded-[12px] border border-white/[0.08] bg-white/[0.03] px-4 text-[0.86rem] font-semibold text-[#e4ebe4] transition hover:border-white/[0.14] hover:bg-white/[0.06]">Refresh</button>}
@@ -131,7 +129,7 @@ export default function TreasuryProPage() {
         {tab === "overview" && (
           <div className="grid gap-5 lg:grid-cols-[1fr_360px]">
             <div className="rounded-[24px] border border-[var(--line)] bg-[var(--surface)] p-6">
-              <h3 className="mb-4 text-base font-bold">Token balances on Arc Testnet</h3>
+              <h3 className="mb-4 text-base font-bold">Token balances on {ARC_LABEL}</h3>
               {data.walletAddress ? (
                 <p className="mb-4 text-[0.78rem] text-[var(--muted)]">Wallet: <span className="font-mono text-[var(--text)]">{data.walletAddress.slice(0,16)}...{data.walletAddress.slice(-6)}</span></p>
               ) : (
@@ -153,7 +151,7 @@ export default function TreasuryProPage() {
                     </div>
                     <div className="text-right">
                       <div className="font-bold">{tok.balance}</div>
-                      <a href={`https://explorer.testnet.arc.io/token/${tok.address}`} target="_blank" rel="noopener noreferrer" className="hit-area text-[0.72rem] text-[var(--muted)] hover:text-[var(--accent)] transition">Arcscan ↗</a>
+                      <a href={`${ARC.explorerUrl}/token/${tok.address}`} target="_blank" rel="noopener noreferrer" className="hit-area text-[0.72rem] text-[var(--muted)] hover:text-[var(--accent)] transition">Arcscan ↗</a>
                     </div>
                   </div>
                 ))}
@@ -278,7 +276,9 @@ export default function TreasuryProPage() {
             </div>
             <div className="mt-4 flex gap-3">
               <a href="https://developers.circle.com/stablecoins/cctp-getting-started" target="_blank" rel="noreferrer" className="rounded-[14px] bg-[var(--accent)] px-5 py-3 text-[0.88rem] font-bold text-[#08100b] transition hover:-translate-y-px">CCTP docs ↗</a>
-              <a href="https://faucet.circle.com" target="_blank" rel="noreferrer" className="surface-inset px-5 py-3 text-[0.88rem] font-semibold text-[var(--text)] transition hover:bg-white/6">Get testnet USDC</a>
+              {ARC.faucetUrl ? (
+                <a href={ARC.faucetUrl} target="_blank" rel="noopener noreferrer" className="surface-inset px-5 py-3 text-[0.88rem] font-semibold text-[var(--text)] transition hover:bg-white/6">Get testnet USDC</a>
+              ) : null}
             </div>
           </div>
         )}

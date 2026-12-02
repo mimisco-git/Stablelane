@@ -1,4 +1,5 @@
 "use client";
+import { ARC, ARC_LABEL } from "@/lib/arc-network";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -99,7 +100,7 @@ export function EscrowTransactionPanel({
         throw new Error(`${effectiveRole} cannot create escrow records.`);
       }
       if (!FACTORY_ADDRESS) {
-        throw new Error("Escrow factory address is not configured. Add NEXT_PUBLIC_TESTNET_ESCROW_FACTORY_ADDRESS to Vercel.");
+        throw new Error(`Payments aren't available on ${ARC.label} yet: the escrow factory address isn't configured.`);
       }
 
       const connectedAddress = await getActiveWalletAddress();
@@ -112,7 +113,7 @@ export function EscrowTransactionPanel({
       const amount = parseFloat(invoiceAmount || "0");
       if (!amount) throw new Error("Invoice amount is required.");
 
-      setMessage("Creating escrow on Arc testnet. Approve the transactions in your wallet...");
+      setMessage(`Creating escrow on ${ARC_LABEL}. Approve the transactions in your wallet...`);
 
       const { txHash, escrowAddress: newEscrowAddress } = await createOnChainEscrow({
         invoiceId,
@@ -133,17 +134,17 @@ export function EscrowTransactionPanel({
         },
         {
           eventType: "escrow_record_created",
-          detail: "On-chain escrow created on Arc testnet.",
+          detail: `On-chain escrow created on ${ARC_LABEL}.`,
           metadata: { environment, txHash, escrowAddress: newEscrowAddress },
         }
       );
       await createWorkspaceAuditEvent({
         event_type: "escrow_created_onchain",
-        title: "Escrow created on Arc testnet",
+        title: `Escrow created on ${ARC_LABEL}`,
         detail: `Escrow deployed for invoice ${invoiceId} at ${newEscrowAddress}.`,
         metadata: { invoiceId, escrowAddress: newEscrowAddress, txHash },
       });
-      setMessage(`Escrow created on Arc testnet. Address: ${newEscrowAddress.slice(0, 10)}...`);
+      setMessage(`Escrow created on ${ARC_LABEL}. Address: ${newEscrowAddress.slice(0, 10)}...`);
     } catch (error) {
       const detail = error instanceof Error ? error.message : "Escrow creation failed.";
       setMessage(detail);
@@ -162,7 +163,7 @@ export function EscrowTransactionPanel({
       const targetAddress = escrowAddress;
       if (!targetAddress) throw new Error("Create the escrow first before funding.");
 
-      setMessage("Funding escrow on Arc testnet. Approve the transactions in your wallet...");
+      setMessage(`Funding escrow on ${ARC_LABEL}. Approve the transactions in your wallet...`);
 
       const txHash = await fundOnChainEscrow(targetAddress);
 
@@ -262,14 +263,14 @@ export function EscrowTransactionPanel({
     setMessage("");
     try {
       if (!escrowAddress) throw new Error("No escrow found. Create and fund escrow first.");
-      setMessage(`Approving milestone ${index + 1} on Arc testnet. Confirm in your wallet...`);
+      setMessage(`Approving milestone ${index + 1} on ${ARC_LABEL}. Confirm in your wallet...`);
       const txHash = await approveOnChainMilestone(escrowAddress, index);
       await updateInvoiceWorkflowState(
         invoiceId,
         { escrow_status: "release_requested", release_tx_hash: txHash },
         {
           eventType: "escrow_milestone_released",
-          detail: `Milestone ${index + 1} approved and funds released on Arc testnet.`,
+          detail: `Milestone ${index + 1} approved and funds released on ${ARC_LABEL}.`,
           metadata: { environment, txHash, escrowAddress, milestoneIndex: index },
         }
       );
@@ -297,7 +298,7 @@ export function EscrowTransactionPanel({
       }
       if (!escrowAddress) throw new Error("No escrow found. Create and fund escrow first.");
 
-      setMessage("Approving milestone release on Arc testnet. Confirm in your wallet...");
+      setMessage(`Approving milestone release on ${ARC_LABEL}. Confirm in your wallet...`);
       const releaseTxHash = await approveOnChainMilestone(escrowAddress, 0);
 
       await updateInvoiceWorkflowState(
@@ -356,7 +357,7 @@ export function EscrowTransactionPanel({
       <div className="mb-4">
         <h2 className="mb-1 text-base font-bold tracking-normal">Escrow actions</h2>
         <p className="text-[0.84rem] leading-6 text-[var(--muted)]">
-          Create and fund a milestone escrow on Arc testnet. Release funds on-chain when work is approved.
+          Create and fund a milestone escrow on {ARC_LABEL}. Release funds on-chain when work is approved.
         </p>
       </div>
 
@@ -366,7 +367,7 @@ export function EscrowTransactionPanel({
           <div className="flex items-center justify-between gap-3">
             <span className="break-all font-mono text-[0.82rem] text-[var(--accent)]">{escrowAddress}</span>
             <Link
-              href={`https://explorer.testnet.arc.io/address/${escrowAddress}`}
+              href={`${ARC.explorerUrl}/address/${escrowAddress}`}
               target="_blank"
               rel="noopener noreferrer"
               className="shrink-0 text-[0.78rem] font-semibold text-[var(--accent)]"

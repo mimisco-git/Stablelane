@@ -1,4 +1,5 @@
 "use client";
+import { ARC_LABEL } from "@/lib/arc-network";
 
 import { ArcFaucetGuide } from "@/components/arc-faucet-guide";
 import { BrandLockup } from "@/components/brand";
@@ -303,14 +304,14 @@ export function OnboardingFlow() {
         Add your Arc wallet
       </h2>
       <p className="mb-2 text-[0.88rem] text-[var(--muted)]">
-        This wallet receives USDC when clients approve milestones on Arc testnet.
+        This wallet receives USDC when clients approve milestones on {ARC_LABEL}.
       </p>
 
       <ArcFaucetGuide walletAddress={walletAddress || undefined} />
 
       <div className="grid gap-4">
         <div>
-          <label className="mb-1.5 block text-[0.8rem] font-semibold text-[var(--muted)]">Wallet address (Arc testnet)</label>
+          <label className="mb-1.5 block text-[0.8rem] font-semibold text-[var(--muted)]">Wallet address ({ARC_LABEL})</label>
           <input
             autoFocus
             value={walletAddress}

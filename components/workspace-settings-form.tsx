@@ -1,4 +1,5 @@
 "use client";
+import { ARC_LABEL } from "@/lib/arc-network";
 
 import { useEffect, useState } from "react";
 import { ensureWorkspaceProfile, fetchWorkspaceProfile, saveWorkspaceProfile } from "@/lib/supabase-data";
@@ -126,7 +127,7 @@ export function WorkspaceSettingsForm() {
         </label>
 
         <label className="grid gap-2 text-[0.84rem] text-[var(--muted)]">
-          <span>Primary wallet address <span className="text-[0.78rem] text-[var(--muted-2)] font-normal">(Arc testnet)</span></span>
+          <span>Primary wallet address <span className="text-[0.78rem] text-[var(--muted-2)] font-normal">({ARC_LABEL})</span></span>
           <input
             value={form.wallet_address}
             onChange={(e) => setForm((prev) => ({ ...prev, wallet_address: e.target.value }))}

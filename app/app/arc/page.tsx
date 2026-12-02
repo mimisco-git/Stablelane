@@ -1,3 +1,4 @@
+import { ARC, ARC_LABEL } from "@/lib/arc-network";
 import { DashboardShell } from "@/components/dashboard-shell";
 import { ArcBalanceReader } from "@/components/arc-balance-reader";
 import { ContractPathPanel } from "@/components/contract-path-panel";
@@ -7,8 +8,8 @@ export default function ArcPage() {
     <DashboardShell
       currentPath="/app/arc"
       title="Arc"
-      description="Your Arc testnet balance, deployed contracts, and network details."
-      badge="Arc testnet"
+      description={`Your ${ARC_LABEL} balance, deployed contracts, and network details.`}
+      badge={`${ARC_LABEL}`}
     >
       <div className="grid gap-4">
 
@@ -21,8 +22,8 @@ export default function ArcPage() {
         {/* Network info */}
         <div className="grid gap-3 sm:grid-cols-3">
           {[
-            { label: "Chain ID", value: "5042002", note: "Arc testnet" },
-            { label: "RPC", value: "rpc.testnet.arc.io", note: "Public endpoint" },
+            { label: "Chain ID", value: String(ARC.chainId), note: ARC.chainName },
+            { label: "RPC", value: ARC.rpcUrl.replace(/^https?:\/\//, ""), note: "Public endpoint" },
             { label: "Gas token", value: "USDC", note: "6 decimals, ERC-20" },
           ].map((item) => (
             <div key={item.label} className="surface p-4">
@@ -38,8 +39,8 @@ export default function ArcPage() {
           <h2 className="mb-4 text-base font-bold tracking-normal">Arc resources</h2>
           <div className="grid gap-3 sm:grid-cols-2">
             {[
-              { label: "Arc Explorer", url: "https://explorer.testnet.arc.io", detail: "View transactions, contracts, and wallet activity" },
-              { label: "Circle Faucet", url: "https://faucet.circle.com", detail: "Get testnet USDC and EURC for testing" },
+              { label: "Arc Explorer", url: ARC.explorerUrl, detail: "View transactions, contracts, and wallet activity" },
+              ...(ARC.faucetUrl ? [{ label: "Circle Faucet", url: ARC.faucetUrl, detail: "Get testnet USDC and EURC for testing" }] : []),
               { label: "Arc Docs", url: "https://docs.arc.network", detail: "Developer documentation and contract addresses" },
               { label: "Arc Community", url: "https://arc.network/community", detail: "Discord, forum, and builder resources" },
             ].map((item) => (

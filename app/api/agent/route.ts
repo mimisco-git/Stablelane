@@ -1,3 +1,4 @@
+import { ARC } from "@/lib/arc-network";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import Anthropic from "@anthropic-ai/sdk";
@@ -379,7 +380,7 @@ export async function POST(req: NextRequest) {
 When a user asks you to do something, USE THE TOOLS to actually do it. Do not just describe what you would do.
 
 Rules:
-- All amounts are USDC on Arc Testnet (Chain ID 5042002)
+- All amounts are USDC on ${ARC.chainName} (chain ID ${ARC.chainId})
 - When creating invoices, generate a smart title from context if not given
 - Default milestones: split evenly if not specified, or use 50/50 if 2 milestones
 - Default due date: 30 days from today if not specified

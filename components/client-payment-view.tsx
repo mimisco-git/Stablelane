@@ -1,4 +1,5 @@
 "use client";
+import { ARC, ARC_LABEL, EURC_SUPPORTED, PAYMENTS_AVAILABLE } from "@/lib/arc-network";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -29,7 +30,7 @@ import {
 type Step = "loading" | "not_found" | "review" | "connecting" | "creating_escrow" | "funding" | "confirming" | "paid" | "error";
 
 const EXPLORER = arcTestnet.blockExplorers.default.url;
-const FAUCET = "https://faucet.circle.com";
+const FAUCET = ARC.faucetUrl;
 
 export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
   const [step, setStep] = useState<Step>("loading");
@@ -237,6 +238,19 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
               escrowAddress={escrowAddress || invoice.escrow_address || ""}
               txHash={txHash || invoice.funding_tx_hash || ""}
             />
+          ) : !PAYMENTS_AVAILABLE || (currency === "EURC" && !EURC_SUPPORTED) ? (
+            <Card className="p-6">
+              <Eyebrow>Pay this invoice</Eyebrow>
+              <div className="mt-2 flex items-baseline gap-2">
+                <span className="num text-[2rem] font-medium leading-none text-[#f1f5ef]">{formatMoney(amount)}</span>
+                <span className="num text-[0.85rem] text-[#8d9a92]">{currency}</span>
+              </div>
+              <p className="mt-3 text-[0.88rem] leading-6 text-[#c3cec6]">
+                {currency === "EURC" && PAYMENTS_AVAILABLE
+                  ? `EURC payments aren't open on ${ARC_LABEL} yet. Ask the sender to reissue this invoice in USDC.`
+                  : `Online payment for this invoice isn't open on ${ARC_LABEL} yet. The sender will let you know when it is.`}
+              </p>
+            </Card>
           ) : (
             <Card className="p-6">
               <Eyebrow>Pay this invoice</Eyebrow>
@@ -245,7 +259,7 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
                 <span className="num text-[0.85rem] text-[#8d9a92]">{currency}</span>
               </div>
               <p className="mt-2 text-[0.86rem] leading-6 text-[#8d9a92]">
-                Paid in {currency} on Arc testnet into an escrow contract. The sender requests each milestone as it's delivered. It's released when you approve it, or automatically if you don't dispute it within 7 days.
+                Paid in {currency} on {ARC_LABEL} into an escrow contract. The sender requests each milestone as it's delivered. It's released when you approve it, or automatically if you don't dispute it within 7 days.
               </p>
 
               <ol className="mt-5 grid gap-2.5" aria-label="Payment steps">
@@ -277,10 +291,16 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
                   <TriangleAlert className="mt-1 size-4 shrink-0 text-[#f5b37a]" aria-hidden />
                   <span>
                     You need {formatMoney(amount - (tokenBalance ?? 0))} more {currency} in this wallet.{" "}
-                    <a href={FAUCET} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#f5b37a] underline underline-offset-2">
-                      Get testnet {currency}
-                    </a>
-                    , then check again.
+                    {FAUCET ? (
+                      <>
+                        <a href={FAUCET} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#f5b37a] underline underline-offset-2">
+                          Get testnet {currency}
+                        </a>
+                        , then check again.
+                      </>
+                    ) : (
+                      "Add funds, then check again."
+                    )}
                   </span>
                 </div>
               ) : null}

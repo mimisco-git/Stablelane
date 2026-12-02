@@ -1,4 +1,5 @@
 "use client";
+import { ARC_LABEL } from "@/lib/arc-network";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -58,7 +59,7 @@ export function OnboardingChecklist() {
       {
         id: "wallet",
         title: "Add your wallet address",
-        detail: "Your Arc testnet wallet receives USDC when clients approve milestones.",
+        detail: `Your ${ARC_LABEL} wallet receives USDC when clients approve milestones.`,
         href: "/app/settings",
         cta: "Add wallet",
         done: hasWallet,

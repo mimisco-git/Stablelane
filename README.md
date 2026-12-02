@@ -117,3 +117,9 @@ The build requires Google Fonts access during build. Vercel handles this automat
 ```bash
 npm run typecheck
 ```
+
+## Network
+
+The Arc network is one setting: `NEXT_PUBLIC_ARC_NETWORK` = `testnet` (default) or `mainnet`.
+All chain, RPC, explorer, token and contract details come from `lib/arc-network.ts`.
+Before switching to mainnet, work through [docs/MAINNET_LAUNCH.md](docs/MAINNET_LAUNCH.md).
