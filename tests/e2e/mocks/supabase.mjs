@@ -13,6 +13,8 @@ const initialInvoice = {
 };
 let invoice = structuredClone(initialInvoice);
 let concerns = [];
+let authCalls = []; // sign-in, sign-up, magic-link and reset requests, for the auth page tests
+export const GOOD_PASSWORD = "correct-horse-9";
 const publicFields = ({ owner_id, ...rest }) => rest;
 
 const send = (res, status, body, headers = {}) => {
@@ -47,9 +49,19 @@ http.createServer((req, res) => {
       return send(res, 200, [], { "Content-Range": `*/${concerns.length}` });
     }
     if (url.pathname.startsWith("/auth/v1/admin/users/")) return send(res, 200, { id: OWNER_ID, email: "owner@example.com" });
+    // Auth: password sign-in succeeds only with GOOD_PASSWORD; sign-up needs email confirmation.
+    const user = (email) => ({ id: OWNER_ID, aud: "authenticated", role: "authenticated", email, identities: [{ id: "1" }], app_metadata: { provider: "email" }, user_metadata: {}, created_at: "2026-11-01T00:00:00Z" });
+    if (url.pathname === "/auth/v1/token" && url.searchParams.get("grant_type") === "password") {
+      authCalls.push({ kind: "password", email: body.email });
+      if (body.password !== GOOD_PASSWORD) return send(res, 400, { code: 400, error_code: "invalid_credentials", msg: "Invalid login credentials" });
+      return send(res, 200, { access_token: "e2e-token", token_type: "bearer", expires_in: 3600, expires_at: Math.floor(Date.now() / 1000) + 3600, refresh_token: "e2e-refresh", user: user(body.email) });
+    }
+    if (url.pathname === "/auth/v1/signup") { authCalls.push({ kind: "signup", email: body.email }); return send(res, 200, user(body.email)); }
+    if (url.pathname === "/auth/v1/otp") { authCalls.push({ kind: "magic", email: body.email }); return send(res, 200, {}); }
+    if (url.pathname === "/auth/v1/recover") { authCalls.push({ kind: "reset", email: body.email, redirect: url.searchParams.get("redirect_to") }); return send(res, 200, {}); }
     if (url.pathname.startsWith("/auth/v1/")) return send(res, 200, { user: null, session: null });
-    if (url.pathname === "/__test/state") return send(res, 200, { invoice, concerns });
-    if (url.pathname === "/__test/reset") { invoice = structuredClone(initialInvoice); concerns = []; return send(res, 200, { ok: true }); }
+    if (url.pathname === "/__test/state") return send(res, 200, { invoice, concerns, authCalls });
+    if (url.pathname === "/__test/reset") { invoice = structuredClone(initialInvoice); concerns = []; authCalls = []; return send(res, 200, { ok: true }); }
     return send(res, 200, []);
   });
 }).listen(SUPABASE_PORT, "127.0.0.1", () => console.log(`supabase stand-in on ${SUPABASE_PORT}`));
