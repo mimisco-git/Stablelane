@@ -1,13 +1,13 @@
 import { cookies } from "next/headers";
+import { verify } from "@/lib/server/signed-cookie";
 
+/** The verified wallet for this browser, read from the signed session cookie. */
 export async function GET() {
   const cookieStore = await cookies();
-  const address = cookieStore.get("stablelane_wallet_verified")?.value || "";
-  const issuedAt = cookieStore.get("stablelane_wallet_verified_at")?.value || "";
-
+  const session = verify<{ address: string; verifiedAt: string }>(cookieStore.get("stablelane_wallet_session")?.value);
   return Response.json({
-    verified: Boolean(address),
-    address: address || null,
-    issuedAt: issuedAt || null,
+    verified: Boolean(session),
+    address: session?.address ?? null,
+    issuedAt: session?.verifiedAt ?? null,
   });
 }

@@ -5,3 +5,5 @@ out/
 .env*.local
 .env
 *.tsbuildinfo
+
+!.env.example
