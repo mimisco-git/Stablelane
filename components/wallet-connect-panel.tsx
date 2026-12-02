@@ -167,7 +167,7 @@ export function WalletConnectPanel() {
               tone={onExpectedNetwork && walletAddress ? "done" : "neutral"}
             />
           </div>
-          <p className="mt-1 max-w-2xl text-[0.82rem] leading-6 text-[#7d8a82]">
+          <p className="mt-1 max-w-2xl text-[0.82rem] leading-6 text-[#7f8c84]">
             Only needed for funding, escrow and release actions. You can work signed in with email and connect a wallet later.
           </p>
         </div>
@@ -175,19 +175,19 @@ export function WalletConnectPanel() {
 
       <dl className="grid overflow-hidden rounded-[14px] border border-white/[0.06] bg-white/[0.015] sm:grid-cols-3">
         <div className="px-4 py-3">
-          <dt className="text-[0.72rem] text-[#6f7d74]">Wallet</dt>
+          <dt className="text-[0.72rem] text-[#7f8c84]">Wallet</dt>
           <dd className="num mt-1 text-[0.86rem] text-[#eef3ee]">
             {walletAddress ? shortAddress(walletAddress) : installed ? "Not connected" : "No wallet found"}
           </dd>
         </div>
         <div className="border-t border-white/[0.06] px-4 py-3 sm:border-l sm:border-t-0">
-          <dt className="text-[0.72rem] text-[#6f7d74]">Chain</dt>
+          <dt className="text-[0.72rem] text-[#7f8c84]">Chain</dt>
           <dd className="num mt-1 text-[0.86rem] text-[#eef3ee]">
             {chainId ? chainId : network.mode === "preview" ? "Preview only" : "Unknown"}
           </dd>
         </div>
         <div className="border-t border-white/[0.06] px-4 py-3 sm:border-l sm:border-t-0">
-          <dt className="text-[0.72rem] text-[#6f7d74]">Explorer</dt>
+          <dt className="text-[0.72rem] text-[#7f8c84]">Explorer</dt>
           <dd className="mt-1 text-[0.86rem]">
             <Link href={network.explorerUrl || siteConfig.arc.explorerUrl} target="_blank" rel="noopener noreferrer" className="hit-area font-medium text-[var(--accent)] hover:underline">
               Open explorer ↗

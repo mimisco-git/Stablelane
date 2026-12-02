@@ -90,7 +90,7 @@ export function RecentInvoicesLive() {
 
   return (
     <div className="-mx-5">
-      <div className="hidden grid-cols-[minmax(0,1fr)_auto_120px] gap-4 border-y border-white/[0.05] bg-white/[0.015] px-5 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-[#5f6d64] md:grid">
+      <div className="hidden grid-cols-[minmax(0,1fr)_auto_120px] gap-4 border-y border-white/[0.05] bg-white/[0.015] px-5 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-[#7f8c84] md:grid">
         <span>Client</span>
         <span className="text-right">Amount</span>
         <span className="text-right">Status</span>
@@ -108,7 +108,7 @@ export function RecentInvoicesLive() {
                 </span>
                 <span className="min-w-0">
                   <span className="block truncate text-[0.88rem] font-medium text-[#eef3ee]">{invoice.client}</span>
-                  <span className="block truncate text-[0.78rem] text-[#7d8a82]">
+                  <span className="block truncate text-[0.78rem] text-[#7f8c84]">
                     {invoice.title}
                     {invoice.source === "browser" ? " · this browser" : ""}
                   </span>
@@ -116,7 +116,7 @@ export function RecentInvoicesLive() {
               </div>
               <span className="num text-right text-[0.88rem] text-[#eef3ee]">
                 {invoice.amount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                <span className="ml-1 text-[0.7rem] text-[#6f7d74]">{invoice.currency}</span>
+                <span className="ml-1 text-[0.7rem] text-[#7f8c84]">{invoice.currency}</span>
               </span>
               <span className="col-span-2 md:col-span-1 md:justify-self-end">
                 <StatusPill label={invoice.status} tone={toneFor(invoice.status)} />

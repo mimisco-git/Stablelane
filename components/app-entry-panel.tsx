@@ -115,7 +115,7 @@ export function AppEntryPanel() {
         </div>
       ) : null}
 
-      <p className="mt-8 text-[0.86rem] text-[#6f7d74]">
+      <p className="mt-8 text-[0.86rem] text-[#7f8c84]">
         Already have an account?{" "}
         <Link href="/auth" className="font-semibold text-[#e4ebe4] underline-offset-4 hover:underline">
           Sign in
@@ -161,7 +161,7 @@ function Choice({
         </span>
         <span className="mt-1 block text-[0.86rem] leading-6 text-[#8d9a92]">{detail}</span>
       </span>
-      <ArrowRight className="mt-3 size-4 shrink-0 text-[#4c5951] transition group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" aria-hidden />
+      <ArrowRight className="mt-3 size-4 shrink-0 text-[#7f8c84] transition group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" aria-hidden />
     </button>
   );
 }

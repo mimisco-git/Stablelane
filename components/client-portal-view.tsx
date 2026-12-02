@@ -130,7 +130,7 @@ export function ClientPortalView({ clientId }: { clientId: string }) {
                       <span className="truncate text-[0.95rem] text-[#e4ebe4]">{inv.title || "Invoice"}</span>
                       {invoiceStatusPill(inv.status)}
                     </div>
-                    <div className="mt-1 text-[0.8rem] text-[#7d8a82]">
+                    <div className="mt-1 text-[0.8rem] text-[#7f8c84]">
                       {due ? `Due ${due}` : `Issued ${formatDate(inv.created_at) ?? ""}`}
                       {inv.reference ? <span className="mono"> · {inv.reference}</span> : null}
                     </div>
@@ -179,9 +179,9 @@ function Total({ label, totals, pick, highlight }: { label: string; totals: Tota
   const rows = Object.entries(totals).filter(([, t]) => t[pick] > 0);
   return (
     <Card className="p-5">
-      <div className="text-[0.75rem] text-[#7d8a82]">{label}</div>
+      <div className="text-[0.75rem] text-[#7f8c84]">{label}</div>
       {rows.length === 0 ? (
-        <div className="num mt-2 text-[1.5rem] leading-none text-[#4c5951]">—</div>
+        <div className="num mt-2 text-[1.5rem] leading-none text-[#7f8c84]">—</div>
       ) : (
         rows.map(([cur, t]) => (
           <div key={cur} className={`num mt-2 text-[1.5rem] leading-none ${highlight ? "text-[var(--accent)]" : "text-[#f1f5ef]"}`}>

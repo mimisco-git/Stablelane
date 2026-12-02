@@ -116,7 +116,7 @@ export function InvoiceStatusView({ invoiceId }: { invoiceId: string }) {
                         ? "border-transparent bg-[var(--accent)] text-[#08100b]"
                         : s.current
                           ? "border-[rgba(208,251,103,.5)] bg-[#0c1610] text-[var(--accent)]"
-                          : "border-white/[0.1] bg-[#0c1610] text-[#6f7d74]")
+                          : "border-white/[0.1] bg-[#0c1610] text-[#7f8c84]")
                     }
                     aria-hidden
                   >
@@ -132,7 +132,7 @@ export function InvoiceStatusView({ invoiceId }: { invoiceId: string }) {
                       ) : null}
                       <span className="sr-only">{s.done ? "(done)" : s.current ? "(current step)" : ""}</span>
                     </div>
-                    <p className="mt-0.5 text-[0.8rem] leading-5 text-[#7d8a82]">{s.detail}</p>
+                    <p className="mt-0.5 text-[0.8rem] leading-5 text-[#7f8c84]">{s.detail}</p>
                   </div>
                 </li>
               ))}

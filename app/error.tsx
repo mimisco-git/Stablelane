@@ -34,7 +34,7 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
             Back to home
           </Link>
         </div>
-        {error.digest ? <p className="mt-6 text-[0.75rem] text-[#6f7d74]">Reference: {error.digest}</p> : null}
+        {error.digest ? <p className="mt-6 text-[0.75rem] text-[#7f8c84]">Reference: {error.digest}</p> : null}
       </div>
     </main>
   );

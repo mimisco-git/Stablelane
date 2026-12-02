@@ -46,7 +46,7 @@ export function ClientPageShell({ children, wide = false }: { children: ReactNod
           </span>
         </header>
         <div>{children}</div>
-        <footer className="mt-12 text-center text-[0.75rem] text-[#6f7d74]">
+        <footer className="mt-12 text-center text-[0.75rem] text-[#7f8c84]">
           Payments settle in USDC or EURC on {ARC_LABEL} through escrow contracts.{" "}
           <Link href="/privacy" className="hit-area underline-offset-2 hover:text-[#a9b8ad] hover:underline">
             Privacy
@@ -71,7 +71,7 @@ export function Card({ children, className }: { children: ReactNode; className?:
 }
 
 export function Eyebrow({ children }: { children: ReactNode }) {
-  return <div className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-[#7d8a82]">{children}</div>;
+  return <div className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-[#7f8c84]">{children}</div>;
 }
 
 const pillTones = {
@@ -164,7 +164,7 @@ export function InvoiceSummary({ invoice, status }: { invoice: RemoteInvoiceDraf
               <tr key={i} className="border-b border-white/[0.05] last:border-0">
                 <td className="py-3 pr-4 align-top">
                   <div className="flex gap-3">
-                    <span className="num mt-0.5 text-[0.75rem] text-[#6f7d74]">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="num mt-0.5 text-[0.75rem] text-[#7f8c84]">{String(i + 1).padStart(2, "0")}</span>
                     <div>
                       <div className="text-[#e4ebe4]">{m.title || `Milestone ${i + 1}`}</div>
                       {m.detail ? <div className="mt-0.5 text-[0.82rem] leading-6 text-[#8d9a92]">{m.detail}</div> : null}
@@ -194,7 +194,7 @@ export function InvoiceSummary({ invoice, status }: { invoice: RemoteInvoiceDraf
 function Meta({ label, icon, children, className }: { label: string; icon?: ReactNode; children: ReactNode; className?: string }) {
   return (
     <div className={cn("rounded-[12px] border border-white/[0.06] bg-white/[0.02] px-3.5 py-3", className)}>
-      <dt className="flex items-center gap-1.5 text-[0.72rem] text-[#7d8a82] [&_svg]:size-3.5">
+      <dt className="flex items-center gap-1.5 text-[0.72rem] text-[#7f8c84] [&_svg]:size-3.5">
         {icon}
         {label}
       </dt>

@@ -119,15 +119,15 @@ export default function HomePage() {
                 <Reveal delay={0.1}>
                   <div className="overflow-hidden rounded-[24px] border border-white/[0.07]">
                     <div className="grid grid-cols-[1fr_1fr] bg-white/[0.03] text-[0.7rem] uppercase tracking-[0.16em] sm:grid-cols-[0.9fr_1fr_1fr]">
-                      <span className="hidden px-5 py-4 text-[#66726b] sm:block" />
-                      <span className="px-5 py-4 text-[#66726b]">Traditional rails</span>
+                      <span className="hidden px-5 py-4 text-[#7f8c84] sm:block" />
+                      <span className="px-5 py-4 text-[#7f8c84]">Traditional rails</span>
                       <span className="border-l border-white/[0.06] bg-[rgba(208,251,103,0.04)] px-5 py-4 text-[#d0fb67]">Stablelane on Arc</span>
                     </div>
                     {comparison.map((row) => (
                       <div key={row.label} className="grid grid-cols-[1fr_1fr] border-t border-white/[0.06] sm:grid-cols-[0.9fr_1fr_1fr]">
                         <span className="col-span-2 px-5 pt-4 text-[0.8rem] font-medium text-[#eef3ec] sm:col-span-1 sm:py-5">{row.label}</span>
-                        <span className="flex gap-2.5 px-5 py-4 text-[0.82rem] leading-6 text-[#7d8a82] sm:py-5">
-                          <X className="mt-1 size-3.5 shrink-0 text-[#6f7b74]" />
+                        <span className="flex gap-2.5 px-5 py-4 text-[0.82rem] leading-6 text-[#7f8c84] sm:py-5">
+                          <X className="mt-1 size-3.5 shrink-0 text-[#7f8c84]" />
                           {row.old}
                         </span>
                         <span className="flex gap-2.5 border-l border-white/[0.06] bg-[rgba(208,251,103,0.03)] px-5 py-4 text-[0.82rem] leading-6 text-[#dfe7dd] sm:py-5">
@@ -147,7 +147,7 @@ export default function HomePage() {
                     <dd className={cn(mono, "text-[clamp(1.9rem,3.6vw,2.8rem)] font-medium tracking-[-0.04em] text-[#f1f5ef]")}>
                       <CountUp value={s.value} />
                     </dd>
-                    <dd aria-hidden="true" className="mt-2 text-[0.8rem] text-[#7d8a82]">
+                    <dd aria-hidden="true" className="mt-2 text-[0.8rem] text-[#7f8c84]">
                       {s.label}
                     </dd>
                   </div>
@@ -195,7 +195,7 @@ export default function HomePage() {
                 <div className={eyebrow}>Circle Grants Program 2026</div>
                 <h2 className={cn(sectionTitle, "mt-4")}>The road to default settlement layer.</h2>
               </Reveal>
-              <Stagger className="relative -mx-5 mt-10 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-px-5 px-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mx-0 lg:mt-16 lg:grid lg:snap-none lg:grid-cols-3 lg:gap-10 lg:overflow-visible lg:px-0 lg:pb-0">
+              <Stagger role="region" aria-label="Roadmap phases" tabIndex={0} className="relative -mx-5 mt-10 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-px-5 px-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mx-0 lg:mt-16 lg:grid lg:snap-none lg:grid-cols-3 lg:gap-10 lg:overflow-visible lg:px-0 lg:pb-0">
                 <span aria-hidden="true" className="absolute left-0 right-0 top-[7px] hidden h-px bg-white/[0.08] lg:block" />
                 {roadmap.map((m, i) => {
                   const active = i === 0;
@@ -209,11 +209,11 @@ export default function HomePage() {
                         )}
                       />
                       <div className="mt-7 flex items-center gap-3">
-                        <span className={cn(mono, "text-[0.74rem] text-[#7d8a82]")}>{m.phase}</span>
+                        <span className={cn(mono, "text-[0.74rem] text-[#7f8c84]")}>{m.phase}</span>
                         <span
                           className={cn(
                             "rounded-full px-2 py-0.5 text-[0.64rem] font-semibold uppercase tracking-[0.1em]",
-                            active ? "bg-[rgba(208,251,103,0.12)] text-[#d0fb67]" : "border border-white/10 text-[#7d8a82]",
+                            active ? "bg-[rgba(208,251,103,0.12)] text-[#d0fb67]" : "border border-white/10 text-[#7f8c84]",
                           )}
                         >
                           {m.status}
@@ -273,7 +273,7 @@ export default function HomePage() {
                       )}
                     </Button>
                   </div>
-                  <p className="mt-8 text-[0.74rem] text-[#66726b]">* 0% platform fee for the first 12 months.</p>
+                  <p className="mt-8 text-[0.74rem] text-[#7f8c84]">* 0% platform fee for the first 12 months.</p>
                 </div>
               </div>
             </Reveal>
@@ -285,13 +285,13 @@ export default function HomePage() {
           <div className={cn(wrap, "grid grid-cols-2 gap-x-8 gap-y-12 py-16 md:grid-cols-[1.4fr_repeat(3,1fr)]")}>
             <div className="col-span-2 md:col-span-1">
               <BrandLockup size={30} />
-              <p className="mt-3 max-w-[18rem] text-[0.84rem] leading-6 text-[#7d8a82]">
+              <p className="mt-3 max-w-[18rem] text-[0.84rem] leading-6 text-[#7f8c84]">
                 The settlement infrastructure for the global freelance economy.
               </p>
             </div>
             {footerLinks.map((col) => (
               <nav key={col.title} aria-label={col.title}>
-                <div className="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-[#66726b]">{col.title}</div>
+                <div className="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-[#7f8c84]">{col.title}</div>
                 <ul className="mt-4 grid gap-2.5">
                   {col.links.map((l) => (
                     <li key={l.label}>
@@ -311,7 +311,7 @@ export default function HomePage() {
               </nav>
             ))}
           </div>
-          <div className={cn(wrap, "flex flex-col items-center justify-between gap-3 border-t border-white/[0.06] py-7 text-[0.76rem] text-[#66726b] sm:flex-row")}>
+          <div className={cn(wrap, "flex flex-col items-center justify-between gap-3 border-t border-white/[0.06] py-7 text-[0.76rem] text-[#7f8c84] sm:flex-row")}>
             <span>© 2026 Stablelane</span>
             <span>Built on Arc · Powered by Circle</span>
           </div>

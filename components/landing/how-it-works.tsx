@@ -35,7 +35,7 @@ const steps = [
 function Row({ label, value, strong }: { label: string; value: string; strong?: boolean }) {
   return (
     <div className="flex items-center justify-between border-b border-white/[0.05] py-3 last:border-0">
-      <span className="text-[0.8rem] text-[#7d8a82]">{label}</span>
+      <span className="text-[0.8rem] text-[#7f8c84]">{label}</span>
       <span className={cn("text-[0.84rem]", strong ? "font-semibold text-[#eef3ec]" : "text-[#cfd8cd]")}>{value}</span>
     </div>
   );
@@ -54,7 +54,7 @@ function InvoiceVisual() {
       <Row label="Milestones" value="3 · escrow-protected" />
       <Row label="Due" value="30 days" />
       <div className="mt-5 flex items-center gap-2 rounded-[14px] border border-white/[0.07] bg-black/20 px-3.5 py-3">
-        <Link2 className="size-4 text-[#7d8a82]" />
+        <Link2 className="size-4 text-[#7f8c84]" />
         <span className={cn(mono, "flex-1 truncate text-[0.74rem] text-[#a9b4ad]")}>stablelane.vercel.app/pay/inv-2048</span>
         <span className="flex items-center gap-1.5 rounded-full bg-[#d0fb67] px-3 py-1.5 text-[0.72rem] font-semibold text-[#08100b]">
           <Send className="size-3" /> Send
@@ -69,10 +69,10 @@ function EscrowVisual() {
     <div className={cn(panel, "p-6")}>
       <div className="flex flex-col items-center text-center">
         <div className="w-full rounded-[16px] border border-white/[0.07] bg-black/20 px-4 py-3 text-left">
-          <div className="text-[0.68rem] uppercase tracking-[0.14em] text-[#66726b]">From client wallet</div>
+          <div className="text-[0.68rem] uppercase tracking-[0.14em] text-[#7f8c84]">From client wallet</div>
           <div className={cn(mono, "mt-1 text-[0.82rem] text-[#cfd8cd]")}>0x91c2…4e0b</div>
         </div>
-        <ArrowDown className="my-3 size-4 text-[#66726b]" />
+        <ArrowDown className="my-3 size-4 text-[#7f8c84]" />
         <div className="w-full rounded-[18px] border border-[rgba(208,251,103,0.2)] bg-[rgba(208,251,103,0.05)] px-5 py-7">
           <LockKeyhole className="mx-auto size-6 text-[#d0fb67]" strokeWidth={1.6} />
           <div className={cn(mono, "mt-4 text-[2rem] font-medium tracking-[-0.03em] text-[#f3f7f1]")}>12,400.00</div>
@@ -139,7 +139,7 @@ function PassportVisual() {
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center">
             <span className={cn(mono, "text-[2rem] font-medium tracking-[-0.04em] text-[#f3f7f1]")}>{score}</span>
-            <span className="text-[0.64rem] text-[#7d8a82]">of 100</span>
+            <span className="text-[0.64rem] text-[#7f8c84]">of 100</span>
           </div>
         </div>
         <div>
@@ -234,7 +234,7 @@ export function HowItWorks() {
                 )}
               >
                 <div className="flex items-baseline gap-3">
-                  <span className={cn(mono, "text-[0.78rem]", on ? "text-[#d0fb67]" : "text-[#5f6b64]")}>{s.n}</span>
+                  <span className={cn(mono, "text-[0.78rem]", on ? "text-[#d0fb67]" : "text-[#7f8c84]")}>{s.n}</span>
                   <span className={cn("text-[1.06rem] font-semibold tracking-[-0.01em]", on ? "text-[#f1f5ef]" : "text-[#8d9a92]")}>{s.title}</span>
                 </div>
                 <AnimatePresence initial={false}>

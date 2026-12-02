@@ -53,7 +53,7 @@ export function SettlementCard() {
       <div className={cn(panel, "relative overflow-hidden p-5 sm:p-6")}>
         <div className="flex items-start justify-between gap-4">
           <div>
-            <div className={cn(mono, "text-[0.7rem] text-[#7d8a82]")}>INV-2048</div>
+            <div className={cn(mono, "text-[0.7rem] text-[#7f8c84]")}>INV-2048</div>
             <div className="mt-1 text-[1.02rem] font-semibold text-[#eef3ec]">Brand identity system</div>
             <div className="mt-0.5 text-[0.8rem] text-[#8b978f]">Northwind Studio</div>
           </div>
@@ -61,7 +61,7 @@ export function SettlementCard() {
             <div className={cn(mono, "text-[1.35rem] font-medium tracking-[-0.02em] text-[#eef3ec]")}>
               12,400.00
             </div>
-            <div className={cn(mono, "text-[0.68rem] text-[#7d8a82]")}>USDC · Milestone escrow</div>
+            <div className={cn(mono, "text-[0.68rem] text-[#7f8c84]")}>USDC · Milestone escrow</div>
           </div>
         </div>
 
@@ -70,7 +70,7 @@ export function SettlementCard() {
           <div className="mb-2 flex items-center justify-between text-[0.72rem]">
             <span className="text-[#8b978f]">Released</span>
             <span className={cn(mono, "text-[#eef3ec]")}>
-              {usd(releasedTotal)} <span className="text-[#6f7b74]">/ 12,400.00</span>
+              {usd(releasedTotal)} <span className="text-[#7f8c84]">/ 12,400.00</span>
             </span>
           </div>
           <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
@@ -112,7 +112,7 @@ export function SettlementCard() {
                     "relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-colors duration-500",
                     state === "released"
                       ? "border-[rgba(208,251,103,0.35)] bg-[rgba(208,251,103,0.12)] text-[#d0fb67]"
-                      : "border-white/10 text-[#6f7b74]",
+                      : "border-white/10 text-[#7f8c84]",
                   )}
                 >
                   {state === "released" ? (
@@ -125,7 +125,7 @@ export function SettlementCard() {
                 </span>
                 <span className="relative min-w-0 flex-1">
                   <span className="block truncate text-[0.84rem] font-medium text-[#e4ebe2]">{m.title}</span>
-                  <span className="block text-[0.7rem] capitalize text-[#7d8a82]">
+                  <span className="block text-[0.7rem] capitalize text-[#7f8c84]">
                     {state === "releasing" ? "Releasing on Arc…" : state}
                   </span>
                 </span>
@@ -138,7 +138,7 @@ export function SettlementCard() {
         {/* Footer */}
         <div className="mt-5 flex items-center justify-end gap-2 border-t border-white/[0.06] pt-4">
           <span className="h-1.5 w-1.5 rounded-full bg-[#56d68b]" />
-          <span className={cn(mono, "text-[0.7rem] text-[#6f7b74]")}>Arc · escrow 0x7a3f…c91e</span>
+          <span className={cn(mono, "text-[0.7rem] text-[#7f8c84]")}>Arc · escrow 0x7a3f…c91e</span>
         </div>
       </div>
 
@@ -151,7 +151,7 @@ export function SettlementCard() {
       >
         <div className="mb-3 flex items-center justify-between">
           <span className="text-[0.74rem] font-semibold text-[#e4ebe2]">Client review</span>
-          <span className={cn(mono, "text-[0.68rem]", released ? "text-[#d0fb67]" : "text-[#7d8a82]")}>
+          <span className={cn(mono, "text-[0.68rem]", released ? "text-[#d0fb67]" : "text-[#7f8c84]")}>
             {released ? "+6,400.00" : "Auto-release in 7d"}
           </span>
         </div>
@@ -171,7 +171,7 @@ export function SettlementCard() {
                 >
                   {done ? <Check className="size-2.5 text-[#08100b]" strokeWidth={3.5} /> : null}
                 </motion.span>
-                <span className={done ? "text-[#dfe7dc]" : "text-[#7d8a82]"}>{r.label}</span>
+                <span className={done ? "text-[#dfe7dc]" : "text-[#7f8c84]"}>{r.label}</span>
               </li>
             );
           })}

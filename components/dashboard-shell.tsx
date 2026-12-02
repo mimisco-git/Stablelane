@@ -19,7 +19,7 @@ export function DashboardShell({ title, description, children, badge, actions }:
       <header className="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
         <div className="min-w-0 max-w-3xl">
           {badge ? (
-            <div className="mb-3 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[#7d8a82]">{badge}</div>
+            <div className="mb-3 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[#7f8c84]">{badge}</div>
           ) : null}
           <h1 className="font-display text-[clamp(2.3rem,4vw,3.1rem)] leading-[0.95] tracking-[-0.04em] text-[#f1f5ef]">
             {title}

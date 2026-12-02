@@ -177,7 +177,7 @@ export function EscrowReview({
                         ? "border-transparent bg-[var(--accent)] text-[#08100b]"
                         : requested
                           ? "border-[rgba(208,251,103,.5)] text-[var(--accent)]"
-                          : "border-white/[0.1] text-[#6f7d74]")
+                          : "border-white/[0.1] text-[#7f8c84]")
                     }
                     aria-hidden
                   >
@@ -305,7 +305,7 @@ export function EscrowReview({
         </div>
       ) : null}
 
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] pt-4 text-[0.78rem] text-[#7d8a82]">
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] pt-4 text-[0.78rem] text-[#7f8c84]">
         <span>
           Paid from <span className="mono text-[#a9b8ad]">{shortAddress(snapshot.client)}</span>
           {wallet && isPayer ? " · connected" : ""}
@@ -412,15 +412,15 @@ function ConcernForm({
           aria-invalid={state === "error" && message.trim().length < 10}
           aria-describedby={`${fieldId}-hint`}
           placeholder="Be specific so it can be fixed quickly."
-          className="w-full min-w-0 resize-y rounded-[10px] border border-white/[0.08] bg-white/[0.03] px-3 py-2.5 text-[0.88rem] leading-6 text-[#e4ebe4] placeholder:text-[#6f7d74] focus:border-[rgba(208,251,103,.35)] focus:outline-none"
+          className="w-full min-w-0 resize-y rounded-[10px] border border-white/[0.08] bg-white/[0.03] px-3 py-2.5 text-[0.88rem] leading-6 text-[#e4ebe4] placeholder:text-[#7f8c84] focus:border-[rgba(208,251,103,.35)] focus:outline-none"
         />
-        <p id={`${fieldId}-hint`} className="text-[0.76rem] leading-5 text-[#7d8a82]">
+        <p id={`${fieldId}-hint`} className="text-[0.76rem] leading-5 text-[#7f8c84]">
           {sender} is notified right away. This doesn't stop the automatic release on {autoReleaseLabel}; only approving it early or agreeing a fix with {sender} changes the outcome.
         </p>
       </div>
       <div className="grid gap-1.5">
         <label htmlFor={`${fieldId}-email`} className="text-[0.84rem] font-medium text-[#e4ebe4]">
-          Your email <span className="font-normal text-[#7d8a82]">(optional, so they can reply)</span>
+          Your email <span className="font-normal text-[#7f8c84]">(optional, so they can reply)</span>
         </label>
         <input
           id={`${fieldId}-email`}
@@ -429,7 +429,7 @@ function ConcernForm({
           autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="w-full min-w-0 rounded-[10px] border border-white/[0.08] bg-white/[0.03] px-3 py-2.5 text-[0.88rem] text-[#e4ebe4] placeholder:text-[#6f7d74] focus:border-[rgba(208,251,103,.35)] focus:outline-none"
+          className="w-full min-w-0 rounded-[10px] border border-white/[0.08] bg-white/[0.03] px-3 py-2.5 text-[0.88rem] text-[#e4ebe4] placeholder:text-[#7f8c84] focus:border-[rgba(208,251,103,.35)] focus:outline-none"
           placeholder="you@company.com"
         />
       </div>

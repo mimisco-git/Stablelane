@@ -327,7 +327,7 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
                 </div>
               ) : null}
 
-              <div className="mt-5 flex items-start gap-2.5 border-t border-white/[0.06] pt-4 text-[0.8rem] leading-5 text-[#7d8a82]">
+              <div className="mt-5 flex items-start gap-2.5 border-t border-white/[0.06] pt-4 text-[0.8rem] leading-5 text-[#7f8c84]">
                 <ShieldCheck className="mt-0.5 size-4 shrink-0 text-[var(--accent)]" aria-hidden />
                 <span>Funds sit in a smart contract, not with Stablelane. Each milestone has a 7-day window to raise a dispute.</span>
               </div>
@@ -340,7 +340,7 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
         <div className="glass-bar fixed inset-x-0 bottom-0 z-20 border-t border-white/[0.08] px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 lg:hidden">
           <div className="mx-auto flex max-w-[1040px] items-center justify-between gap-4">
             <div className="min-w-0">
-              <div className="text-[0.72rem] text-[#7d8a82]">Amount due</div>
+              <div className="text-[0.72rem] text-[#7f8c84]">Amount due</div>
               <div className="num truncate text-[1.05rem] text-[#f1f5ef]">
                 {formatMoney(amount)} <span className="text-[0.75rem] text-[#8d9a92]">{currency}</span>
               </div>
@@ -382,7 +382,7 @@ function StepRow({ n, label, state }: { n: number; label: string; state: "todo" 
             ? "border-transparent bg-[var(--accent)] text-[#08100b]"
             : state === "active"
               ? "border-[rgba(208,251,103,.5)] text-[var(--accent)]"
-              : "border-white/[0.1] text-[#6f7d74]")
+              : "border-white/[0.1] text-[#7f8c84]")
         }
         aria-hidden
       >
@@ -465,7 +465,7 @@ function ExplorerLink({ href, label, value }: { href: string; label: string; val
       <span className="text-[#8d9a92]">{label}</span>
       <span className="flex items-center gap-1.5 mono text-[#e4ebe4]">
         {value}
-        <ArrowUpRight className="size-3.5 text-[#6f7d74] transition group-hover:text-[var(--accent)]" aria-hidden />
+        <ArrowUpRight className="size-3.5 text-[#7f8c84] transition group-hover:text-[var(--accent)]" aria-hidden />
       </span>
     </a>
   );

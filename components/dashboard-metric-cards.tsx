@@ -102,7 +102,7 @@ export function DashboardMetricCards() {
               <span className="absolute inset-x-5 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(208,251,103,.6),transparent)]" />
             ) : null}
             <div className="flex items-center gap-2 text-[0.76rem] font-medium text-[#8d9a92]">
-              <Icon className={cn("size-[15px]", m.emphasis ? "text-[var(--accent)]" : "text-[#5f6d64]")} strokeWidth={1.75} />
+              <Icon className={cn("size-[15px]", m.emphasis ? "text-[var(--accent)]" : "text-[#7f8c84]")} strokeWidth={1.75} />
               {m.label}
             </div>
             <div className="mt-3 flex items-baseline gap-1.5">
@@ -113,16 +113,16 @@ export function DashboardMetricCards() {
                   <span
                     className={cn(
                       "num text-[1.7rem] font-medium leading-none",
-                      m.value === null ? "text-[#4c5951]" : m.emphasis ? "text-[var(--accent)]" : "text-[#f1f5ef]",
+                      m.value === null ? "text-[#7f8c84]" : m.emphasis ? "text-[var(--accent)]" : "text-[#f1f5ef]",
                     )}
                   >
                     {m.value ?? "—"}
                   </span>
-                  {m.unit && m.value !== null ? <span className="num text-[0.74rem] text-[#6f7d74]">{m.unit}</span> : null}
+                  {m.unit && m.value !== null ? <span className="num text-[0.74rem] text-[#7f8c84]">{m.unit}</span> : null}
                 </>
               )}
             </div>
-            <p className="mt-2 text-[0.78rem] text-[#6f7d74]">{stats || loading ? m.note : "Sign in to see live figures"}</p>
+            <p className="mt-2 text-[0.78rem] text-[#7f8c84]">{stats || loading ? m.note : "Sign in to see live figures"}</p>
           </div>
         );
       })}
