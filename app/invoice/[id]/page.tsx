@@ -1,3 +1,4 @@
+import { ClientIntl } from "@/components/client/client-intl";
 import { InvoiceStatusView } from "@/components/invoice-status-view";
 import type { Metadata } from "next";
 
@@ -15,7 +16,9 @@ export default async function InvoiceStatusPage({
   const { id } = await params;
   return (
     <main id="main" tabIndex={-1} className="min-h-dvh">
-      <InvoiceStatusView invoiceId={id} />
+      <ClientIntl>
+        <InvoiceStatusView invoiceId={id} />
+      </ClientIntl>
     </main>
   );
 }

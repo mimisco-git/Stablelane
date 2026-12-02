@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 import { ARC } from "@/lib/arc-network";
 
 import { useEffect, useState } from "react";
@@ -40,6 +41,7 @@ function totalsByCurrency(invoices: RemoteInvoiceDraftRow[]): Totals {
 }
 
 export function ClientPortalView({ clientId }: { clientId: string }) {
+  const t = useTranslations("client.portal");
   const [client, setClient] = useState<ClientInfo | null>(null);
   const [invoices, setInvoices] = useState<RemoteInvoiceDraftRow[]>([]);
   const [loading, setLoading] = useState(true);
@@ -68,7 +70,7 @@ export function ClientPortalView({ clientId }: { clientId: string }) {
   if (loading) {
     return (
       <ClientPageShell wide>
-        <StatePanel tone="loading" title="Loading your invoices" detail="Fetching everything shared with you." />
+        <StatePanel tone="loading" title={t("loadingTitle")} detail={t("loadingDetail")} />
       </ClientPageShell>
     );
   }
@@ -78,8 +80,8 @@ export function ClientPortalView({ clientId }: { clientId: string }) {
       <ClientPageShell wide>
         <StatePanel
           tone="empty"
-          title="We couldn't find this page"
-          detail="The link may be incomplete or no longer shared. Ask the sender for a fresh link."
+          title={t("notFoundTitle")}
+          detail={t("notFoundDetail")}
         />
       </ClientPageShell>
     );
@@ -93,31 +95,31 @@ export function ClientPortalView({ clientId }: { clientId: string }) {
   return (
     <ClientPageShell wide>
       <div className="mb-8">
-        <Eyebrow>{from ? `Invoices from ${from}` : "Your invoices"}</Eyebrow>
+        <Eyebrow>{from ? t("from", { name: from }) : t("yours")}</Eyebrow>
         <h1 className="mt-2 font-display text-[clamp(2.2rem,5vw,3rem)] leading-[1] tracking-[-0.04em] text-[#f1f5ef]">{client.client_name}</h1>
         <p className="mt-3 text-[0.95rem] text-[#8d9a92]">
           {open.length > 0
-            ? `${open.length} ${open.length === 1 ? "invoice is" : "invoices are"} waiting for payment.`
+            ? t("waiting", { count: open.length })
             : invoices.length > 0
-              ? "You're all caught up. Nothing is waiting for payment."
-              : "Nothing has been shared with you yet."}
+              ? t("caughtUp")
+              : t("nothingShared")}
         </p>
       </div>
 
       {currencies.length > 0 ? (
         <div className="mb-5 grid gap-3 sm:grid-cols-3">
-          <Total label="Awaiting payment" totals={totals} pick="due" highlight />
-          <Total label="Held in escrow" totals={totals} pick="escrow" />
-          <Total label="Paid" totals={totals} pick="paid" />
+          <Total label={t("totals.due")} totals={totals} pick="due" highlight />
+          <Total label={t("totals.escrow")} totals={totals} pick="escrow" />
+          <Total label={t("totals.paid")} totals={totals} pick="paid" />
         </div>
       ) : null}
 
       <Card className="overflow-hidden">
         <div className="border-b border-white/[0.06] px-6 py-4">
-          <h2 className="text-[1rem] font-semibold text-[#f1f5ef]">All invoices</h2>
+          <h2 className="text-[1rem] font-semibold text-[#f1f5ef]">{t("all")}</h2>
         </div>
         {invoices.length === 0 ? (
-          <p className="px-6 py-10 text-center text-[0.9rem] text-[#8d9a92]">No invoices yet. They'll appear here as soon as they're sent.</p>
+          <p className="px-6 py-10 text-center text-[0.9rem] text-[#8d9a92]">{t("empty")}</p>
         ) : (
           <ul>
             {invoices.map((inv) => {
@@ -131,7 +133,7 @@ export function ClientPortalView({ clientId }: { clientId: string }) {
                       {invoiceStatusPill(inv.status)}
                     </div>
                     <div className="mt-1 text-[0.8rem] text-[#7f8c84]">
-                      {due ? `Due ${due}` : `Issued ${formatDate(inv.created_at) ?? ""}`}
+                      {due ? t("dueOn", { date: due }) : t("issuedOn", { date: formatDate(inv.created_at) ?? "" })}
                       {inv.reference ? <span className="mono"> · {inv.reference}</span> : null}
                     </div>
                   </div>
@@ -144,14 +146,14 @@ export function ClientPortalView({ clientId }: { clientId: string }) {
                         href={`/pay/${inv.id}`}
                         className="inline-flex h-9 items-center gap-1.5 rounded-[10px] bg-[var(--accent)] px-3.5 text-[0.84rem] font-semibold text-[#08100b] transition hover:brightness-105"
                       >
-                        Pay <ArrowRight className="size-3.5" aria-hidden />
+                        {t("pay")} <ArrowRight className="size-3.5 rtl:rotate-180" aria-hidden />
                       </Link>
                     ) : null}
                     <Link
                       href={`/invoice/${inv.id}`}
                       className="inline-flex h-9 items-center gap-1.5 rounded-[10px] border border-white/[0.08] bg-white/[0.03] px-3.5 text-[0.84rem] text-[#e4ebe4] transition hover:border-white/[0.14]"
                     >
-                      {inv.status === "In escrow" ? "Review milestones" : "Details"}
+                      {inv.status === "In escrow" ? t("reviewMilestones") : t("details")}
                     </Link>
                     {inv.escrow_address ? (
                       <a
@@ -159,7 +161,7 @@ export function ClientPortalView({ clientId }: { clientId: string }) {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex size-9 items-center justify-center rounded-[10px] border border-white/[0.08] bg-white/[0.03] text-[#8d9a92] transition hover:text-[var(--accent)]"
-                        aria-label={`View escrow for ${inv.title || "invoice"} on Arc explorer`}
+                        aria-label={t("viewEscrow", { title: inv.title || t("invoice") })}
                       >
                         <ArrowUpRight className="size-4" aria-hidden />
                       </a>

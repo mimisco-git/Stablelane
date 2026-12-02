@@ -1,3 +1,4 @@
+import { ClientIntl } from "@/components/client/client-intl";
 import { ClientPaymentView } from "@/components/client-payment-view";
 import type { Metadata } from "next";
 
@@ -15,7 +16,9 @@ export default async function PayPage({
   const { id } = await params;
   return (
     <main id="main" tabIndex={-1} className="min-h-dvh">
-      <ClientPaymentView invoiceId={id} />
+      <ClientIntl>
+        <ClientPaymentView invoiceId={id} />
+      </ClientIntl>
     </main>
   );
 }

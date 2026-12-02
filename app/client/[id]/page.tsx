@@ -1,3 +1,4 @@
+import { ClientIntl } from "@/components/client/client-intl";
 import { ClientPortalView } from "@/components/client-portal-view";
 import type { Metadata } from "next";
 
@@ -15,7 +16,9 @@ export default async function ClientPortalPage({
   const { id } = await params;
   return (
     <main id="main" tabIndex={-1} className="min-h-dvh">
-      <ClientPortalView clientId={id} />
+      <ClientIntl>
+        <ClientPortalView clientId={id} />
+      </ClientIntl>
     </main>
   );
 }

@@ -79,3 +79,16 @@ export function friendlyWalletError(error: unknown, fallback: string): string {
   return fallback;
 }
 
+
+/** The kind of wallet/contract error, for pages that translate their own messages. */
+export type WalletErrorKey = "cancelled" | "notClient" | "insufficient" | "noWallet" | "noAccount";
+
+export function walletErrorKey(error: unknown): WalletErrorKey | null {
+  const raw = error instanceof Error ? error.message : String(error ?? "");
+  if (/user (rejected|denied)|rejected the request|cancell?ed/i.test(raw)) return "cancelled";
+  if (/Not client/i.test(raw)) return "notClient";
+  if (/insufficient funds|exceeds balance/i.test(raw)) return "insufficient";
+  if (/No wallet found/i.test(raw)) return "noWallet";
+  if (/didn't share an account/i.test(raw)) return "noAccount";
+  return null;
+}

@@ -26,6 +26,8 @@ jobs:
       - run: npm ci
       - name: Typecheck
         run: npx tsc --noEmit
+      - name: Translations complete and consistent
+        run: node scripts/check-i18n.mjs
       - name: Production build
         run: npx next build
         env:
