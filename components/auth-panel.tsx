@@ -513,6 +513,8 @@ export function AuthPanel() {
                             key={m}
                             type="button"
                             role="tab"
+                            id={`auth-tab-${m}`}
+                            aria-controls="auth-form"
                             aria-selected={mode === m}
                             onClick={() => mode !== m && switchMode(m)}
                             className={`relative h-10 rounded-[9px] text-[0.875rem] font-medium transition-colors ${mode === m ? "text-[#07100a]" : "text-[#a3b2a8] hover:text-[#eef5ee]"}`}
@@ -530,7 +532,13 @@ export function AuthPanel() {
                       </button>
                     )}
 
-                    <form onSubmit={onSubmit} noValidate className="mt-7 space-y-5">
+                    <form
+                      id="auth-form"
+                      onSubmit={onSubmit}
+                      noValidate
+                      className="mt-7 space-y-5"
+                      {...(passwordMode ? { role: "tabpanel", "aria-labelledby": `auth-tab-${mode}` } : { "aria-labelledby": "auth-title" })}
+                    >
                       <Field id="auth-email" label="Email">
                         <input
                           ref={emailRef}
@@ -554,11 +562,6 @@ export function AuthPanel() {
                         <Field
                           id="auth-password"
                           label="Password"
-                          aside={mode === "signin" ? (
-                            <button type="button" onClick={() => switchMode("reset")} className="rounded text-[0.8rem] font-medium text-[#d0fb67] underline-offset-4 hover:underline">
-                              Forgot password?
-                            </button>
-                          ) : null}
                           hint={mode === "signup" ? `At least ${MIN_PASSWORD} characters.` : undefined}
                         >
                           <div className="relative">
@@ -586,6 +589,14 @@ export function AuthPanel() {
                               {showPassword ? <EyeOff className="size-[18px]" aria-hidden="true" /> : <Eye className="size-[18px]" aria-hidden="true" />}
                             </button>
                           </div>
+                          {mode === "signin" ? (
+                            // After the field, so Tab goes email → password → sign in, as people expect.
+                            <div className="mt-2 flex justify-end">
+                              <button type="button" onClick={() => switchMode("reset")} className="min-h-6 rounded text-[0.8rem] font-medium text-[#d0fb67] underline-offset-4 hover:underline">
+                                Forgot password?
+                              </button>
+                            </div>
+                          ) : null}
                         </Field>
                       ) : null}
 
@@ -609,7 +620,7 @@ export function AuthPanel() {
                       <>
                         <div className="my-7 flex items-center gap-4" role="presentation">
                           <span className="h-px flex-1 bg-gradient-to-r from-transparent to-white/[0.1]" />
-                          <span className="text-[0.75rem] tracking-[0.06em] text-[#8d9b92]">OR</span>
+                          <span aria-hidden="true" className="text-[0.75rem] tracking-[0.06em] text-[#8d9b92]">OR</span>
                           <span className="h-px flex-1 bg-gradient-to-l from-transparent to-white/[0.1]" />
                         </div>
                         <div className="space-y-3">

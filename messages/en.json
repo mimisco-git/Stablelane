@@ -166,7 +166,8 @@
       "wrongWallet": "You're connected as {wallet}. Only the wallet that paid ({payer}) can approve releases. Switch wallets in your wallet app, then reconnect.",
       "paidFrom": "Paid from <mono>{address}</mono>",
       "connected": "connected",
-      "escrowLink": "Escrow {address}"
+      "escrowLink": "Escrow {address}",
+      "viewTx": "View transaction"
     },
     "concern": {
       "label": "What needs to change?",

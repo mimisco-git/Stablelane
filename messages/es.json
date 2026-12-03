@@ -22,7 +22,7 @@
       "scope": "Alcance",
       "milestones": "Hitos",
       "payment": "Pago",
-      "amountsDue": "Importes a pagar",
+      "amountsDue": "Montos a pagar",
       "fullPayment": "Pago completo",
       "milestoneN": "Hito {n}"
     },
@@ -60,7 +60,7 @@
       "payAmount": "Pagar {amount} {currency}",
       "keepOpen": "Aprueba cada solicitud en tu billetera y mantén esta página abierta.",
       "protection": "Los fondos quedan en un contrato inteligente, no en Stablelane. Cada hito se libera cuando lo apruebas, o automáticamente 7 días después de la entrega.",
-      "amountDue": "Importe a pagar",
+      "amountDue": "Monto a pagar",
       "reviewPay": "Revisar y pagar",
       "payNow": "Pagar ahora",
       "busy": {
@@ -71,7 +71,7 @@
       },
       "errors": {
         "connect": "No pudimos conectar tu billetera. Inténtalo de nuevo.",
-        "generic": "El pago no se completó y el importe de la factura no se movió. Inténtalo de nuevo.",
+        "generic": "El pago no se completó y el monto de la factura no se movió. Inténtalo de nuevo.",
         "noPayoutWallet": "Esta factura aún no tiene una billetera de cobro. Pide al remitente que añada una y vuelve a abrir este enlace.",
         "cancelled": "El depósito en garantía de esta factura se canceló. Pide al remitente un nuevo enlace de pago.",
         "otherWallet": "Se inició un pago de esta factura desde otra billetera ({wallet}). Cambia a esa billetera para completarlo.",
@@ -166,7 +166,8 @@
       "wrongWallet": "Estás conectado con {wallet}. Solo la billetera que pagó ({payer}) puede aprobar liberaciones. Cambia de billetera en tu aplicación y vuelve a conectarte.",
       "paidFrom": "Pagado desde <mono>{address}</mono>",
       "connected": "conectada",
-      "escrowLink": "Garantía {address}"
+      "escrowLink": "Garantía {address}",
+      "viewTx": "Ver la transacción"
     },
     "concern": {
       "label": "¿Qué hay que cambiar?",

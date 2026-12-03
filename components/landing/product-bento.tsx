@@ -50,7 +50,7 @@ function Tile({
         <p className="mt-2 max-w-[28rem] text-[0.9rem] leading-[1.7] text-[#8b978f]">{text}</p>
       </div>
       {/* Visual, faded into the tile at the bottom */}
-      <div className="relative mt-8 flex-1 [mask-image:linear-gradient(180deg,#000_55%,transparent)]">{children}</div>
+      <div aria-hidden="true" className="relative mt-8 flex-1 [mask-image:linear-gradient(180deg,#000_55%,transparent)]">{children}</div>
     </Link>
   );
 }

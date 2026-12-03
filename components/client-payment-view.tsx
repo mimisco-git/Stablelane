@@ -236,7 +236,7 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
             />
           ) : !PAYMENTS_AVAILABLE || (currency === "EURC" && !EURC_SUPPORTED) ? (
             <Card className="p-6">
-              <Eyebrow>{t("payThis")}</Eyebrow>
+              <Eyebrow as="h2">{t("payThis")}</Eyebrow>
               <div className="mt-2 flex items-baseline gap-2">
                 <span className="num text-[2rem] font-medium leading-none text-[#f1f5ef]">{formatMoney(amount)}</span>
                 <span className="num text-[0.85rem] text-[#8d9a92]">{currency}</span>
@@ -249,7 +249,7 @@ export function ClientPaymentView({ invoiceId }: { invoiceId: string }) {
             </Card>
           ) : (
             <Card className="p-6">
-              <Eyebrow>{t("payThis")}</Eyebrow>
+              <Eyebrow as="h2">{t("payThis")}</Eyebrow>
               <div className="mt-2 flex items-baseline gap-2">
                 <span className="num text-[2rem] font-medium leading-none text-[#f1f5ef]">{formatMoney(amount)}</span>
                 <span className="num text-[0.85rem] text-[#8d9a92]">{currency}</span>
