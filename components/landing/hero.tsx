@@ -103,8 +103,15 @@ export function Hero() {
           </dl>
         </div>
 
-        <div className="hero-rise px-1 sm:px-12 lg:pl-8 lg:pr-0" {...rise(0.3)}>
-          <SettlementCard />
+        <div
+          className="hero-rise px-1 sm:px-12 lg:pl-8 lg:pr-0"
+          role="img"
+          aria-label="Example: a 12,400 USDC invoice in milestone escrow. The first milestone is released; the rest unlock as the client approves them."
+          {...rise(0.3)}
+        >
+          <div aria-hidden="true">
+            <SettlementCard />
+          </div>
         </div>
       </div>
 

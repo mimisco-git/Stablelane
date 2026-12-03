@@ -277,8 +277,12 @@ export function HowItWorks() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.35, ease: EASE_OUT }}
+              role="img"
+              aria-label={`Illustration: ${steps[active].title}`}
             >
-              <Visual />
+              <div aria-hidden="true">
+                <Visual />
+              </div>
             </motion.div>
           </AnimatePresence>
         </div>

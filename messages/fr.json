@@ -3,12 +3,12 @@
     "common": {
       "home": "Accueil Stablelane",
       "language": "Langue",
-      "footer": "Les paiements sont réglés en USDC ou EURC sur {network} via des contrats d’entiercement.",
+      "footer": "Les paiements sont réglés en USDC ou EURC sur {network} via des contrats de séquestre.",
       "privacy": "Confidentialité"
     },
     "status": {
       "paid": "Payée",
-      "inEscrow": "En entiercement",
+      "inEscrow": "Sous séquestre",
       "awaiting": "En attente de paiement"
     },
     "summary": {
@@ -41,11 +41,11 @@
       "payThis": "Payer cette facture",
       "closedEurc": "Les paiements en EURC ne sont pas encore ouverts sur {network}. Demandez à l’expéditeur de réémettre cette facture en USDC.",
       "closedNetwork": "Le paiement en ligne de cette facture n’est pas encore ouvert sur {network}. L’expéditeur vous préviendra dès qu’il le sera.",
-      "explainer": "Payé en {currency} sur {network}, dans un contrat d’entiercement. L’expéditeur demande chaque jalon une fois livré. Il est libéré lorsque vous l’approuvez, ou automatiquement 7 jours après la livraison.",
+      "explainer": "Payé en {currency} sur {network}, sur un contrat de séquestre. L’expéditeur demande chaque jalon une fois livré. Le jalon est libéré lorsque vous l’approuvez, ou automatiquement 7 jours après la livraison.",
       "stepsLabel": "Étapes du paiement",
       "step1": "Connecter votre portefeuille",
-      "step2": "Créer l’entiercement",
-      "step3": "Bloquer les {currency} en entiercement",
+      "step2": "Créer le séquestre",
+      "step3": "Placer les {currency} sous séquestre",
       "step4": "Confirmer sur {network}",
       "stepDone": "(terminé)",
       "stepActive": "(en cours)",
@@ -64,7 +64,7 @@
       "reviewPay": "Vérifier et payer",
       "payNow": "Payer maintenant",
       "busy": {
-        "creating": "Création de l’entiercement…",
+        "creating": "Création du séquestre…",
         "funding": "Blocage des fonds…",
         "confirming": "Confirmation…",
         "working": "Traitement…"
@@ -73,19 +73,19 @@
         "connect": "Impossible de connecter votre portefeuille. Réessayez.",
         "generic": "Le paiement n’a pas abouti et le montant de la facture n’a pas été débité. Réessayez.",
         "noPayoutWallet": "Cette facture n’a pas encore de portefeuille de réception. Demandez à l’expéditeur d’en ajouter un, puis rouvrez ce lien.",
-        "cancelled": "L’entiercement de cette facture a été annulé. Demandez un nouveau lien de paiement à l’expéditeur.",
+        "cancelled": "Le séquestre de cette facture a été annulé. Demandez un nouveau lien de paiement à l’expéditeur.",
         "otherWallet": "Un paiement pour cette facture a été commencé depuis un autre portefeuille ({wallet}). Passez à ce portefeuille pour le terminer.",
-        "alreadyFunded": "Cette facture est déjà financée. Actualisez la page pour voir son statut ; ne payez pas une seconde fois.",
-        "unconfirmed": "Votre paiement est bien en entiercement, mais Stablelane n’a pas encore pu le confirmer. Actualisez cette page dans une minute ; ne payez pas une seconde fois."
+        "alreadyFunded": "Cette facture est déjà financée. Actualisez la page pour voir son statut ; ne payez pas une seconde fois.",
+        "unconfirmed": "Votre paiement est bien sous séquestre, mais Stablelane n’a pas encore pu le confirmer. Actualisez cette page dans une minute ; ne payez pas une seconde fois."
       },
       "settled": {
         "paidInFull": "Entièrement payée",
-        "locked": "Paiement bloqué en entiercement",
+        "locked": "Paiement placé sous séquestre",
         "alreadyFunded": "Déjà financée",
         "completedDetail": "Tous les jalons de cette facture ont été libérés. Il ne reste rien à payer.",
-        "heldDetail": "{amount} {currency} sont détenus en entiercement sur {network}. Chaque jalon est versé à l’expéditeur dès que vous l’approuvez, ou automatiquement 7 jours après sa demande.",
+        "heldDetail": "{amount} {currency} sont détenus sous séquestre sur {network}. Chaque jalon est versé à l’expéditeur dès que vous l’approuvez, ou automatiquement 7 jours après sa demande.",
         "review": "Examiner les jalons",
-        "escrowContract": "Contrat d’entiercement",
+        "escrowContract": "Contrat de séquestre",
         "fundingTx": "Transaction de financement"
       }
     },
@@ -104,8 +104,8 @@
         "sentDetail": "Le lien de paiement a été partagé avec le client.",
         "awaiting": "En attente de paiement",
         "awaitingDetail": "Le client examine la facture et paie depuis son portefeuille.",
-        "funded": "Fonds en entiercement",
-        "fundedDetail": "Le paiement est détenu dans un contrat d’entiercement.",
+        "funded": "Fonds sous séquestre",
+        "fundedDetail": "Le paiement est détenu dans un contrat de séquestre.",
         "releasing": "Jalons libérés",
         "releasingDetail": "Chaque jalon est libéré après approbation, ou automatiquement 7 jours après la livraison.",
         "settled": "Réglée",
@@ -124,7 +124,7 @@
       "nothingShared": "Rien n’a encore été partagé avec vous.",
       "totals": {
         "due": "En attente de paiement",
-        "escrow": "En entiercement",
+        "escrow": "Sous séquestre",
         "paid": "Payé"
       },
       "all": "Toutes les factures",
@@ -135,19 +135,19 @@
       "reviewMilestones": "Examiner les jalons",
       "details": "Détails",
       "invoice": "facture",
-      "viewEscrow": "Voir l’entiercement de {title} dans l’explorateur"
+      "viewEscrow": "Voir le séquestre de {title} dans l’explorateur"
     },
     "review": {
-      "title": "Jalons en entiercement",
+      "title": "Jalons sous séquestre",
       "theSender": "l’expéditeur",
       "connectError": "Impossible de connecter votre portefeuille. Réessayez.",
-      "releasedNotice": "{amount} versés à {sender} pour « {title} ».",
+      "releasedNotice": "{amount} versés à {sender} pour « {title} ».",
       "releaseError": "La libération n’a pas abouti. Aucun fonds n’a été déplacé. Réessayez.",
-      "networkError": "Impossible d’accéder à {network} pour lire cet entiercement.",
+      "networkError": "Impossible d’accéder à {network} pour lire ce séquestre.",
       "tryAgain": "Réessayer",
       "loading": "Chargement des jalons",
       "releasedOf": "{released} sur {total} {currency} libérés",
-      "cancelled": "Cet entiercement a été annulé. Les fonds non libérés ont été restitués au portefeuille payeur.",
+      "cancelled": "Ce séquestre a été annulé. Les fonds non libérés ont été restitués au portefeuille payeur.",
       "readyForReview": "{count, plural, one {# jalon attend votre validation.} other {# jalons attendent votre validation.}}",
       "milestoneN": "Jalon {n}",
       "released": "Libéré",
@@ -156,29 +156,30 @@
       "refunded": "Remboursé",
       "waitingDelivery": "En attente de livraison",
       "confirmGroup": "Confirmer la libération de {title}",
-      "confirmText": "Verser {amount} à {sender} ? Une fois libérés, les fonds ne peuvent pas être récupérés.",
+      "confirmText": "Verser {amount} à {sender} ? Une fois libérés, les fonds ne peuvent pas être récupérés.",
       "releasing": "Libération…",
       "confirmYes": "Oui, verser {amount}",
       "notYet": "Pas encore",
       "connectToApprove": "Connecter le portefeuille pour approuver",
       "approve": "Approuver et libérer",
-      "somethingWrong": "Un problème ?",
+      "somethingWrong": "Un problème ?",
       "wrongWallet": "Vous êtes connecté avec {wallet}. Seul le portefeuille qui a payé ({payer}) peut approuver les libérations. Changez de portefeuille dans votre application, puis reconnectez-vous.",
       "paidFrom": "Payé depuis <mono>{address}</mono>",
       "connected": "connecté",
-      "escrowLink": "Entiercement {address}"
+      "escrowLink": "Séquestre {address}",
+      "viewTx": "Voir la transaction"
     },
     "concern": {
-      "label": "Que faut-il changer ?",
+      "label": "Que faut-il changer ?",
       "placeholder": "Soyez précis pour que ce soit corrigé rapidement.",
-      "hint": "{sender} est prévenu immédiatement. Cela n’arrête pas la libération automatique du {date} ; seule une approbation anticipée ou un correctif convenu avec {sender} change l’issue.",
+      "hint": "{sender} est prévenu immédiatement. Cela n’arrête pas la libération automatique du {date} : seule une approbation anticipée, ou un correctif convenu avec {sender}, change l’issue.",
       "emailLabel": "Votre e-mail <muted>(facultatif, pour qu’on vous réponde)</muted>",
       "send": "Envoyer à {sender}",
       "sending": "Envoi…",
       "tooShort": "Ajoutez un peu plus de détails (au moins 10 caractères).",
       "sentTitle": "Signalement envoyé à {sender}.",
-      "sentEmailed": "Un e-mail lui a été envoyé ; il peut vous répondre directement.",
-      "sentSaved": "Il le verra sur la facture dans son espace de travail.",
+      "sentEmailed": "L’expéditeur a reçu un e-mail et peut vous répondre directement.",
+      "sentSaved": "L’expéditeur le verra sur la facture, dans son espace de travail.",
       "sentStill": "Ce jalon sera tout de même libéré automatiquement le {date}, sauf si vous l’approuvez avant.",
       "errors": {
         "tooMany": "Plusieurs signalements ont déjà été envoyés aujourd’hui. L’expéditeur a été prévenu.",

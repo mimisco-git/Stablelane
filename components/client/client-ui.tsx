@@ -85,8 +85,9 @@ export function Card({ children, className }: { children: ReactNode; className?:
   );
 }
 
-export function Eyebrow({ children }: { children: ReactNode }) {
-  return <div className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-[#7f8c84]">{children}</div>;
+/** Small uppercase label. Pass as="h2" when it titles a section, so screen-reader users can jump to it. */
+export function Eyebrow({ children, as: Tag = "div" }: { children: ReactNode; as?: "div" | "h2" }) {
+  return <Tag className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-[#7f8c84]">{children}</Tag>;
 }
 
 const pillTones = {
@@ -171,13 +172,13 @@ export function InvoiceSummary({ invoice, status }: { invoice: RemoteInvoiceDraf
 
       {invoice.description ? (
         <div className="mt-6 border-t border-white/[0.06] pt-5">
-          <Eyebrow>{t("scope")}</Eyebrow>
+          <Eyebrow as="h2">{t("scope")}</Eyebrow>
           <p className="mt-2 whitespace-pre-line text-[0.92rem] leading-7 text-[#c3cec6]">{invoice.description}</p>
         </div>
       ) : null}
 
       <div className="mt-6 border-t border-white/[0.06] pt-5">
-        <Eyebrow>{milestones.length > 0 ? t("milestones") : t("payment")}</Eyebrow>
+        <Eyebrow as="h2">{milestones.length > 0 ? t("milestones") : t("payment")}</Eyebrow>
         <table className="mt-3 w-full text-[0.9rem]">
           <caption className="sr-only">{t("amountsDue")}</caption>
           <tbody>

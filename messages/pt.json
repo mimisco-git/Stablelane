@@ -20,11 +20,11 @@
       "issued": "Emitida",
       "reference": "Referência",
       "scope": "Escopo",
-      "milestones": "Etapas",
+      "milestones": "Marcos",
       "payment": "Pagamento",
       "amountsDue": "Valores a pagar",
       "fullPayment": "Pagamento integral",
-      "milestoneN": "Etapa {n}"
+      "milestoneN": "Marco {n}"
     },
     "wallet": {
       "cancelled": "Você cancelou a solicitação na sua carteira. Nada foi alterado.",
@@ -41,7 +41,7 @@
       "payThis": "Pagar esta fatura",
       "closedEurc": "Pagamentos em EURC ainda não estão disponíveis na {network}. Peça ao remetente para reemitir esta fatura em USDC.",
       "closedNetwork": "O pagamento on-line desta fatura ainda não está disponível na {network}. O remetente avisará quando estiver.",
-      "explainer": "Pago em {currency} na {network} em um contrato de custódia. O remetente solicita cada etapa quando ela é entregue. Ela é liberada quando você aprova, ou automaticamente 7 dias após a entrega.",
+      "explainer": "Pago em {currency} na {network} em um contrato de custódia. O remetente solicita cada marco quando ele é entregue. Ele é liberado quando você aprova, ou automaticamente 7 dias após a entrega.",
       "stepsLabel": "Etapas do pagamento",
       "step1": "Conecte sua carteira",
       "step2": "Crie a custódia",
@@ -59,7 +59,7 @@
       "checkAgain": "Verificar saldo novamente",
       "payAmount": "Pagar {amount} {currency}",
       "keepOpen": "Aprove cada solicitação na sua carteira e mantenha esta página aberta.",
-      "protection": "Os fundos ficam em um contrato inteligente, não com a Stablelane. Cada etapa é liberada quando você aprova, ou automaticamente 7 dias após a entrega.",
+      "protection": "Os fundos ficam em um contrato inteligente, não com a Stablelane. Cada marco é liberado quando você aprova, ou automaticamente 7 dias após a entrega.",
       "amountDue": "Valor a pagar",
       "reviewPay": "Revisar e pagar",
       "payNow": "Pagar agora",
@@ -82,9 +82,9 @@
         "paidInFull": "Paga integralmente",
         "locked": "Pagamento bloqueado em custódia",
         "alreadyFunded": "Já paga",
-        "completedDetail": "Todas as etapas desta fatura foram liberadas. Não há mais nada a pagar.",
-        "heldDetail": "{amount} {currency} estão em custódia na {network}. Cada etapa é paga ao remetente quando você aprova, ou automaticamente 7 dias após a solicitação.",
-        "review": "Revisar etapas",
+        "completedDetail": "Todos os marcos desta fatura foram liberados. Não há mais nada a pagar.",
+        "heldDetail": "{amount} {currency} estão em custódia na {network}. Cada marco é pago ao remetente quando você aprova, ou automaticamente 7 dias após a solicitação.",
+        "review": "Revisar marcos",
         "escrowContract": "Contrato de custódia",
         "fundingTx": "Transação de pagamento"
       }
@@ -106,10 +106,10 @@
         "awaitingDetail": "O cliente revisa a fatura e paga com a própria carteira.",
         "funded": "Fundos em custódia",
         "fundedDetail": "O pagamento está em um contrato de custódia.",
-        "releasing": "Etapas liberadas",
-        "releasingDetail": "Cada etapa é liberada após aprovação, ou automaticamente 7 dias após a entrega.",
+        "releasing": "Marcos liberados",
+        "releasingDetail": "Cada marco é liberado após aprovação, ou automaticamente 7 dias após a entrega.",
         "settled": "Liquidada",
-        "settledDetail": "Todas as etapas foram pagas."
+        "settledDetail": "Todos os marcos foram pagos."
       }
     },
     "portal": {
@@ -132,28 +132,28 @@
       "dueOn": "Vence em {date}",
       "issuedOn": "Emitida em {date}",
       "pay": "Pagar",
-      "reviewMilestones": "Revisar etapas",
+      "reviewMilestones": "Revisar marcos",
       "details": "Detalhes",
       "invoice": "fatura",
       "viewEscrow": "Ver a custódia de {title} no explorador"
     },
     "review": {
-      "title": "Etapas em custódia",
+      "title": "Marcos em custódia",
       "theSender": "o remetente",
       "connectError": "Não foi possível conectar sua carteira. Tente novamente.",
       "releasedNotice": "{amount} liberados para {sender} por “{title}”.",
       "releaseError": "A liberação não foi concluída. Nenhum valor foi movimentado. Tente novamente.",
       "networkError": "Não foi possível acessar a {network} para ler esta custódia.",
       "tryAgain": "Tentar novamente",
-      "loading": "Carregando etapas",
+      "loading": "Carregando marcos",
       "releasedOf": "{released} de {total} {currency} liberados",
       "cancelled": "Esta custódia foi cancelada. O que ainda não tinha sido liberado voltou para a carteira que pagou.",
-      "readyForReview": "{count, plural, one {# etapa aguarda sua revisão.} other {# etapas aguardam sua revisão.}}",
-      "milestoneN": "Etapa {n}",
-      "released": "Liberada",
+      "readyForReview": "{count, plural, one {# marco aguarda sua revisão.} other {# marcos aguardam sua revisão.}}",
+      "milestoneN": "Marco {n}",
+      "released": "Liberado",
       "deliveredAt": "Entregue em {date}",
       "autoReleaseAt": "Liberação automática em {date}",
-      "refunded": "Reembolsada",
+      "refunded": "Reembolsado",
       "waitingDelivery": "Aguardando entrega",
       "confirmGroup": "Confirmar a liberação de {title}",
       "confirmText": "Liberar {amount} para {sender}? Depois de liberado, não pode ser desfeito.",
@@ -166,7 +166,8 @@
       "wrongWallet": "Você está conectado como {wallet}. Somente a carteira que pagou ({payer}) pode aprovar liberações. Troque de carteira no seu aplicativo e conecte novamente.",
       "paidFrom": "Pago a partir de <mono>{address}</mono>",
       "connected": "conectada",
-      "escrowLink": "Custódia {address}"
+      "escrowLink": "Custódia {address}",
+      "viewTx": "Ver a transação"
     },
     "concern": {
       "label": "O que precisa mudar?",
@@ -177,13 +178,13 @@
       "sending": "Enviando…",
       "tooShort": "Adicione um pouco mais de detalhes (pelo menos 10 caracteres).",
       "sentTitle": "Aviso enviado para {sender}.",
-      "sentEmailed": "Enviamos um e-mail e ele pode responder diretamente a você.",
-      "sentSaved": "Ele verá o aviso na fatura, no espaço de trabalho dele.",
-      "sentStill": "Esta etapa ainda será liberada automaticamente em {date}, a menos que você aprove antes.",
+      "sentEmailed": "O remetente recebeu um e-mail e pode responder diretamente a você.",
+      "sentSaved": "O remetente verá o aviso na fatura, no espaço de trabalho.",
+      "sentStill": "Este marco ainda será liberado automaticamente em {date}, a menos que você o aprove antes.",
       "errors": {
         "tooMany": "Vários avisos já foram enviados hoje. O remetente já foi notificado.",
-        "notWaiting": "Esta etapa não aguarda mais sua revisão. Atualize a página.",
-        "network": "Não foi possível verificar esta etapa agora. Tente novamente em um minuto.",
+        "notWaiting": "Este marco não aguarda mais sua revisão. Atualize a página.",
+        "network": "Não foi possível verificar este marco agora. Tente novamente em um minuto.",
         "invalid": "Confira sua mensagem e seu e-mail e tente novamente.",
         "generic": "Não foi possível enviar seu aviso. Tente novamente."
       }

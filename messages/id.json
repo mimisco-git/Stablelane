@@ -166,7 +166,8 @@
       "wrongWallet": "Anda terhubung sebagai {wallet}. Hanya dompet yang membayar ({payer}) yang dapat menyetujui pencairan. Ganti dompet di aplikasi dompet Anda, lalu hubungkan lagi.",
       "paidFrom": "Dibayar dari <mono>{address}</mono>",
       "connected": "terhubung",
-      "escrowLink": "Escrow {address}"
+      "escrowLink": "Escrow {address}",
+      "viewTx": "Lihat transaksi"
     },
     "concern": {
       "label": "Apa yang perlu diubah?",
@@ -176,16 +177,16 @@
       "send": "Kirim ke {sender}",
       "sending": "Mengirim…",
       "tooShort": "Tambahkan sedikit detail lagi (minimal 10 karakter).",
-      "sentTitle": "Keluhan terkirim ke {sender}.",
+      "sentTitle": "Laporan terkirim ke {sender}.",
       "sentEmailed": "Mereka sudah menerima email dan dapat membalas Anda langsung.",
       "sentSaved": "Mereka akan melihatnya di faktur dalam ruang kerja mereka.",
       "sentStill": "Tahap ini tetap akan dicairkan otomatis pada {date}, kecuali Anda menyetujuinya lebih awal.",
       "errors": {
-        "tooMany": "Beberapa keluhan sudah dikirim hari ini. Pengirim sudah diberi tahu.",
+        "tooMany": "Beberapa laporan sudah dikirim hari ini. Pengirim sudah diberi tahu.",
         "notWaiting": "Tahap ini tidak lagi menunggu tinjauan Anda. Muat ulang halaman.",
         "network": "Tahap ini tidak dapat diperiksa saat ini. Coba lagi dalam satu menit.",
         "invalid": "Periksa pesan dan email Anda, lalu coba lagi.",
-        "generic": "Keluhan Anda tidak dapat dikirim. Coba lagi."
+        "generic": "Laporan Anda tidak dapat dikirim. Coba lagi."
       }
     }
   }

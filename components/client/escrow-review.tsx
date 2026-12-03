@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useId, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { ArrowUpRight, Check, Clock, Loader2, MessageCircleWarning, RefreshCw, TriangleAlert, Wallet } from "lucide-react";
 import {
   MILESTONE_STATUS,
@@ -58,6 +58,18 @@ export function EscrowReview({
   const [loadError, setLoadError] = useState(false);
   const [wallet, setWallet] = useState<string | null>(null);
   const [confirming, setConfirming] = useState<number | null>(null);
+  // Buttons swap in place (approve → confirm → approve), so focus is moved by hand;
+  // otherwise screen-reader and keyboard users are dropped at the top of the page.
+  const lastConfirming = useRef<number | null>(null);
+  useEffect(() => {
+    if (confirming !== null) {
+      lastConfirming.current = confirming;
+      document.getElementById(`confirm-${confirming}`)?.focus();
+    } else if (lastConfirming.current !== null) {
+      document.getElementById(`approve-${lastConfirming.current}`)?.focus();
+      lastConfirming.current = null;
+    }
+  }, [confirming]);
   const [concernFor, setConcernFor] = useState<number | null>(null);
   const [busy, setBusy] = useState<"connect" | number | null>(null);
   const [notice, setNotice] = useState<{ tone: "success" | "error"; text: string; tx?: string } | null>(null);
@@ -88,6 +100,7 @@ export function EscrowReview({
     setNotice(null);
     try {
       setWallet(await connectArcWallet());
+      requestAnimationFrame(() => document.querySelector<HTMLElement>('[id^="approve-"]:not(:disabled)')?.focus());
     } catch (error) {
       setNotice({ tone: "error", text: walletMessage(error, t("connectError")) });
     } finally {
@@ -143,6 +156,24 @@ export function EscrowReview({
   const releasedUnits = snapshot.milestones.filter((m) => m.status === MILESTONE_STATUS.Released).reduce((s, m) => s + m.amount, BigInt(0));
   const totalUnits = snapshot.milestones.reduce((s, m) => s + m.amount, BigInt(0));
   const waiting = snapshot.milestones.filter((m) => m.status === MILESTONE_STATUS.Requested);
+
+  const noticeBox = (notice: { tone: "success" | "error"; text: string; tx?: string }) => (
+    <div
+      className={
+        "mt-4 rounded-[12px] border px-4 py-3 text-[0.84rem] leading-6 " +
+        (notice.tone === "error"
+          ? "border-[rgba(255,120,120,.22)] bg-[rgba(255,120,120,.06)] text-[#f3c2c2]"
+          : "border-[rgba(86,214,139,.25)] bg-[rgba(86,214,139,.06)] text-[#bfeccd]")
+      }
+    >
+      {notice.text}{" "}
+      {notice.tx ? (
+        <a href={`${EXPLORER}/tx/${notice.tx}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold underline underline-offset-2">
+          {t("viewTx")} <ArrowUpRight className="size-3.5" aria-hidden />
+        </a>
+      ) : null}
+    </div>
+  );
 
   return (
     <Card className="p-6">
@@ -214,7 +245,7 @@ export function EscrowReview({
               {requested ? (
                 <div className="mt-3.5 border-t border-white/[0.06] pt-3.5">
                   {confirming === m.index ? (
-                    <div role="group" aria-label={t("confirmGroup", { title: m.title })}>
+                    <div id={`confirm-${m.index}`} tabIndex={-1} role="group" aria-label={t("confirmGroup", { title: m.title })} className="rounded-[10px] outline-none focus-visible:ring-2 focus-visible:ring-[rgba(208,251,103,.5)]">
                       <p className="text-[0.86rem] leading-6 text-[#e4ebe4]">
                         {t("confirmText", { amount, sender })}
                       </p>
@@ -251,6 +282,7 @@ export function EscrowReview({
                         </button>
                       ) : (
                         <button
+                          id={`approve-${m.index}`}
                           type="button"
                           onClick={() => setConfirming(m.index)}
                           disabled={!isPayer || busy !== null}
@@ -295,24 +327,9 @@ export function EscrowReview({
         </div>
       ) : null}
 
-      {notice ? (
-        <div
-          role={notice.tone === "error" ? "alert" : "status"}
-          className={
-            "mt-4 rounded-[12px] border px-4 py-3 text-[0.84rem] leading-6 " +
-            (notice.tone === "error"
-              ? "border-[rgba(255,120,120,.22)] bg-[rgba(255,120,120,.06)] text-[#f3c2c2]"
-              : "border-[rgba(86,214,139,.25)] bg-[rgba(86,214,139,.06)] text-[#bfeccd]")
-          }
-        >
-          {notice.text}{" "}
-          {notice.tx ? (
-            <a href={`${EXPLORER}/tx/${notice.tx}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold underline underline-offset-2">
-              View transaction <ArrowUpRight className="size-3.5" aria-hidden />
-            </a>
-          ) : null}
-        </div>
-      ) : null}
+      {/* Live regions stay in the page so screen readers announce what appears in them. */}
+      <div role="status" aria-atomic="true">{notice?.tone === "success" ? noticeBox(notice) : null}</div>
+      <div role="alert" aria-atomic="true">{notice?.tone === "error" ? noticeBox(notice) : null}</div>
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] pt-4 text-[0.78rem] text-[#7f8c84]">
         <span>
@@ -400,7 +417,8 @@ function ConcernForm({
 
   if (state === "sent") {
     return (
-      <div role="status" className="mt-3 rounded-[12px] border border-[rgba(86,214,139,.25)] bg-[rgba(86,214,139,.06)] px-4 py-3 text-[0.84rem] leading-6 text-[#bfeccd]">
+      // The form is replaced by this message, so focus moves here and screen readers read it.
+      <div role="status" tabIndex={-1} ref={(el) => el?.focus()} className="mt-3 rounded-[12px] outline-none border border-[rgba(86,214,139,.25)] bg-[rgba(86,214,139,.06)] px-4 py-3 text-[0.84rem] leading-6 text-[#bfeccd]">
         <p className="font-medium text-[#d9f5e2]">{t("sentTitle", { sender })}</p>
         <p className="mt-1 text-[#a9c9b4]">
           {emailed ? t("sentEmailed") : t("sentSaved")} {t("sentStill", { date: autoReleaseLabel })}
@@ -416,6 +434,7 @@ function ConcernForm({
           {t("label")}
         </label>
         <textarea
+          autoFocus
           id={`${fieldId}-msg`}
           value={message}
           onChange={(e) => setMessage(e.target.value)}

@@ -108,7 +108,7 @@ export function InvoiceStatusView({ invoiceId }: { invoiceId: string }) {
             </div>
             <ol className="mt-5 grid">
               {stages.map((s, i) => (
-                <li key={s.label} className="relative flex gap-3.5 pb-5 last:pb-0">
+                <li key={s.label} aria-current={s.current ? "step" : undefined} className="relative flex gap-3.5 pb-5 last:pb-0">
                   {i < stages.length - 1 ? (
                     <span className={`absolute left-[11px] top-7 h-[calc(100%-1.5rem)] w-px ${s.done ? "bg-[rgba(208,251,103,.35)]" : "bg-white/[0.08]"}`} aria-hidden />
                   ) : null}
@@ -129,7 +129,7 @@ export function InvoiceStatusView({ invoiceId }: { invoiceId: string }) {
                     <div className={`flex flex-wrap items-center gap-2 text-[0.9rem] ${s.done || s.current ? "text-[#e4ebe4]" : "text-[#8d9a92]"}`}>
                       {s.label}
                       {s.current ? (
-                        <span className="rounded-full bg-[rgba(208,251,103,.1)] px-2 py-0.5 text-[0.66rem] font-semibold uppercase tracking-[0.1em] text-[var(--accent)]">
+                        <span aria-hidden="true" className="rounded-full bg-[rgba(208,251,103,.1)] px-2 py-0.5 text-[0.66rem] font-semibold uppercase tracking-[0.1em] text-[var(--accent)]">
                           {t("now")}
                         </span>
                       ) : null}
